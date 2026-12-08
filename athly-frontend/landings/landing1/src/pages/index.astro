@@ -1,0 +1,245 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { site, session, week, nextWeek, faq } from '../data/site';
+import { withBase } from '../data/base';
+const wave = [38, 72, 52, 90, 44, 66, 30];
+const homeFaq = faq.slice(0, 3);
+const status = (w: (typeof week)[number], i: number) =>
+  w.today ? { cls: 'badge--scheduled', txt: 'Hoje' } : w.h < 0.1 ? { cls: 'badge--rest', txt: 'Descanso' } : i < 2 ? { cls: 'badge--done', txt: 'Feito' } : { cls: 'badge--scheduled', txt: 'Agendado' };
+---
+<Base>
+  <!-- AQUECIMENTO: hero -->
+  <section class="block hero wrap" id="aquecimento" data-block="aquecimento" data-tone="effort" aria-labelledby="h1">
+    <div class="grid">
+      <div class="hero__copy">
+        <h1 id="h1" class="hero__h1" data-split="lines" data-intro>Plano de corrida com IA que se refaz <span class="grad-text">toda semana</span></h1>
+        <p class="hero__lead" data-split="lines" data-intro data-delay="0.15">Responda cinco perguntas e receba a semana de treinos no iPhone. A seguinte é montada com as corridas que você registrou no Apple&nbsp;Health.</p>
+        <div class="hero__act" data-reveal="up" data-intro data-delay="0.3">
+          <Cta large />
+          <span class="hero__note">14 dias grátis na App Store. Só para iPhone.</span>
+        </div>
+        <dl class="hero__stats" data-reveal="fade" data-intro data-delay="0.45">
+          <div><dt>Perguntas para começar</dt><dd>5</dd></div>
+          <div><dt>Dias grátis</dt><dd>14</dd></div>
+          <div><dt>Idiomas da voz</dt><dd>PT · EN · DE</dd></div>
+        </dl>
+      </div>
+      <div class="hero__phone" data-reveal="up" data-intro data-delay="0.2">
+        <div class="iphone" role="img" aria-label="Tela de corrida do app Athly durante o treino intervalado: tempo, distância, ritmo, frequência cardíaca e o bloco atual">
+          <div class="dynamic-island"></div>
+          <div class="iphone-screen">
+            <div class="amb-tl"></div>
+            <div class="status-bar">
+              <span class="status-time">7:12</span>
+              <span class="status-live">● ATIVO</span>
+            </div>
+            <div class="sc">
+              <div class="run-timer">
+                <div class="run-big grad-text" data-hero-clock>00:00</div>
+                <div class="run-lbl">Tempo decorrido</div>
+              </div>
+              <div class="run-3col">
+                <div class="run-met"><div class="run-met-val" style="color:var(--primary)" data-p-km>0,00</div><div class="run-met-lbl">km</div></div>
+                <div class="run-met"><div class="run-met-val" data-p-pace>--:--</div><div class="run-met-lbl">/ km</div></div>
+                <div class="run-met"><div class="run-met-val" style="color:var(--warn)" data-p-bpm>--</div><div class="run-met-lbl">bpm</div></div>
+              </div>
+              <div class="seg">
+                <div class="seg__lbl">Segmento atual</div>
+                <div class="seg__row"><span data-p-seg>Aquecimento</span><span data-p-left>10:00 restante</span></div>
+                <div class="pb"><div class="pb-fill" data-p-fill style="transform:scaleX(0)"></div></div>
+              </div>
+              <div class="ctrl-row" aria-hidden="true">
+                <span class="ctrl ctrl-stop">◼</span>
+                <span class="ctrl ctrl-main">❚❚</span>
+                <span class="ctrl ctrl-pause">⚑</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIRO 1: the questionnaire -->
+  <section class="block tiro wrap" id="tiro-1" data-block="tiro-1" data-tone="effort" aria-labelledby="t1">
+    <div class="grid">
+      <div class="tiro__text">
+        <p class="tiro__count" aria-hidden="true"><b class="grad-text">1/4</b><small>tiro de 400&nbsp;m a 5:10</small></p>
+        <h2 id="t1" class="title tiro__h2" data-split="lines">Cinco perguntas montam a primeira semana</h2>
+        <p class="tiro__body" data-reveal="up">Responda como você corre hoje: a Athly ajusta os treinos às suas respostas. Os dias podem mudar depois, no perfil.</p>
+      </div>
+      <ol class="qlist tiro__aside" data-reveal="up">
+        <li><span class="n">01</span><span class="k">Seu nível no momento</span><span class="v">Nunca corri de forma consistente</span></li>
+        <li><span class="n">02</span><span class="k">Seu pace confortável</span><span class="v">6:40 por km</span></li>
+        <li><span class="n">03</span><span class="k">O que você quer alcançar</span><span class="v">10 km em 55 min</span></li>
+        <li><span class="n">04</span><span class="k">Para qual distância</span><span class="v">10 km</span></li>
+        <li><span class="n">05</span><span class="k">Quais dias treinar</span><span class="v">seg, qua, sex, dom</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- RECUPERAÇÃO 1: voice -->
+  <section class="block rec wrap" id="rec-1" data-block="rec-1" data-tone="rest" aria-labelledby="r1">
+    <div class="grid">
+      <h2 id="r1" class="sr-only">Avisos por voz durante o treino</h2>
+      <p class="cue" data-split="words"><span class="cue__wave" aria-hidden="true">{wave.map((h) => <i style={`--h:${h}%`}></i>)}</span>“Recuperação. 90 segundos.”</p>
+      <div class="rec__side" data-reveal="up">
+        <p class="label">Voz do treino</p>
+        <p class="rec__body">A voz avisa o começo e o fim de cada bloco, quantos tiros faltam e quando você bate a meta. Em português, inglês ou alemão.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIRO 2: the week -->
+  <section class="block tiro wrap" id="tiro-2" data-block="tiro-2" data-tone="effort" aria-labelledby="t2">
+    <div class="grid">
+      <div class="tiro__text">
+        <p class="tiro__count" aria-hidden="true"><b class="grad-text">2/4</b><small>tiro de 400&nbsp;m a 5:08</small></p>
+        <h2 id="t2" class="title tiro__h2" data-split="lines">Uma semana com tiros, longão e regenerativo</h2>
+        <p class="tiro__body" data-reveal="up">Tiros são trechos rápidos, o longão é a corrida longa da semana e o regenerativo é leve, para recuperar. Cada treino chega com blocos, ritmo e o dia em que cai. <strong>Esta é uma semana de exemplo</strong> para quem treina quatro dias.</p>
+      </div>
+      <ol class="wk tiro__aside" data-reveal="up" aria-label="Semana de exemplo">
+        {week.map((w, i) => {
+          const s = status(w, i);
+          return (
+            <li class:list={['wk-card', { 'is-rest': w.h < 0.1, 'is-today': w.today }]}>
+              <span class="wk-day">{w.d}</span>
+              <span class="wk-body"><span class="wk-name">{w.name}</span><span class="wk-time" style="display:block">{w.pace ? `${w.detail}, ${w.pace} por km` : w.detail}</span></span>
+              <span class:list={['badge', s.cls]}>{s.txt}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <!-- RECUPERAÇÃO 2: lock screen -->
+  <section class="block rec wrap" id="rec-2" data-block="rec-2" data-tone="rest" aria-labelledby="r2">
+    <div class="grid">
+      <h2 id="r2" class="sr-only">Pace e frequência cardíaca na tela bloqueada</h2>
+      <p class="cue" data-split="words"><span class="cue__wave" aria-hidden="true">{wave.slice().reverse().map((h) => <i style={`--h:${h}%`}></i>)}</span>“Faltam dois tiros.”</p>
+      <div class="rec__side" data-reveal="up">
+        <p class="label">Tela bloqueada</p>
+        <p class="rec__body">Com o celular no bolso, o pace (seu ritmo por km) e a frequência cardíaca ficam na tela bloqueada, pela Live Activity do iPhone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIRO 3: prescribed vs executed -->
+  <section class="block tiro wrap" id="tiro-3" data-block="tiro-3" data-tone="effort" aria-labelledby="t3">
+    <div class="grid">
+      <div class="tiro__text">
+        <p class="tiro__count" aria-hidden="true"><b class="grad-text">3/4</b><small>tiro de 400&nbsp;m a 5:06</small></p>
+        <h2 id="t3" class="title tiro__h2" data-split="lines">O prescrito ao lado do que você correu</h2>
+        <p class="tiro__body" data-reveal="up">Correu com o Apple Watch ou outro app? A Athly encontra a corrida no Apple Health e pergunta se aquele treino estava no seu plano. Arquivos <strong>FIT, TCX e GPX</strong> exportados do relógio também entram.</p>
+      </div>
+      <div class="pair tiro__aside" data-reveal="up">
+        <div class="card card--plain">
+          <h3 class="label" style="color:var(--text-2)">Prescrito</h3>
+          <dl><dt>Distância</dt><dd>6,0&nbsp;km</dd><dt>Pace dos tiros</dt><dd>5:10</dd><dt>Tempo</dt><dd>38:00</dd></dl>
+        </div>
+        <div class="card card--insight">
+          <h3 class="label">✦ Executado</h3>
+          <dl><dt>Distância</dt><dd>6,2&nbsp;km</dd><dt>Pace dos tiros</dt><dd class="better">5:06 <span>4 s mais rápido</span></dd><dt>Tempo</dt><dd class="better">37:24 <span>36 s a menos</span></dd></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECUPERAÇÃO 3: heart rate zones -->
+  <section class="block rec wrap" id="rec-3" data-block="rec-3" data-tone="rest" aria-labelledby="r3">
+    <div class="grid">
+      <h2 id="r3" class="sr-only">Zonas de frequência cardíaca</h2>
+      <p class="cue" data-split="words"><span class="cue__wave" aria-hidden="true">{wave.map((h) => <i style={`--h:${h}%`}></i>)}</span>“Zona 2. Segura o ritmo.”</p>
+      <div class="rec__side" data-reveal="up">
+        <p class="label">Zonas de FC</p>
+        <p class="rec__body">As zonas de FC (frequência cardíaca) saem da sua FC de repouso e da maior FC dos últimos 90 dias. Valores que você informa têm prioridade.</p>
+        <div class="zones" aria-label="Exemplo de zonas de frequência cardíaca">
+          <div><span>Z1</span><i style="transform:scaleX(.4)"></i><span>108 a 128 bpm</span></div>
+          <div><span>Z2</span><i style="transform:scaleX(.55)"></i><span>128 a 147 bpm</span></div>
+          <div><span>Z3</span><i style="transform:scaleX(.7)"></i><span>147 a 163 bpm</span></div>
+          <div><span>Z4</span><i style="transform:scaleX(.85)"></i><span>163 a 178 bpm</span></div>
+          <div><span>Z5</span><i style="transform:scaleX(1)"></i><span>178 a 192 bpm</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIRO 4: goals -->
+  <section class="block tiro wrap" id="tiro-4" data-block="tiro-4" data-tone="effort" aria-labelledby="t4">
+    <div class="grid">
+      <div class="tiro__text">
+        <p class="tiro__count" aria-hidden="true"><b class="grad-text">4/4</b><small>tiro de 400&nbsp;m a 5:04</small></p>
+        <h2 id="t4" class="title tiro__h2" data-split="lines">Meta de tempo ou só evoluir</h2>
+        <p class="tiro__body" data-reveal="up">O questionário pergunta como você quer que a IA monte o treino. Dá para trocar de objetivo quando quiser.</p>
+      </div>
+      <div class="goals" data-reveal="up">
+        <div class="card card--insight goal">
+          <p class="label">✦ Tempo alvo</p>
+          <h3>Defina um tempo e a IA cria um plano para você bater</h3>
+          <p>Escolha a distância e o tempo. O app mostra o tempo realista até a data da prova.</p>
+          <span class="mono">Tempo realista até a data: 56:40</span>
+        </div>
+        <div class="card goal">
+          <p class="label">Condicionamento</p>
+          <h3>Evoluir sem meta específica</h3>
+          <p>Sem prova marcada, o plano constrói resistência. Dá para começar do zero, com 4&nbsp;km sem parar como objetivo.</p>
+          <span class="mono">Lembrete às 7h no dia do treino</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESAQUECIMENTO: questions -->
+  <section class="block cool wrap" id="desaquecimento" data-block="desaquecimento" data-tone="rest" aria-labelledby="dq">
+    <div class="grid">
+      <div class="cool__head">
+        <h2 id="dq" class="title" data-split="lines">Antes de começar, três perguntas</h2>
+        <p class="cool__side" data-reveal="up">Relógio, arquivos, idiomas e exclusão de dados estão na <a class="link" href={withBase('/perguntas/')}>página de perguntas</a>.</p>
+      </div>
+      <div class="qa" data-reveal="up">
+        {homeFaq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- FINALE: the session folds into next week -->
+  <section class="block finale" id="proxima-semana" data-finale data-tone="effort" aria-labelledby="fin">
+    <div class="wrap finale__stage">
+      <div class="grid">
+        <h2 id="fin" class="finale__h2" data-split="lines">A próxima semana sai do que você <span class="grad-text">correu nesta</span></h2>
+        <div class="finale__act" data-reveal="up">
+          <p>O intervalado de quarta entra na conta: a Athly compara o prescrito com o executado e ajusta a carga dos próximos sete dias. 14 dias grátis.</p>
+          <Cta large />
+        </div>
+      </div>
+      <div class="card card--insight weekcard">
+        <div class="weekcard__head"><p class="label">✦ Próxima semana</p><span class="mono">gerada na segunda</span></div>
+        <div class="weekchart" data-weekchart role="img" aria-label="A próxima semana: sete dias, com o intervalado de quarta somado ao plano e o longão no domingo">
+          {nextWeek.map((h, i) => (
+            <div class:list={['weekchart__day', { 'is-today': i === 2, 'is-on': h > 0.1 }]} data-day={i} style={`--h:${h}`}>
+              <div class="weekchart__bar"></div>
+              {i === 2 && <span class="weekchart__note" data-fold-note>Seu intervalado</span>}
+            </div>
+          ))}
+          <div class="fold" aria-hidden="true">
+            {session.map((b) => <i class={`k-${b.kind}`} data-fold={b.id} data-min={b.min}></i>)}
+          </div>
+        </div>
+        <div class="daylabels" aria-hidden="true">{week.map((w, i) => <span class:list={{ today: i === 2 }}>{w.d}</span>)}</div>
+      </div>
+    </div>
+    <footer class="wrap">
+      <div class="footer">
+        <div class="footer__brand"><span class="logo__mark" aria-hidden="true">🏃</span><span><b>Athly</b>© 2026. Planos de corrida com IA para iPhone.</span></div>
+        <nav aria-label="Rodapé">
+          <a href={withBase('/perguntas/')}>Perguntas</a>
+          <a href={site.support}>Suporte</a>
+          <a href={site.privacy}>Privacidade</a>
+          <a href={site.terms}>Termos</a>
+        </nav>
+      </div>
+    </footer>
+  </section>
+</Base>

@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm run build:landings",
+    "build:app": "tsc -b && vite build",
+    "build:landings": "node scripts/build-landings.mjs",
+    "dev:landing1": "npm --prefix landings/landing1 run dev",
     "lint": "eslint .",
     "preview": "vite preview",
     "generate:client": "docker run --rm -v \"${PWD}:/local\" openapitools/openapi-generator-cli generate -i http://host.docker.internal:4000/docs-json -g typescript-fetch -o /local/src/client"

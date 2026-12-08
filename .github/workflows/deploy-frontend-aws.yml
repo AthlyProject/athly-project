@@ -25,9 +25,11 @@ jobs:
       - name: ⚙️ Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20' # Versão recomendada (pode alterar caso precise)
+          node-version: '24' # Astro (landings/landing1) requires Node >= 22
           cache: 'npm'
-          cache-dependency-path: './athly-frontend/package-lock.json'
+          cache-dependency-path: |
+            ./athly-frontend/package-lock.json
+            ./athly-frontend/landings/landing1/package-lock.json
 
       - name: 📦 Install Dependencies
         run: npm ci
@@ -56,6 +58,14 @@ jobs:
             aws s3 cp dist/index.html "s3://${{ secrets.AWS_S3_BUCKET_NAME }}/${route}" \
               --content-type "text/html; charset=utf-8"
             aws s3 cp dist/index.html "s3://${{ secrets.AWS_S3_BUCKET_NAME }}/${route}/index.html" \
+              --content-type "text/html; charset=utf-8"
+          done
+
+      - name: 🌐 Upload landing page entry points
+        # Same pattern as the SPA routes above: makes /landing1 (no trailing slash) resolve to the page.
+        run: |
+          for page in landing1 landing1/perguntas landing2; do
+            aws s3 cp "dist/${page}/index.html" "s3://${{ secrets.AWS_S3_BUCKET_NAME }}/${page}" \
               --content-type "text/html; charset=utf-8"
           done
 
