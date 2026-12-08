@@ -1,3 +1,11 @@
+## [1.21.2](https://github.com/AthlyProject/athly-project/compare/v1.21.1...v1.21.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* new landing page ([ff038ec](https://github.com/AthlyProject/athly-project/commit/ff038ecebec7a3cdef938cf6775cda7abcd64263))
+* new landing page ([b0d4e0b](https://github.com/AthlyProject/athly-project/commit/b0d4e0b407fe623bc86d0a5598b3ed02d17a3d58))
+
 ## [1.21.1](https://github.com/AthlyProject/athly-project/compare/v1.21.0...v1.21.1) (2026-11-26)
 
 
