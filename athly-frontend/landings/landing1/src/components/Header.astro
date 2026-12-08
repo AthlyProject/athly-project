@@ -1,0 +1,15 @@
+---
+import Cta from './Cta.astro';
+import { withBase } from '../data/base';
+const { current } = Astro.props as { current?: string };
+---
+<header class="header">
+  <div class="wrap header__bar">
+    <a class="logo" href={withBase('/')} aria-label="Athly, início"><span class="logo__mark" aria-hidden="true">🏃</span>Athly</a>
+    <nav class="nav" aria-label="Principal">
+      <a class="hide-s" href={withBase('/#tiro-1')}>Como funciona</a>
+      <a href={withBase('/perguntas/')} aria-current={current === 'perguntas' ? 'page' : undefined}>Perguntas</a>
+      <span class="header__cta"><Cta small /></span>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "athly-frontendv2/index.html"
+        ],
+        "createdAt": "2026-12-08T11:52:22.777Z",
+        "reason": "Static scan reads the taste-skill kit's light default tokens; the page overrides them with the Athly design system's dark palette, and a computed URL scan of http://127.0.0.1:4418/ at 1440x900 and 390x844 reports no low-contrast findings"
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-08T11:52:22.829Z",
+        "reason": "User asked both landing pages to use design-system/athly-design-system.html, which specifies Space Grotesk as the UI font"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { faq, site } from '../../data/site';
+---
+<Base title="Perguntas sobre o app e a assinatura" description="Relógio, treinos perdidos, preço, arquivos, idiomas e exclusão de dados: as respostas sobre o app de corrida Athly." state="desaquecimento" current="perguntas">
+  <section class="block page wrap" data-tone="effort" aria-labelledby="h1">
+    <div class="grid">
+      <h1 id="h1" class="page__h1" data-split="lines" data-intro>Perguntas antes do primeiro treino</h1>
+      <p class="page__lead" data-split="lines" data-intro data-delay="0.12">O que a Athly faz, o que ela precisa do seu iPhone e como funciona a assinatura.</p>
+      <div class="page__qa" data-reveal="up" data-intro data-delay="0.25">
+        <h2 class="sr-only">Respostas</h2>
+        <div class="qa">{faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
+      </div>
+      <div class="page__end">
+        <Cta large />
+        <a class="link" href={site.support}>Escrever para o suporte</a>
+      </div>
+    </div>
+  </section>
+</Base>

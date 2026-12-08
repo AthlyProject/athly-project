@@ -1,0 +1,23 @@
+---
+import { session, site } from '../data/site';
+const heights: Record<string, string> = { warm: '55%', rep: '100%', rec: '34%', cool: '46%' };
+---
+<div class="strip" transition:persist="strip">
+  <div class="strip__in">
+    <div class="strip__now" aria-hidden="true">
+      <span class="strip__label" data-s-label>Aquecimento</span>
+      <span class="strip__clock" data-s-clock>00:00</span>
+    </div>
+    <div class="strip__track" aria-hidden="true">
+      {session.map((b) => (
+        <span class="strip__b" data-kind={b.kind} data-s-block={b.id} style={`--w:${b.min};--hgt:${heights[b.kind]}`}><i></i></span>
+      ))}
+    </div>
+    <div class="strip__read" aria-hidden="true">
+      <span><b data-s-km>0,00</b>km</span>
+      <span><b data-s-pace>--:--</b>/ km</span>
+      <span><b class="is-hr" data-s-bpm>--</b>bpm</span>
+    </div>
+    <a class="btn btn--primary strip__cta" href={site.appStore} rel="noopener">{site.cta}</a>
+  </div>
+</div>

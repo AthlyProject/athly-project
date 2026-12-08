@@ -1,0 +1,97 @@
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk-300_700-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-400_700-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Athly Design System v2 tokens (design-system/athly-design-system.html), verbatim. */
+:root {
+  --bg:           #060810;
+  --bg-alt:       #0B0F1C;
+  --surface:      #0F1624;
+  --card:         #141E30;
+  --card-2:       #1A2540;
+
+  --primary:      #0EA5E9;
+  --primary-soft: rgba(14,165,233,0.10);
+  --primary-b:    rgba(14,165,233,0.22);
+  --primary-glow: rgba(14,165,233,0.18);
+
+  --violet:       #7C3AED;
+  --violet-soft:  rgba(124,58,237,0.10);
+  --violet-b:     rgba(124,58,237,0.20);
+
+  --pink:         #EC4899;
+
+  --text-1:  #EEF2FF;
+  --text-2:  #94A3B8;
+  --text-3:  #4B5563;
+
+  --border:     rgba(255,255,255,0.06);
+  --border-mid: rgba(255,255,255,0.10);
+
+  --success: #10B981;
+  --warn:    #F59E0B;
+  --danger:  #EF4444;
+
+  --grad: linear-gradient(135deg,#0EA5E9,#7C3AED);
+  --grad-soft: linear-gradient(135deg,rgba(14,165,233,0.07),rgba(124,58,237,0.04));
+
+  --font: 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 9999px;
+}
+
+/* Engine contract names, mapped onto the design system. */
+:root {
+  --c-bg: var(--bg);
+  --c-fg: var(--text-1);
+  --c-muted: var(--text-2);
+  --c-line: var(--border-mid);
+  --c-accent: var(--primary);
+  --c-curtain: var(--primary);
+
+  --f-display: var(--font);
+  --f-body: var(--font);
+  --f-mono: var(--mono);
+
+  /* Type scale from the design system: hero-title clamp(52px, 6.5vw, 88px), section-title 38px,
+     H3 18px, body 15 to 17px, label 11px caps, mono stats 22px, timer 52 to 72px. */
+  --t-hero: clamp(2.75rem, 1rem + 6.5vw, 5.5rem);
+  --t-title: clamp(1.75rem, 1.2rem + 1.6vw, 2.375rem);
+  --t-xl: clamp(2.75rem, 1.4rem + 4.4vw, 4.5rem);
+  --t-l: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --t-m: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --t-body: 1rem;
+  --t-s: 0.875rem;
+  --t-xs: 0.6875rem;
+
+  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
+  --gutter: clamp(1.25rem, 0.4rem + 2.4vw, 3rem);
+  --cols: 12;
+  --strip-h: 84px;
+  --radius: var(--r-md);
+
+  --z-gl: 0;
+  --z-content: 1;
+  --z-strip: 40;
+  --z-header: 50;
+  --z-cursor: 80;
+  --z-curtain: 90;
+  --z-loader: 100;
+}
+@media (max-width: 767px) { :root { --strip-h: 76px; } }
