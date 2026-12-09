@@ -1,6 +1,7 @@
 // The concept driver. One variable, the session time in minutes (from scroll, or pinned by a
 // page), feeds the strip, the clocks, the readouts, the voice cue and the UI tone.
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { onPage, onScroll, prefersReducedMotion, isMobile } from '../engine';
 import { session } from '../data/site';
 import { idle } from './idle';
@@ -14,6 +15,7 @@ const total = cum[cum.length - 1] + session[session.length - 1].min;
 let sections: HTMLElement[] = [];
 let finale: HTMLElement | null = null;
 let pinned: string | null = null;
+let heroPin: ScrollTrigger | null = null; // while set, the hero's warm-up follows the pin, not the rect
 let current = { i: 0, local: 0 };
 let lastI = -1;
 let cueTimer: gsap.core.Tween | null = null;
@@ -86,7 +88,7 @@ function read() {
   let idx = 0, local = 0;
   for (let k = 0; k < sections.length; k++) {
     const r = sections[k].getBoundingClientRect();
-    if (k === 0) { local = gsap.utils.clamp(0, 1, -r.top / Math.max(1, r.height - mid)); continue; }
+    if (k === 0) { local = heroPin ? heroPin.progress : gsap.utils.clamp(0, 1, -r.top / Math.max(1, r.height - mid)); continue; }
     if (r.top <= mid) { idx = k; local = gsap.utils.clamp(0, 1, (mid - r.top) / r.height); }
   }
   const id = sections[idx]?.dataset.block;
@@ -120,7 +122,10 @@ export function startSession() {
       apply(i < 0 ? 0 : i, i < 0 ? 0 : 1);
       document.documentElement.dataset.tone = 'rest';
       const strip = $('.strip'); if (strip) strip.dataset.tone = 'rest';
-    } else requestAnimationFrame(read);
+    } else {
+      pinHero();
+      requestAnimationFrame(read);
+    }
     // idle: the live readouts breathe while the session runs, the voice waves pulse in view
     const waves = [...document.querySelectorAll<HTMLElement>('.cue__wave i')];
     const colon = $('[data-hero-clock]');
@@ -132,6 +137,40 @@ export function startSession() {
       if (colon) colon.style.opacity = String(0.75 + 0.25 * Math.cos(idle.t * Math.PI));
     };
     gsap.ticker.add(tick);
-    return () => { gsap.ticker.remove(tick); sections = []; finale = null; };
+    return () => { gsap.ticker.remove(tick); sections = []; finale = null; heroPin = null; };
   });
+}
+
+// The hold: the page stops at the hero while the phone runs the warm-up (00:00 → 10:00, the bar
+// fills), then lets go. Desktop holds the whole hero with the copy stepped back; phones hold the
+// phone itself, centred. Reduced motion keeps a normal scroll.
+function pinHero() {
+  const hero = $('#aquecimento');
+  const phone = $('.hero__phone');
+  const device = $('.hero__phone .iphone');
+  const copy = $('.hero__copy');
+  if (!hero || !phone || !device || prefersReducedMotion()) return;
+  const desktop = !isMobile();
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: desktop ? hero : phone,
+      // a hero taller than the window holds once its foot is in view, so the phone is never cut
+      start: () => (desktop ? (hero.offsetHeight > innerHeight ? 'bottom bottom' : 'top top') : 'center center'),
+      end: () => `+=${Math.round(innerHeight * (desktop ? 1.4 : 0.55))}`,
+      pin: true,
+      scrub: true,
+      invalidateOnRefresh: true,
+      onUpdate: read,
+    },
+  });
+  heroPin = tl.scrollTrigger!;
+  // step in, hold while the clock runs, step back as the page lets go
+  tl.to(device, { scale: desktop ? 1.06 : 1.03, duration: 0.15, ease: 'power2.out' }, 0)
+    .to(device, { scale: 1, duration: 0.12, ease: 'power2.in' }, 0.88);
+  if (desktop && copy) {
+    tl.to(copy, { autoAlpha: 0.28, filter: 'blur(2px)', duration: 0.15, ease: 'power2.out' }, 0)
+      .to(copy, { autoAlpha: 1, filter: 'blur(0px)', duration: 0.12, ease: 'power2.in' }, 0.88);
+  }
+  tl.set({}, {}, 1); // timeline length = 1, so positions above read as fractions of the hold
 }
