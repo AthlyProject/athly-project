@@ -1,9 +1,9 @@
 /* eslint-disable react-refresh/only-export-components */
+import { useEffect } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { MainLayout } from "@/layouts/MainLayout";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { useAuthStore } from "@/store/authStore";
-import { LandingPage } from "@/pages/landing/LandingPage";
 import { CompanyPage } from "@/pages/CompanyPage";
 import { PrivacyPage } from "@/pages/PrivacyPage";
 import { SupportPage } from "@/pages/SupportPage";
@@ -40,11 +40,18 @@ function AssessmentGuard({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+// The home page (/) is the static Astro landing in /landing, not part of this app.
+// Unknown paths leave the app with a full page load so they land on it.
+function GoToLanding() {
+  useEffect(() => {
+    window.location.replace("/");
+  }, []);
+  return null;
+}
+
 export const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <LandingPage />,
-  },
+  // Only reached when this app is served at / (the Vite dev server).
+  { path: "/", element: <Navigate to="/login" replace /> },
   {
     path: "/company",
     element: <CompanyPage />,
@@ -111,5 +118,5 @@ export const router = createBrowserRouter([
     ],
   },
   { path: "design-system", element: <DesignSystemPage /> },
-  { path: "*", element: <Navigate to="/" replace /> },
+  { path: "*", element: <GoToLanding /> },
 ]);

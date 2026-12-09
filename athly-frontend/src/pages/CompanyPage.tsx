@@ -60,12 +60,12 @@ export function CompanyPage() {
     <div className="min-h-screen bg-[var(--color-background-dark)] text-[var(--color-text-primary)]">
       <header className="border-b border-[var(--color-border-dark)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
-          <Link to="/" className="flex items-center gap-3">
+          <a href="/" className="flex items-center gap-3">
             <img src={logoSrc} alt="Athly" className="h-9 w-9" />
             <GradientText variant="neon" className="text-xl font-display">
               Athly
             </GradientText>
-          </Link>
+          </a>
           <div className="flex items-center gap-4 text-sm font-medium">
             <Link
               to="/privacy"
