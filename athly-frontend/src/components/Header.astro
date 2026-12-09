@@ -5,7 +5,7 @@ const { current } = Astro.props as { current?: string };
 ---
 <header class="header">
   <div class="wrap header__bar">
-    <a class="logo" href={withBase('/')} aria-label="Athly, início"><span class="logo__mark" aria-hidden="true">🏃</span>Athly</a>
+    <a class="logo" href={withBase('/')} aria-label="Athly, início"><img class="logo__mark" src="/logo-96.png" alt="" width="32" height="32" />Athly</a>
     <nav class="nav" aria-label="Principal">
       <a class="hide-s" href={withBase('/#tiro-1')}>Como funciona</a>
       <a href={withBase('/perguntas/')} aria-current={current === 'perguntas' ? 'page' : undefined}>Perguntas</a>

@@ -17,9 +17,9 @@ main > .block:last-child:not(.finale) { padding-bottom: calc(var(--strip-h) + cl
 .header { position: fixed; inset: 0 0 auto; z-index: var(--z-header); background: rgba(6,8,16,.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
 .header__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--u); height: 64px; }
 .logo { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; min-height: 44px; }
-.logo__mark { width: 30px; height: 30px; border-radius: 9px; background: var(--grad); display: grid; place-items: center; font-size: 15px; transition: box-shadow .2s, translate .2s; }
-@media (hover: hover) { .logo:hover .logo__mark { box-shadow: 0 0 18px rgba(14,165,233,.45); translate: 0 -1px; } }
-.logo:focus-visible .logo__mark { box-shadow: 0 0 18px rgba(14,165,233,.45); }
+.logo__mark { width: 32px; height: 32px; flex-shrink: 0; transition: filter .2s, translate .2s; }
+@media (hover: hover) { .logo:hover .logo__mark { filter: drop-shadow(0 0 8px rgba(14,165,233,.55)); translate: 0 -1px; } }
+.logo:focus-visible .logo__mark { filter: drop-shadow(0 0 8px rgba(14,165,233,.55)); }
 .nav { display: flex; align-items: center; gap: 28px; font-size: 13px; font-weight: 500; }
 .nav a:not(.btn) { min-height: 44px; display: inline-flex; align-items: center; color: var(--text-2); background: linear-gradient(var(--primary) 0 0) left calc(50% + .85em) / 0% 1px no-repeat; transition: color 150ms, background-size .3s; }
 @media (hover: hover) { .nav a:not(.btn):hover { color: var(--text-1); background-size: 100% 1px; } }
