@@ -37,8 +37,6 @@ jobs:
       - name: 🛠️ Build Project
         run: npm run build
         env:
-          # Caso use variáveis de ambiente no frontend (.env), mapeie elas aqui:
-          VITE_BACKEND_API_URL: ${{ secrets.VITE_BACKEND_API_URL }}
           NODE_ENV: production
 
       - name: ☁️ Configure AWS Credentials
@@ -53,9 +51,8 @@ jobs:
         run: aws s3 sync dist s3://${{ secrets.AWS_S3_BUCKET_NAME }} --delete
 
       - name: 🌐 Upload page entry points
-        # dist/index.html is the Astro landing (home page); dist/app.html is the React app.
-        # CloudFront's 403/404 error response must point to /app.html so app routes
-        # (/login, /app/...) load the React app.
+        # dist/index.html is the Astro landing (home page); dist/app.html is the React
+        # app that renders the public company and legal pages below.
         run: |
           for route in company privacy terms support; do
             aws s3 cp dist/app.html "s3://${{ secrets.AWS_S3_BUCKET_NAME }}/${route}" \
