@@ -1,3 +1,14 @@
+## [1.21.4](https://github.com/AthlyProject/athly-project/compare/v1.21.3...v1.21.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* add focus on the phone and animation ([26df653](https://github.com/AthlyProject/athly-project/commit/26df653d5f4821da2b112c233facc7ad45a02514))
+* remove front-end logged in system ([3948cb2](https://github.com/AthlyProject/athly-project/commit/3948cb244e9135c24d05c9af29c35464a8250465))
+* remove front-end logged in system ([cfd1f77](https://github.com/AthlyProject/athly-project/commit/cfd1f771aeddc15d20fb5da22bf519ce10fbbfbe))
+* remove front-end logged in system ([c3a0332](https://github.com/AthlyProject/athly-project/commit/c3a0332247f98aeecd422e9ea633b7ae0488b12b))
+* remove front-end logged in system ([3adf51b](https://github.com/AthlyProject/athly-project/commit/3adf51bcfc97bdcf1b0f2fd688dcb1cd2f725ca4))
+
 ## [1.21.3](https://github.com/AthlyProject/athly-project/compare/v1.21.2...v1.21.3) (2026-12-09)
 
 
