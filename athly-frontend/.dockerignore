@@ -1,8 +1,6 @@
 node_modules
 dist
+.astro
 .git
 .DS_Store
 *.log
-**/node_modules
-landing/dist
-landing/.astro

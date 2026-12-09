@@ -1,29 +1,34 @@
 # athly-frontend
 
-The public website at https://athlyproject.app.
+The public website at https://athlyproject.app, built with [Astro](https://astro.build) as a static site.
 
-| Path | What | Source |
+| Path | Page | Source |
 | --- | --- | --- |
-| `/`, `/perguntas/` | Landing page | `landing/` (Astro) |
-| `/company`, `/privacy`, `/terms`, `/support` | Company and legal pages | `src/` (React + Vite) |
+| `/` | Landing page | `src/pages/index.astro` |
+| `/perguntas/` | FAQ | `src/pages/perguntas/index.astro` |
+| `/privacy/` | Privacy policy (PT/EN) | `src/pages/privacy.astro` |
+| `/terms/` | Terms of use (PT/EN) | `src/pages/terms.astro` |
+| `/support/` | Support (PT/EN) | `src/pages/support.astro` |
+| `/company/` | Company information (EN) | `src/pages/company.astro` |
+
+Copy lives in `src/data/`: `site.ts` (landing), `legal.ts` (privacy, terms, support) and
+`company.ts` (legal entity details). The legal pages open in Portuguese; add `?lang=en` to
+open them in English. The design system is described in `DESIGN.md`.
 
 ## Develop
 
+Requires Node 22+.
+
 ```bash
 npm install
-npm run dev:landing   # landing page (Astro dev server)
-npm run dev           # company and legal pages (Vite, http://localhost:5173/privacy)
+npm run dev     # http://localhost:5173
+npm run build   # static output in dist/
+npm run check   # type-check .astro and .ts files
 ```
 
-## Build and deploy
-
-```bash
-npm run build
-```
-
-`vite build` outputs the React pages; `scripts/build-site.mjs` renames their entry to
-`dist/app.html`, then builds the landing over `dist/` so its `index.html` is the home page.
+## Deploy
 
 Pushing to `main` deploys `dist/` to S3 + CloudFront
-(`.github/workflows/deploy-frontend-aws.yml`). The workflow also uploads `app.html` as
-`company`, `privacy`, `terms` and `support` so those paths resolve without a fallback.
+(`.github/workflows/deploy-frontend-aws.yml`). The workflow also uploads each page's
+`index.html` as an extension-less object (`privacy`, `terms`, ...) so links without a
+trailing slash resolve.

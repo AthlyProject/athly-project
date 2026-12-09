@@ -1,0 +1,80 @@
+---
+// Bilingual (PT/EN) document page: privacy policy, terms of use, support.
+// Both languages are rendered; the PT/EN switch shows one. ?lang=en opens in English.
+import Base from '../layouts/Base.astro';
+import { companyInfo } from '../data/company';
+import type { ContentBlock, Lang, LegalDoc } from '../data/legal';
+
+interface Props {
+  docs: Record<Lang, LegalDoc>;
+  title: string;
+  description: string;
+}
+const { docs, title, description } = Astro.props;
+
+const langs: Lang[] = ['pt', 'en'];
+const htmlLang: Record<Lang, string> = { pt: 'pt-BR', en: 'en' };
+const lastUpdatedLabel: Record<Lang, string> = { pt: 'Última atualização', en: 'Last updated' };
+const isExternal = (href: string) => /^(https?:|mailto:)/.test(href);
+const year = new Date().getFullYear();
+---
+<Base title={title} description={description} state="desaquecimento">
+  <section class="block page wrap" data-tone="effort">
+    <div class="grid">
+      <div class="doc__bar">
+        <div class="doc__langs" role="group" aria-label="Idioma / Language">
+          {langs.map((l) => (
+            <button type="button" data-doc-lang={l} aria-pressed={l === 'pt' ? 'true' : 'false'}>{l.toUpperCase()}</button>
+          ))}
+        </div>
+      </div>
+
+      {langs.map((l) => {
+        const doc = docs[l];
+        return (
+          <article class="doc" lang={htmlLang[l]} data-doc={l} hidden={l !== 'pt'} aria-labelledby={`h1-${l}`}>
+            <p class="label">{doc.badge}</p>
+            <h1 id={`h1-${l}`} class="page__h1 doc__h1">{doc.title}</h1>
+            <p class="page__lead">{doc.subtitle}</p>
+            {doc.lastUpdated && <p class="doc__updated mono">{lastUpdatedLabel[l]}: {doc.lastUpdated}</p>}
+
+            <div class="doc__body">
+              {doc.sections.map((s) => (
+                <section aria-labelledby={`${l}-${s.id}`}>
+                  <h2 id={`${l}-${s.id}`}>{s.heading}</h2>
+                  {s.blocks.map((b: ContentBlock) =>
+                    b.type === 'p' ? <p>{b.text}</p>
+                    : b.type === 'list' ? <ul>{b.items.map((i) => <li>{i}</li>)}</ul>
+                    : <p><a class="link" href={b.href} rel={isExternal(b.href) && !b.href.startsWith('mailto:') ? 'noopener' : undefined}>{b.label}</a></p>
+                  )}
+                </section>
+              ))}
+            </div>
+          </article>
+        );
+      })}
+
+      <p class="doc__foot">&copy; {year} {companyInfo.legalEntityName} · <a href="/company/">{companyInfo.productName}</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Delegated once, so it keeps working across view-transition navigations.
+  function show(lang: string) {
+    const docs = document.querySelectorAll<HTMLElement>('[data-doc]');
+    if (!docs.length || ![...docs].some((d) => d.dataset.doc === lang)) return;
+    docs.forEach((d) => { d.hidden = d.dataset.doc !== lang; });
+    document.querySelectorAll<HTMLButtonElement>('[data-doc-lang]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.docLang === lang));
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('[data-doc-lang]');
+    if (btn?.dataset.docLang) show(btn.dataset.docLang);
+  });
+  document.addEventListener('astro:page-load', () => {
+    const lang = new URLSearchParams(location.search).get('lang');
+    if (lang) show(lang);
+  });
+</script>

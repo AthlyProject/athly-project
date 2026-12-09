@@ -1,0 +1,78 @@
+---
+// Public company information (App Store / developer account verification). English on purpose.
+import Base from '../layouts/Base.astro';
+import { companyDisclosure, companyInfo } from '../data/company';
+
+const details = [
+  { label: 'Legal entity', value: companyInfo.legalEntityName },
+  { label: companyInfo.registrationLabel, value: companyInfo.registrationNumber },
+  { label: 'Registered address', value: companyInfo.registeredAddress },
+  { label: 'Country', value: companyInfo.country },
+];
+
+const documents = [
+  { label: 'Privacy Policy', href: '/privacy/?lang=en', text: 'How Athly handles user data, HealthKit data, location, AI processing, and subscriptions.' },
+  { label: 'Terms of Use', href: '/terms/?lang=en', text: 'Service rules, subscriptions, acceptable use, account responsibilities, and product limitations.' },
+  { label: 'Support', href: '/support/?lang=en', text: 'Help, account deletion instructions, and direct support contact.' },
+];
+---
+<Base title="Company Information" description={companyDisclosure} state="desaquecimento">
+  <section class="block page wrap" data-tone="effort" lang="en">
+    <div class="grid">
+      <p class="label co__badge">Official public company website</p>
+      <h1 class="page__h1">{companyInfo.productName}</h1>
+      <div class="page__lead co__lead">
+        <p>{companyDisclosure}</p>
+        <p>
+          Athly is a digital fitness product focused on personalized running plans, workout tracking,
+          Apple Health / HealthKit integration, and AI-assisted training recommendations. This domain is
+          maintained as the public website for product information, company verification, user support,
+          and legal documents.
+        </p>
+      </div>
+
+      <section class="co__section" aria-labelledby="co-details">
+        <h2 id="co-details" class="co__h2">Legal company details</h2>
+        <dl class="co__details">
+          {details.map((d) => (
+            <div class="card card--plain"><dt>{d.label}</dt><dd>{d.value}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="co__section" aria-labelledby="co-docs">
+        <h2 id="co-docs" class="co__h2">Public documents</h2>
+        <ul class="co__cards">
+          {documents.map((d) => (
+            <li class="card card--plain">
+              <h3>{d.label}</h3>
+              <p>{d.text}</p>
+              <a class="link" href={d.href}>Open {d.label}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="co__section" aria-labelledby="co-contact">
+        <h2 id="co-contact" class="co__h2">Contact</h2>
+        <ul class="co__cards">
+          <li class="card card--plain">
+            <h3>Business contact</h3>
+            <p>For App Store, developer account, legal, privacy, or company verification matters.</p>
+            <a class="link" href={`mailto:${companyInfo.legalEmail}`}>{companyInfo.legalEmail}</a>
+          </li>
+          <li class="card card--plain">
+            <h3>Support contact</h3>
+            <p>For app support, account deletion, billing questions, or feedback.</p>
+            <a class="link" href={`mailto:${companyInfo.supportEmail}`}>{companyInfo.supportEmail}</a>
+          </li>
+          <li class="card card--plain">
+            <h3>Official domain</h3>
+            <p>Public website for Athly Project and the operating company information.</p>
+            <a class="link" href={companyInfo.websiteUrl}>{companyInfo.websiteUrl}</a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</Base>

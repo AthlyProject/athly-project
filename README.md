@@ -1,12 +1,12 @@
 # Athly - AI-Powered Workout Planning
 
-Full-stack application for AI-generated workout planning: React frontend and NestJS REST API backend.
+AI-generated workout planning: NestJS REST API backend and the public website (athlyproject.app).
 
 ## Repository structure
 
 | Package           | Description                    |
 |-------------------|--------------------------------|
-| [athly-frontend](./athly-frontend) | React + Vite app (mocked, ready for API) |
+| [athly-frontend](./athly-frontend) | Public website (Astro): landing, company and legal pages |
 | [athly-backend](./athly-backend)   | NestJS REST API + Prisma + PostgreSQL    |
 
 ## Prerequisites 
@@ -38,27 +38,20 @@ npm install
 npm run dev
 ```
 
-App: `http://localhost:5173` (or the port Vite prints)
-
-### Full stack
-
-1. Start the backend (see above), then start the frontend.
-2. To use the real API from the frontend, set in `athly-frontend/.env`:
-   - `VITE_API_URL=http://localhost:4000`
-   - `VITE_USE_REAL_API=true` (when ready to switch from mocks)
+Site: `http://localhost:5173` (needs Node 22+)
 
 ## Tech overview
 
 | Layer     | Stack |
 |----------|--------|
-| **Frontend** | Vite, React 19, TypeScript, React Router, TailwindCSS 4, Zustand, React Hot Toast |
+| **Website**  | Astro, TypeScript, GSAP, Lenis |
 | **Backend**  | NestJS, Prisma, PostgreSQL, JWT, class-validator |
 
 ## Documentation
 
 - **Backend**: [athly-backend/README.md](./athly-backend/README.md) — setup, endpoints, auth, scripts.
 - **API reference**: [athly-backend/REST_API_DOCUMENTATION.md](./athly-backend/REST_API_DOCUMENTATION.md) — REST endpoints and types.
-- **Frontend**: [athly-frontend/README.md](./athly-frontend/README.md) — structure, routes, mocked login, integration notes.
+- **Frontend**: [athly-frontend/README.md](./athly-frontend/README.md) — pages, development and deploy.
 
 ## Releases
 

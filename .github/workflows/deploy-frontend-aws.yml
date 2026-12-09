@@ -25,11 +25,9 @@ jobs:
       - name: ⚙️ Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24' # the Astro landing (athly-frontend/landing) requires Node >= 22
+          node-version: '24' # Astro requires Node >= 22
           cache: 'npm'
-          cache-dependency-path: |
-            ./athly-frontend/package-lock.json
-            ./athly-frontend/landing/package-lock.json
+          cache-dependency-path: './athly-frontend/package-lock.json'
 
       - name: 📦 Install Dependencies
         run: npm ci
@@ -51,17 +49,13 @@ jobs:
         run: aws s3 sync dist s3://${{ secrets.AWS_S3_BUCKET_NAME }} --delete
 
       - name: 🌐 Upload page entry points
-        # dist/index.html is the Astro landing (home page); dist/app.html is the React
-        # app that renders the public company and legal pages below.
+        # Astro writes each page as <page>/index.html. Also upload it as <page> so links
+        # without a trailing slash (e.g. athlyproject.app/privacy from the iOS app) resolve.
         run: |
-          for route in company privacy terms support; do
-            aws s3 cp dist/app.html "s3://${{ secrets.AWS_S3_BUCKET_NAME }}/${route}" \
-              --content-type "text/html; charset=utf-8"
-            aws s3 cp dist/app.html "s3://${{ secrets.AWS_S3_BUCKET_NAME }}/${route}/index.html" \
+          for page in company privacy terms support perguntas; do
+            aws s3 cp "dist/${page}/index.html" "s3://${{ secrets.AWS_S3_BUCKET_NAME }}/${page}" \
               --content-type "text/html; charset=utf-8"
           done
-          aws s3 cp dist/perguntas/index.html "s3://${{ secrets.AWS_S3_BUCKET_NAME }}/perguntas" \
-            --content-type "text/html; charset=utf-8"
 
       - name: 🔄 Invalidate CloudFront
         # Invalida o cache no CDN para garantir que os usuários vejam a versão nova

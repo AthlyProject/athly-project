@@ -16,8 +16,8 @@ export const site = {
   // Fill with the App Store prices (e.g. 'R$ 29,90'). The FAQ shows them only when set.
   price: { monthly: '', yearly: '' },
   support: 'mailto:support@athlyproject.app', // from the app's SupportView
-  privacy: 'https://athlyproject.app/privacy',
-  terms: 'https://athlyproject.app/terms',
+  privacy: '/privacy/',
+  terms: '/terms/',
   cta: 'Começar meu plano grátis',
 };
 
