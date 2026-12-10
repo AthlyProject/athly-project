@@ -1,3 +1,12 @@
+## [1.21.6](https://github.com/AthlyProject/athly-project/compare/v1.21.5...v1.21.6) (2026-12-10)
+
+
+### Bug Fixes
+
+* **frontend:** serve pages at their trailing-slash URLs ([4f3d8b3](https://github.com/AthlyProject/athly-project/commit/4f3d8b3727d89b2765bc33bb0d8a93305094030d))
+* improvements ([1940873](https://github.com/AthlyProject/athly-project/commit/194087331595b7e335281e354a174a3630310013))
+* improvements ([3b436b0](https://github.com/AthlyProject/athly-project/commit/3b436b0aac5bcb0a4e4e92d00225f4e9ffc4dc7d))
+
 ## [1.21.5](https://github.com/AthlyProject/athly-project/compare/v1.21.4...v1.21.5) (2026-12-10)
 
 
