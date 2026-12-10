@@ -5,11 +5,19 @@ const { current } = Astro.props as { current?: string };
 ---
 <header class="header">
   <div class="wrap header__bar">
-    <a class="logo" href={withBase('/')} aria-label="Athly, início"><img class="logo__mark" src="/logo-96.png" alt="" width="32" height="32" />Athly</a>
+    <a class="logo" href={withBase('/')} aria-label="Athly, início"><img class="logo__mark" src={withBase('/logo-96.png')} alt="" width="32" height="32" />Athly</a>
     <nav class="nav" aria-label="Principal">
-      <a class="hide-s" href={withBase('/#tiro-1')}>Como funciona</a>
+      <a href={withBase('/#tiro-1')}>Como funciona</a>
       <a href={withBase('/perguntas/')} aria-current={current === 'perguntas' ? 'page' : undefined}>Perguntas</a>
       <span class="header__cta"><Cta small /></span>
     </nav>
   </div>
 </header>
+<script>
+  // The header's rule appears once the page has moved off the top.
+  const sync = () => document.documentElement.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', sync, { passive: true });
+  document.addEventListener('astro:page-load', sync);
+  document.addEventListener('astro:after-swap', sync);
+  sync();
+</script>

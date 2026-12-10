@@ -24,6 +24,8 @@ function splitTween(el: HTMLElement, isIntro: boolean) {
   SplitText.create(el, {
     type: type === 'lines' ? 'lines' : `lines,${type}`,
     mask: 'lines',
+    // aria-label is only valid on headings here; a split <p> keeps its text readable as is
+    aria: /^H[1-6]$/.test(el.tagName) ? 'auto' : 'none',
     autoSplit: true,
     linesClass: 'split-line',
     onSplit(self) {

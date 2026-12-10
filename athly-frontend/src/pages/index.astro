@@ -19,11 +19,6 @@ const status = (w: (typeof week)[number], i: number) =>
           <Cta large />
           <span class="hero__note">14 dias grátis na App Store. Só para iPhone.</span>
         </div>
-        <dl class="hero__stats" data-reveal="fade" data-intro data-delay="0.45">
-          <div><dt>Perguntas para começar</dt><dd>5</dd></div>
-          <div><dt>Dias grátis</dt><dd>14</dd></div>
-          <div><dt>Idiomas da voz</dt><dd>PT · EN · DE</dd></div>
-        </dl>
       </div>
       <div class="hero__phone" data-reveal="up" data-intro data-delay="0.2">
         <div class="iphone" role="img" aria-label="Tela de corrida do app Athly durante o treino intervalado: tempo, distância, ritmo, frequência cardíaca e o bloco atual">
@@ -36,7 +31,7 @@ const status = (w: (typeof week)[number], i: number) =>
             </div>
             <div class="sc">
               <div class="run-timer">
-                <div class="run-big grad-text" data-hero-clock>00:00</div>
+                <div class="run-big" data-hero-clock>00:00</div>
                 <div class="run-lbl">Tempo decorrido</div>
               </div>
               <div class="run-3col">
@@ -65,9 +60,9 @@ const status = (w: (typeof week)[number], i: number) =>
   <section class="block tiro wrap" id="tiro-1" data-block="tiro-1" data-tone="effort" aria-labelledby="t1">
     <div class="grid">
       <div class="tiro__text">
-        <p class="tiro__count" aria-hidden="true"><b class="grad-text">1/4</b><small>tiro de 400&nbsp;m a 5:10</small></p>
         <h2 id="t1" class="title tiro__h2" data-split="lines">Cinco perguntas montam a primeira semana</h2>
         <p class="tiro__body" data-reveal="up">Responda como você corre hoje: a Athly ajusta os treinos às suas respostas. Os dias podem mudar depois, no perfil.</p>
+        <p class="tiro__count" aria-hidden="true"><b>Tiro 1/4</b><span>400&nbsp;m a 5:10</span></p>
       </div>
       <ol class="qlist tiro__aside" data-reveal="up">
         <li><span class="n">01</span><span class="k">Seu nível no momento</span><span class="v">Nunca corri de forma consistente</span></li>
@@ -82,22 +77,21 @@ const status = (w: (typeof week)[number], i: number) =>
   <!-- RECUPERAÇÃO 1: voice -->
   <section class="block rec wrap" id="rec-1" data-block="rec-1" data-tone="rest" aria-labelledby="r1">
     <div class="grid">
-      <h2 id="r1" class="sr-only">Avisos por voz durante o treino</h2>
       <p class="cue" data-split="words"><span class="cue__wave" aria-hidden="true">{wave.map((h) => <i style={`--h:${h}%`}></i>)}</span>“Recuperação. 90 segundos.”</p>
       <div class="rec__side" data-reveal="up">
-        <p class="label">Voz do treino</p>
+        <h2 id="r1" class="rec__h2">Avisos por voz durante o treino</h2>
         <p class="rec__body">A voz avisa o começo e o fim de cada bloco, quantos tiros faltam e quando você bate a meta. Em português, inglês ou alemão.</p>
       </div>
     </div>
   </section>
 
   <!-- TIRO 2: the week -->
-  <section class="block tiro wrap" id="tiro-2" data-block="tiro-2" data-tone="effort" aria-labelledby="t2">
+  <section class="block tiro tiro--wide wrap" id="tiro-2" data-block="tiro-2" data-tone="effort" aria-labelledby="t2">
     <div class="grid">
       <div class="tiro__text">
-        <p class="tiro__count" aria-hidden="true"><b class="grad-text">2/4</b><small>tiro de 400&nbsp;m a 5:08</small></p>
         <h2 id="t2" class="title tiro__h2" data-split="lines">Uma semana com tiros, longão e regenerativo</h2>
         <p class="tiro__body" data-reveal="up">Tiros são trechos rápidos, o longão é a corrida longa da semana e o regenerativo é leve, para recuperar. Cada treino chega com blocos, ritmo e o dia em que cai. <strong>Esta é uma semana de exemplo</strong> para quem treina quatro dias.</p>
+        <p class="tiro__count" aria-hidden="true"><b>Tiro 2/4</b><span>400&nbsp;m a 5:08</span></p>
       </div>
       <ol class="wk tiro__aside" data-reveal="up" aria-label="Semana de exemplo">
         {week.map((w, i) => {
@@ -117,22 +111,21 @@ const status = (w: (typeof week)[number], i: number) =>
   <!-- RECUPERAÇÃO 2: lock screen -->
   <section class="block rec wrap" id="rec-2" data-block="rec-2" data-tone="rest" aria-labelledby="r2">
     <div class="grid">
-      <h2 id="r2" class="sr-only">Pace e frequência cardíaca na tela bloqueada</h2>
       <p class="cue" data-split="words"><span class="cue__wave" aria-hidden="true">{wave.slice().reverse().map((h) => <i style={`--h:${h}%`}></i>)}</span>“Faltam dois tiros.”</p>
       <div class="rec__side" data-reveal="up">
-        <p class="label">Tela bloqueada</p>
-        <p class="rec__body">Com o celular no bolso, o pace (seu ritmo por km) e a frequência cardíaca ficam na tela bloqueada, pela Live Activity do iPhone.</p>
+        <h2 id="r2" class="rec__h2">Pace e frequência cardíaca na tela bloqueada</h2>
+        <p class="rec__body">Com o celular no bolso, o pace (seu ritmo por km) e a frequência cardíaca ficam num card ao vivo na tela bloqueada: a Live Activity do iPhone.</p>
       </div>
     </div>
   </section>
 
   <!-- TIRO 3: prescribed vs executed -->
-  <section class="block tiro wrap" id="tiro-3" data-block="tiro-3" data-tone="effort" aria-labelledby="t3">
+  <section class="block tiro tiro--wide tiro--pair wrap" id="tiro-3" data-block="tiro-3" data-tone="effort" aria-labelledby="t3">
     <div class="grid">
       <div class="tiro__text">
-        <p class="tiro__count" aria-hidden="true"><b class="grad-text">3/4</b><small>tiro de 400&nbsp;m a 5:06</small></p>
         <h2 id="t3" class="title tiro__h2" data-split="lines">O prescrito ao lado do que você correu</h2>
         <p class="tiro__body" data-reveal="up">Correu com o Apple Watch ou outro app? A Athly encontra a corrida no Apple Health e pergunta se aquele treino estava no seu plano. Arquivos <strong>FIT, TCX e GPX</strong> exportados do relógio também entram.</p>
+        <p class="tiro__count" aria-hidden="true"><b>Tiro 3/4</b><span>400&nbsp;m a 5:06</span></p>
       </div>
       <div class="pair tiro__aside" data-reveal="up">
         <div class="card card--plain">
@@ -150,12 +143,11 @@ const status = (w: (typeof week)[number], i: number) =>
   <!-- RECUPERAÇÃO 3: heart rate zones -->
   <section class="block rec wrap" id="rec-3" data-block="rec-3" data-tone="rest" aria-labelledby="r3">
     <div class="grid">
-      <h2 id="r3" class="sr-only">Zonas de frequência cardíaca</h2>
       <p class="cue" data-split="words"><span class="cue__wave" aria-hidden="true">{wave.map((h) => <i style={`--h:${h}%`}></i>)}</span>“Zona 2. Segura o ritmo.”</p>
       <div class="rec__side" data-reveal="up">
-        <p class="label">Zonas de FC</p>
-        <p class="rec__body">As zonas de FC (frequência cardíaca) saem da sua FC de repouso e da maior FC dos últimos 90 dias. Valores que você informa têm prioridade.</p>
-        <div class="zones" aria-label="Exemplo de zonas de frequência cardíaca">
+        <h2 id="r3" class="rec__h2">Zonas de frequência cardíaca</h2>
+        <p class="rec__body">As zonas de FC (frequência cardíaca) saem da sua FC de repouso e da maior FC dos últimos 90 dias. Valores que você informa têm prioridade. Na zona 2 o ritmo é leve, de conseguir conversar.</p>
+        <div class="zones" role="img" aria-label="Exemplo de zonas de frequência cardíaca">
           <div><span>Z1</span><i style="transform:scaleX(.4)"></i><span>108 a 128 bpm</span></div>
           <div><span>Z2</span><i style="transform:scaleX(.55)"></i><span>128 a 147 bpm</span></div>
           <div><span>Z3</span><i style="transform:scaleX(.7)"></i><span>147 a 163 bpm</span></div>
@@ -170,9 +162,9 @@ const status = (w: (typeof week)[number], i: number) =>
   <section class="block tiro wrap" id="tiro-4" data-block="tiro-4" data-tone="effort" aria-labelledby="t4">
     <div class="grid">
       <div class="tiro__text">
-        <p class="tiro__count" aria-hidden="true"><b class="grad-text">4/4</b><small>tiro de 400&nbsp;m a 5:04</small></p>
         <h2 id="t4" class="title tiro__h2" data-split="lines">Meta de tempo ou só evoluir</h2>
         <p class="tiro__body" data-reveal="up">O questionário pergunta como você quer que a IA monte o treino. Dá para trocar de objetivo quando quiser.</p>
+        <p class="tiro__count" aria-hidden="true"><b>Tiro 4/4</b><span>400&nbsp;m a 5:04</span></p>
       </div>
       <div class="goals" data-reveal="up">
         <div class="card card--insight goal">
@@ -220,7 +212,7 @@ const status = (w: (typeof week)[number], i: number) =>
           {nextWeek.map((h, i) => (
             <div class:list={['weekchart__day', { 'is-today': i === 2, 'is-on': h > 0.1 }]} data-day={i} style={`--h:${h}`}>
               <div class="weekchart__bar"></div>
-              {i === 2 && <span class="weekchart__note" data-fold-note>Seu intervalado</span>}
+              {i === 2 && <span class="weekchart__note" data-fold-note>Seu intervalado · 30 min</span>}
             </div>
           ))}
           <div class="fold" aria-hidden="true">
@@ -232,7 +224,7 @@ const status = (w: (typeof week)[number], i: number) =>
     </div>
     <footer class="wrap">
       <div class="footer">
-        <div class="footer__brand"><img class="logo__mark" src="/logo-96.png" alt="" width="32" height="32" /><span><b>Athly</b>© 2026. Planos de corrida com IA para iPhone.</span></div>
+        <div class="footer__brand"><img class="logo__mark" src={withBase('/logo-96.png')} alt="" width="32" height="32" /><span><b>Athly</b>© 2026. Planos de corrida com IA para iPhone.</span></div>
         <nav aria-label="Rodapé">
           <a href={withBase('/perguntas/')}>Perguntas</a>
           <a href={site.support}>Suporte</a>

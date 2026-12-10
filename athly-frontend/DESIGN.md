@@ -46,21 +46,34 @@ verbatim into `src/styles/tokens.css`; components follow its specs.
   reaches 4.7:1 (white on the raw gradient's sky end is 3.1:1).
 - Kept from the concept: the session strip, voice cues, the fold into next week.
 
-## Composition plan
+## Composition plan (as built)
 ```
-HERO (aquecimento)    [meta: Quarta · Intervalado]                 [00:00]
-                      PLANO DE CORRIDA COM IA
-                      QUE SE AJUSTA TODA SEMANA            lead / CTA
-TIRO 1 (dark, poster) TIRO 1/4 mega mono   |  h2 + 5 questions list (index rows)
-REC 1 (light, statement) “Recuperação. 90 segundos.” set large + one sentence
-TIRO 2 (dark, data)   the week typeset as a timetable, SEG..DOM rows
-REC 2 (light)         cue + lock screen sentence
-TIRO 3 (dark, pair)   prescrito | executado two big columns of numbers
-REC 3 (light)         cue + HR zones as five rules
-TIRO 4 (dark, split)  two goal types typeset huge, left/right
-DESAQUEC. (light)     3 questions, link to /perguntas/
-FINALE (ink)          next week: 7 bars rise, CTA, footer links
+HERO (aquecimento)    H1 + lead + CTA                  | HTML iPhone running the session clock
+                      scroll holds here while the phone runs the warm-up (desktop 1.4 screens,
+                      phone 0.55); only the H1 and lead step back, the CTA stays at full strength
+TIRO 1 (dark, split)  h2 + body + "Tiro 1/4" split line | the 5 questions as index rows
+REC 1 (surface)       “Recuperação. 90 segundos.” set large | visible feature h2 + one sentence
+TIRO 2 (dark, wide)   copy on top; the week as a 7-column timetable across the grid
+REC 2 (surface)       cue | lock screen h2 + sentence
+TIRO 3 (dark, wide)   the centrepiece: prescrito | executado, three big numbers each
+REC 3 (surface)       cue | HR zones h2 + sentence + five rules
+TIRO 4 (dark, split)  h2 + body | two goal cards
+DESAQUEC. (surface)   3 questions, link to /perguntas/
+FINALE (ink)          next week: the session folds into Wednesday, CTA, footer links
 ```
-Genericness test: a generic model would ship phone mockups and three feature cards (v1 did
-the phones). Changed: no device mockups, no cards; the product is shown through its own data
-typeset (week table, prescribed vs executed, cues).
+Sections take the height of their content; only the hero and the finale fill the viewport.
+
+## Rules
+- **The HTML iPhone stays.** It is the one device mockup, and it earns its place by running the
+  same session clock as the strip. No other mockups; no screenshots in device frames until real app
+  screenshots exist.
+- **Gradient budget.** `--grad` appears on the primary buttons and on two headline phrases only
+  ("toda semana", "correu nesta"). Counters, clocks, bars, zones and the strip are solid
+  `--primary` (rest blocks at 45%).
+- **No eyebrows.** The rep counter is a split line under the body ("Tiro 2/4 · 400 m a 5:08"),
+  never a label above a heading. Recovery sections carry a visible h2; the voice line is the
+  illustration, not the headline.
+- **One CTA in view.** On phones the strip's button stays hidden while the hero CTA is on screen.
+- **Phone strip.** Below 768px the session track is a 3px progress line on the strip's top edge.
+- **Glows** sit on sections clipped with `clip-path: inset(0 -100vmax)`, so they reach past the
+  1280px column without hard edges; `html { overflow-x: clip }` keeps the page from widening.

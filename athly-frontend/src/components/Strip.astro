@@ -2,7 +2,7 @@
 import { session, site } from '../data/site';
 const heights: Record<string, string> = { warm: '55%', rep: '100%', rec: '34%', cool: '46%' };
 ---
-<div class="strip" transition:persist="strip">
+<aside class="strip" transition:persist="strip" aria-label="Sessão de exemplo e download">
   <div class="strip__in">
     <div class="strip__now" aria-hidden="true">
       <span class="strip__label" data-s-label>Aquecimento</span>
@@ -20,4 +20,4 @@ const heights: Record<string, string> = { warm: '55%', rep: '100%', rec: '34%', 
     </div>
     <a class="btn btn--primary strip__cta" href={site.appStore} rel="noopener">{site.cta}</a>
   </div>
-</div>
+</aside>

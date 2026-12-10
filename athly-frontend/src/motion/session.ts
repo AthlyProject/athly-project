@@ -126,6 +126,14 @@ export function startSession() {
       pinHero();
       requestAnimationFrame(read);
     }
+    // one CTA at a time: the strip's button waits until the hero's has scrolled away
+    const heroCta = $('.hero__act .btn');
+    const html = document.documentElement;
+    let io: IntersectionObserver | null = null;
+    if (heroCta) {
+      io = new IntersectionObserver(([e]) => html.classList.toggle('cta-in-view', e.isIntersecting));
+      io.observe(heroCta);
+    }
     // idle: the live readouts breathe while the session runs, the voice waves pulse in view
     const waves = [...document.querySelectorAll<HTMLElement>('.cue__wave i')];
     const colon = $('[data-hero-clock]');
@@ -137,7 +145,7 @@ export function startSession() {
       if (colon) colon.style.opacity = String(0.75 + 0.25 * Math.cos(idle.t * Math.PI));
     };
     gsap.ticker.add(tick);
-    return () => { gsap.ticker.remove(tick); sections = []; finale = null; heroPin = null; };
+    return () => { gsap.ticker.remove(tick); sections = []; finale = null; heroPin = null; io?.disconnect(); html.classList.remove('cta-in-view'); };
   });
 }
 
@@ -148,7 +156,7 @@ function pinHero() {
   const hero = $('#aquecimento');
   const phone = $('.hero__phone');
   const device = $('.hero__phone .iphone');
-  const copy = $('.hero__copy');
+  const copy = [...document.querySelectorAll<HTMLElement>('.hero__h1, .hero__lead')];
   if (!hero || !phone || !device || prefersReducedMotion()) return;
   const desktop = !isMobile();
   const tl = gsap.timeline({
@@ -168,7 +176,7 @@ function pinHero() {
   // step in, hold while the clock runs, step back as the page lets go
   tl.to(device, { scale: desktop ? 1.06 : 1.03, duration: 0.15, ease: 'power2.out' }, 0)
     .to(device, { scale: 1, duration: 0.12, ease: 'power2.in' }, 0.88);
-  if (desktop && copy) {
+  if (desktop && copy.length) {
     tl.to(copy, { autoAlpha: 0.28, filter: 'blur(2px)', duration: 0.15, ease: 'power2.out' }, 0)
       .to(copy, { autoAlpha: 1, filter: 'blur(0px)', duration: 0.12, ease: 'power2.in' }, 0.88);
   }
