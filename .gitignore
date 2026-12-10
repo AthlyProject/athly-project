@@ -26,3 +26,6 @@ athly-garmin/spike/fixtures/
 athly-garmin/spike/node_modules/
 *.der
 *.pem
+
+# macOS folder metadata
+.DS_Store
