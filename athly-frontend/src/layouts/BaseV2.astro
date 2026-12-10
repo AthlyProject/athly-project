@@ -1,0 +1,61 @@
+---
+// Layout for the v2 landing ("Monte sua semana"). Standalone on purpose: it does not load the
+// curtain, ClientRouter, motion engine or session strip used by Base.astro, which the v2 page doesn't use.
+import { site } from '../data/site';
+import { withBase } from '../data/base';
+import '../styles/v2.css';
+
+interface Props { title?: string; description?: string; image?: string; noindex?: boolean }
+const {
+  title,
+  description = 'Responda poucas perguntas e receba uma semana de treinos de corrida no iPhone. A Athly refaz a semana seguinte com o que você correu. 14 dias grátis.',
+  image = withBase('/og.png'),
+  noindex = true, // v2 is under test: keep it out of search until it replaces the home page
+} = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: plano de corrida com IA para iPhone`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = new URL(image, Astro.site ?? site.url).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: site.name,
+  operatingSystem: 'iOS',
+  applicationCategory: 'HealthApplication',
+  description: site.description,
+  url: site.url,
+  inLanguage: 'pt-BR',
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#060810" />
+    {site.appStoreId && <meta name="apple-itunes-app" content={`app-id=${site.appStoreId}`} />}
+    <link rel="icon" href={withBase('/favicon-48x48.png')} sizes="48x48" type="image/png" />
+    <link rel="icon" href={withBase('/favicon-32x32.png')} sizes="32x32" type="image/png" />
+    <link rel="icon" href={withBase('/favicon-16x16.png')} sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preload" href={withBase('/fonts/space-grotesk-300_700-normal.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('/fonts/jetbrains-mono-400_700-normal.woff2')} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

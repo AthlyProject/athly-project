@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-10T21:33:41.458Z",
+        "reason": "Brand typeface: defined in Athly Design System v2 (design-system/athly-design-system.html, src/styles/tokens.css); agent decision based on that evidence"
+      }
+    ]
+  }
+}

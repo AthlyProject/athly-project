@@ -5,7 +5,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://athlyproject.app',
   trailingSlash: 'never',
-  integrations: [sitemap()],
+  // /v2 is the landing under test (noindex); keep it out of the sitemap until it replaces /.
+  integrations: [sitemap({ filter: (page) => !/\/v2(\/|$)/.test(new URL(page).pathname) })],
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   build: { inlineStylesheets: 'auto' },
 });

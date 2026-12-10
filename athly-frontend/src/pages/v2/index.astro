@@ -1,0 +1,499 @@
+---
+import BaseV2 from '../../layouts/BaseV2.astro';
+import { site, faq } from '../../data/site';
+import { withBase } from '../../data/base';
+
+// FAQ order on this page: the three install doubts first, then the rest.
+const first = ['Serve para quem está começando?', 'Preciso de relógio?', 'Quanto custa?'];
+const faqOrdered = [...first.map((q) => faq.find((f) => f.q === q)!), ...faq.filter((f) => !first.includes(f.q))];
+const price = site.price;
+const toNumber = (s: string) => Number(s.replace(/[^\d,]/g, '').replace(',', '.'));
+// Prices live in data/site.ts; when empty, the cards point to the App Store instead of showing a number.
+const yearlyPerMonth = price.yearly ? 'R$ ' + (toNumber(price.yearly) / 12).toFixed(2).replace('.', ',') : '';
+---
+<BaseV2 title="Monte sua semana de corrida">
+  <header class="header">
+    <div class="wrap header__bar">
+      <a class="logo" href={withBase('/v2')} aria-label="Athly, início"><img src={withBase('/logo-96.png')} alt="" width="96" height="92" />Athly</a>
+      <nav class="nav" aria-label="Principal">
+        <div class="nav__links" id="nav-links">
+          <a href="#monte">Monte sua semana</a>
+          <a href="#refaz">Como se refaz</a>
+          <a href="#corrida">Na corrida</a>
+          <a href="#preco">Preço</a>
+          <a href="#perguntas">Perguntas</a>
+        </div>
+        <a class="btn btn--primary btn--sm header__cta" href={site.appStore} target="_blank" rel="noopener">Baixar na App Store</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+          <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- HERO + builder -->
+    <section class="hero" id="monte" aria-labelledby="h1">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="label">Plano de corrida com IA · iPhone</p>
+          <h1 id="h1">A semana de treino que se <span class="grad-text">refaz com você</span></h1>
+          <p class="lead">Responda poucas perguntas e a Athly monta seus treinos da semana: tiros, longão e regenerativo, com ritmo e dia certos. Na segunda seguinte, o plano é refeito com as corridas que você registrou no Apple&nbsp;Health.</p>
+          <div class="hero__act" id="hero-cta">
+            <a class="btn btn--primary btn--lg" href={site.appStore} target="_blank" rel="noopener">
+              {site.cta}
+              <svg class="od-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+            </a>
+            <span class="hero__note">14 dias grátis na App Store. Só para iPhone.</span>
+          </div>
+          <dl class="hero__facts">
+            <div class="od-stat"><dt class="sr-only">Perguntas</dt><dd><b>5</b></dd><span>perguntas no questionário</span></div>
+            <div class="od-stat"><dt class="sr-only">Idiomas</dt><dd><b>3</b></dd><span>idiomas na voz do treino</span></div>
+            <div class="od-stat"><dt class="sr-only">Teste</dt><dd><b class="od-nowrap">14 dias</b></dd><span>grátis, com tudo liberado</span></div>
+          </dl>
+        </div>
+
+        <div class="builder" aria-labelledby="builder-title">
+          <div class="builder__head">
+            <h2 id="builder-title">Monte uma semana de exemplo</h2>
+            <span class="example-tag">Exemplo ilustrativo</span>
+          </div>
+          <fieldset class="q">
+            <legend>Seu nível no momento</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="level" value="0" checked /><span>Começando agora</span></label>
+              <label class="chip"><input type="radio" name="level" value="1" /><span>Corro às vezes</span></label>
+              <label class="chip"><input type="radio" name="level" value="2" /><span>Treino há anos</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q">
+            <legend>Dias de treino por semana</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="days" value="3" /><span>3 dias</span></label>
+              <label class="chip"><input type="radio" name="days" value="4" checked /><span>4 dias</span></label>
+              <label class="chip"><input type="radio" name="days" value="5" /><span>5 dias</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q">
+            <legend>O que você quer alcançar</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="goal" value="base" checked /><span>Só evoluir</span></label>
+              <label class="chip"><input type="radio" name="goal" value="5k" /><span>5 km</span></label>
+              <label class="chip"><input type="radio" name="goal" value="10k" /><span>10 km</span></label>
+              <label class="chip"><input type="radio" name="goal" value="21k" /><span>Meia maratona</span></label>
+            </div>
+          </fieldset>
+          <ol class="week" id="week" aria-live="polite" aria-label="Semana de exemplo"></ol>
+          <div class="legend" aria-hidden="true"><span><i></i>Leve</span><span><i class="k-hard"></i>Forte</span><span><i class="k-long"></i>Longão</span></div>
+          <p class="week__sum" id="week-sum"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADAPT -->
+    <section class="section--alt" id="refaz" aria-labelledby="refaz-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="label">Toda segunda-feira</p>
+          <h2 class="title" id="refaz-title">O plano lê o que você correu e refaz a próxima semana</h2>
+          <p class="lead">A Athly compara o treino prescrito com o executado, encontrado no Apple Health. Escolha o que aconteceu na semana e veja a próxima mudar.</p>
+        </div>
+        <div class="adapt__grid">
+          <div class="adapt__controls" role="group" aria-label="O que aconteceu nesta semana">
+            <button class="scenario" type="button" data-scenario="plan" aria-pressed="true">
+              <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span><b>Corri conforme o plano</b><small>Os quatro treinos, no ritmo pedido</small></span>
+            </button>
+            <button class="scenario" type="button" data-scenario="fast" aria-pressed="false">
+              <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg>
+              <span><b>Corri mais rápido</b><small>Tiros abaixo do pace prescrito</small></span>
+            </button>
+            <button class="scenario" type="button" data-scenario="miss" aria-pressed="false">
+              <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+              <span><b>Perdi um treino</b><small>A sexta-feira ficou de fora</small></span>
+            </button>
+            <p>Valores de exemplo para quem treina quatro dias. No app, a conta usa as suas corridas reais.</p>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card__head">
+              <h3>Esta semana e a próxima, em km</h3>
+              <span class="example-tag">Exemplo</span>
+            </div>
+            <svg class="chart" id="chart" viewBox="0 0 640 300" role="img" aria-labelledby="chart-desc">
+              <desc id="chart-desc">Gráfico de barras com os quilômetros por dia desta semana, prescritos e executados, e da próxima semana.</desc>
+              <g id="chart-g"></g>
+            </svg>
+            <div class="chart-legend" aria-hidden="true">
+              <span><i style="border:1.5px dashed #8593A8"></i>Prescrito</span>
+              <span><i style="background:#0EA5E9"></i>Executado</span>
+              <span><i style="background:#7C3AED"></i>Próxima semana</span>
+            </div>
+            <div class="verdict">
+              <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.5l-4.5 3.9L17 19l-5-3-5 3 1.5-5.6L4 9.5l5.8-.9z"/></svg>
+              <p id="verdict" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DURING THE RUN -->
+    <section id="corrida" aria-labelledby="run-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="label">Durante a corrida</p>
+          <h2 class="title" id="run-title">Você corre. O celular fica no bolso.</h2>
+        </div>
+        <div class="run__grid">
+          <div class="tabs" role="tablist" aria-label="Recursos durante a corrida" aria-orientation="vertical">
+            <button class="tab" role="tab" id="tab-voz" aria-controls="phone-panel" aria-selected="true" data-screen="voz" type="button">
+              <span class="tab__n">01</span><b>Avisos por voz</b>
+              <p>A voz avisa o começo e o fim de cada bloco, quantos tiros faltam e quando você bate a meta. Em português, inglês ou alemão.</p>
+            </button>
+            <button class="tab" role="tab" id="tab-lock" aria-controls="phone-panel" aria-selected="false" tabindex="-1" data-screen="lock" type="button">
+              <span class="tab__n">02</span><b>Tela bloqueada ao vivo</b>
+              <p>Pace e frequência cardíaca ficam num card ao vivo na tela bloqueada, a Live Activity do iPhone. Sem desbloquear no meio do tiro.</p>
+            </button>
+            <button class="tab" role="tab" id="tab-fc" aria-controls="phone-panel" aria-selected="false" tabindex="-1" data-screen="fc" type="button">
+              <span class="tab__n">03</span><b>Zonas de frequência cardíaca</b>
+              <p>As zonas saem da sua FC de repouso e da maior FC dos últimos 90 dias. Valores que você informa têm prioridade. Na zona 2, dá para conversar.</p>
+            </button>
+          </div>
+          <div class="phone" aria-hidden="false">
+            <div class="phone__screen">
+              <div class="phone__island" aria-hidden="true"></div>
+              <div class="phone__status" aria-hidden="true"><span>7:24</span><span>● 5G</span></div>
+              <div id="phone-panel" role="tabpanel" aria-labelledby="tab-voz"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOALS -->
+    <section class="section--alt" aria-labelledby="goals-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="label">Dois jeitos de treinar</p>
+          <h2 class="title" id="goals-title">Meta de tempo ou só evoluir</h2>
+          <p class="lead">O questionário pergunta como você quer que a IA monte o treino. Dá para trocar de objetivo quando quiser.</p>
+        </div>
+        <div class="goals">
+          <article class="goal goal--insight">
+            <p class="label">✦ Tempo alvo</p>
+            <h3>Defina um tempo e a IA cria um plano para você bater</h3>
+            <p>Escolha a distância e o tempo. O app mostra o tempo realista até a data da prova.</p>
+            <p class="goal__foot">Exemplo: tempo realista até a data, 56:40</p>
+          </article>
+          <article class="goal">
+            <p class="label">Condicionamento</p>
+            <h3>Evoluir sem meta específica</h3>
+            <p>Sem prova marcada, o plano constrói resistência. Dá para começar do zero, com 4&nbsp;km sem parar como objetivo.</p>
+            <p class="goal__foot">Lembrete às 7h no dia do treino</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section aria-labelledby="src-title">
+      <div class="wrap sources">
+        <div class="sec-head" style="margin-bottom:0">
+          <p class="label">Relógio opcional</p>
+          <h2 class="title" id="src-title">Correu com outro app? A corrida entra mesmo assim.</h2>
+          <p class="lead">A Athly encontra a corrida no Apple Health e pergunta se aquele treino estava no plano. Arquivos exportados do relógio também entram.</p>
+        </div>
+        <ul class="files">
+          <li class="file">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
+            <b>Health</b><span>Apple Health</span>
+          </li>
+          <li class="file">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>
+            <b>FIT</b><span>Garmin e outros</span>
+          </li>
+          <li class="file">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>
+            <b>TCX</b><span>Arquivo de treino</span>
+          </li>
+          <li class="file">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>
+            <b>GPX</b><span>Trajeto com GPS</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section--alt" id="preco" aria-labelledby="price-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="label">Preço</p>
+          <h2 class="title" id="price-title">14 dias grátis, com tudo liberado</h2>
+          <p class="lead">Depois, assinatura pela App Store. Você cancela nos ajustes da própria App Store.</p>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <div class="plan__top"><h3>Mensal</h3></div>
+            <p class="plan__price"><b class="od-nowrap">{price.monthly || 'Na App Store'}</b>{price.monthly && <span>por mês</span>}</p>
+            <ul>
+              <li><svg class="od-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3L13 4.5"/></svg>Plano refeito toda semana</li>
+              <li><svg class="od-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3L13 4.5"/></svg>Voz, tela bloqueada e zonas de FC</li>
+            </ul>
+          </article>
+          <article class="plan plan--best">
+            <div class="plan__top"><h3>Anual</h3><span class="badge">Menor preço por mês</span></div>
+            <p class="plan__price"><b class="od-nowrap">{price.yearly || 'Na App Store'}</b>{price.yearly && <span>por ano</span>}</p>
+            <ul>
+              <li><svg class="od-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3L13 4.5"/></svg>Tudo do mensal</li>
+              {yearlyPerMonth && <li><svg class="od-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3L13 4.5"/></svg>Equivale a <span class="od-nowrap">{yearlyPerMonth}</span> por mês</li>}
+            </ul>
+          </article>
+        </div>
+        <div class="pricing__act">
+          <a class="btn btn--primary btn--lg" href={site.appStore} target="_blank" rel="noopener">{site.cta}</a>
+          <p>O teste começa na App Store. Os preços podem variar conforme a região da sua conta.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="perguntas" aria-labelledby="faq-title">
+      <div class="wrap faq__grid">
+        <div class="sec-head" style="margin-bottom:0">
+          <p class="label">Perguntas</p>
+          <h2 class="title" id="faq-title">Antes de começar</h2>
+          <p class="lead">Não achou o que procurava? Escreva para <a href={site.support}>{site.support.replace('mailto:', '')}</a>.</p>
+        </div>
+        <div class="faq__list">
+          {faqOrdered.map((f, i) => (
+            <details open={i === 0}>
+              <summary><span>{f.q}</span><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="final section--alt" aria-labelledby="final-title">
+      <div class="wrap final__in">
+        <h2 id="final-title">A próxima semana sai do que você <span class="grad-text">correu nesta</span></h2>
+        <p>14 dias grátis. Só para iPhone.</p>
+        <a class="btn btn--primary btn--lg" href={site.appStore} target="_blank" rel="noopener">{site.cta}</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <div class="footer__brand"><img src={withBase('/logo-96.png')} alt="" width="96" height="92" /><span><b style="color:var(--text-1)">Athly</b> © 2026. Planos de corrida com IA para iPhone.</span></div>
+      <nav aria-label="Rodapé">
+        <a href={withBase('/perguntas')}>Perguntas</a>
+        <a href={site.support}>Suporte</a>
+        <a href={withBase(site.privacy)}>Privacidade</a>
+        <a href={withBase(site.terms)}>Termos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="cta-bar" id="cta-bar">
+    <a class="btn btn--primary" href={site.appStore} target="_blank" rel="noopener">Começar grátis</a>
+    <small>14 dias grátis<br />Só iPhone</small>
+  </div>
+</BaseV2>
+
+<script>
+// @ts-nocheck — ported vanilla module from the Open Design prototype.
+(() => {
+  /* ---------- Week builder (illustrative rules, not the app's AI) ---------- */
+  const DAYS = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'];
+  const SLOTS = { 3: [1, 3, 6], 4: [0, 2, 4, 6], 5: [0, 1, 3, 4, 6] };
+  const PACE = [
+    { easy: '7:20', hard: '6:20', tempo: '6:50', long: '7:30' },
+    { easy: '6:40', hard: '5:10', tempo: '5:45', long: '6:30' },
+    { easy: '5:35', hard: '4:25', tempo: '4:55', long: '5:25' },
+  ];
+  const LONG = { base: [4, 9, 12], '5k': [5, 8, 10], '10k': [7, 12, 15], '21k': [10, 16, 20] };
+  const EASY = [3, 5, 8];
+
+  function buildWeek(level, days, goal) {
+    const p = PACE[level], slots = SLOTS[days];
+    const week = DAYS.map((d) => ({ d, name: 'Descanso', detail: 'recuperação', km: 0, kind: 'rest' }));
+    slots.forEach((idx, n) => {
+      const last = n === slots.length - 1;
+      if (last) {
+        const km = LONG[goal][level];
+        week[idx] = level === 0 && goal === 'base'
+          ? { d: DAYS[idx], name: 'Longão', detail: `${km} km corre-caminha`, km, kind: 'long' }
+          : { d: DAYS[idx], name: 'Longão', detail: `${km} km a ${p.long}/km`, km, kind: 'long' };
+      } else if (n === 1) {
+        const reps = level === 0 ? 6 : level === 1 ? 4 : 6;
+        const dist = level === 0 ? '1 min' : level === 1 ? '400 m' : '800 m';
+        const km = level === 0 ? 3 : level === 1 ? 6 : 9;
+        week[idx] = level === 0
+          ? { d: DAYS[idx], name: 'Corre-caminha', detail: `${reps} × ${dist} correndo`, km, kind: 'hard' }
+          : { d: DAYS[idx], name: 'Intervalado', detail: `${reps} × ${dist} a ${p.hard}/km`, km, kind: 'hard' };
+      } else if (n === 2 && days === 5) {
+        const km = EASY[level] + 1;
+        week[idx] = { d: DAYS[idx], name: 'Ritmo', detail: `${km} km a ${p.tempo}/km`, km, kind: 'hard' };
+      } else {
+        const km = EASY[level];
+        week[idx] = { d: DAYS[idx], name: 'Regenerativo', detail: `${km} km a ${p.easy}/km`, km, kind: 'easy' };
+      }
+    });
+    return week;
+  }
+
+  const weekEl = document.getElementById('week');
+  const sumEl = document.getElementById('week-sum');
+  const builder = document.querySelector('.builder');
+
+  function renderWeek() {
+    const level = Number(builder.querySelector('input[name="level"]:checked').value);
+    const days = Number(builder.querySelector('input[name="days"]:checked').value);
+    const goal = builder.querySelector('input[name="goal"]:checked').value;
+    const week = buildWeek(level, days, goal);
+    const max = Math.max(...week.map((w) => w.km));
+    weekEl.innerHTML = week.map((w, i) => `
+      <li class="day day--${w.kind}" style="--i:${i}">
+        <span class="day__d">${w.d}</span>
+        <span class="od-stack" style="--od-gap:2px"><span class="day__name">${w.name}</span><span class="day__detail">${w.detail}</span></span>
+        <span class="day__bar" aria-hidden="true"><i style="--v:${w.km ? Math.max(w.km / max, .06) : 0}"></i></span>
+      </li>`).join('');
+    const total = week.reduce((a, w) => a + w.km, 0);
+    const runs = week.filter((w) => w.km > 0).length;
+    sumEl.innerHTML = `<span><b>${runs}</b> treinos · <b class="od-nowrap">${total} km</b> na semana</span><span>A próxima é refeita na segunda</span>`;
+  }
+  builder.addEventListener('change', renderWeek);
+  renderWeek();
+
+  /* ---------- Adapt chart ---------- */
+  const PRESC = [5, 0, 6, 0, 6, 0, 12];
+  const SCEN = {
+    plan: { done: [5, 0, 6, 0, 6, 0, 12], next: [5, 0, 6.5, 0, 6.5, 0, 13],
+      text: 'Tudo como previsto: a próxima semana avança um passo, com um pouco mais de volume no intervalado, no ritmo e no longão.' },
+    fast: { done: [5, 0, 6, 0, 6, 0, 12], next: [5, 0, 6.5, 0, 6.5, 0, 13],
+      text: 'Seus tiros saíram mais rápidos que o prescrito: na próxima semana, o pace pedido nos tiros fica mais exigente.' },
+    miss: { done: [5, 0, 6, 0, 0, 0, 12], next: [5, 0, 6, 0, 5, 0, 12],
+      text: 'O treino de sexta ficou de fora e entra na conta: a próxima semana não tenta compensar de uma vez e retoma o volume com calma.' },
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  const g = document.getElementById('chart-g');
+  const W = 640, H = 300, top = 24, base = 250, colW = (W - 40) / 7, maxKm = 14;
+  const yOf = (km) => base - (km / maxKm) * (base - top);
+
+  function el(tag, attrs) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; }
+  // static: baseline, grid and day labels
+  [0, 5, 10].forEach((v) => {
+    g.appendChild(el('line', { x1: 20, x2: W - 20, y1: yOf(v), y2: yOf(v), stroke: 'rgba(255,255,255,.07)' }));
+    const t = el('text', { x: 0, y: yOf(v) + 4, fill: '#8593A8', 'font-size': 11 }); t.textContent = v; g.appendChild(t);
+  });
+  const bars = DAYS.map((d, i) => {
+    const cx = 20 + colW * i + colW / 2;
+    const presc = el('rect', { x: cx - 30, width: 26, rx: 4, fill: 'none', stroke: '#8593A8', 'stroke-dasharray': '4 3', 'stroke-width': 1.5, class: 'bar' });
+    const done = el('rect', { x: cx - 30, width: 26, rx: 4, fill: '#0EA5E9', class: 'bar' });
+    const next = el('rect', { x: cx + 4, width: 26, rx: 4, fill: '#7C3AED', class: 'bar' });
+    const lbl = el('text', { x: cx, y: base + 22, 'text-anchor': 'middle', fill: '#A3B1C6', 'font-size': 12 }); lbl.textContent = d;
+    const miss = el('text', { x: cx - 17, y: base - 8, 'text-anchor': 'middle', fill: '#EF4444', 'font-size': 14, 'font-weight': 700 }); miss.textContent = '✕';
+    [presc, done, next, lbl, miss].forEach((n) => g.appendChild(n));
+    return { presc, done, next, miss };
+  });
+  function setBar(r, km) { const y = yOf(km); r.setAttribute('y', km ? y : base); r.setAttribute('height', km ? base - y : 0); }
+
+  const verdict = document.getElementById('verdict');
+  const scenBtns = document.querySelectorAll('.scenario');
+  function renderScenario(key) {
+    const s = SCEN[key];
+    bars.forEach((b, i) => {
+      setBar(b.presc, PRESC[i]); setBar(b.done, s.done[i]); setBar(b.next, s.next[i]);
+      b.miss.style.display = PRESC[i] > 0 && s.done[i] === 0 ? '' : 'none';
+    });
+    verdict.textContent = s.text;
+    scenBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.scenario === key)));
+  }
+  scenBtns.forEach((btn) => btn.addEventListener('click', () => renderScenario(btn.dataset.scenario)));
+  renderScenario('plan');
+
+  /* ---------- Phone tabs ---------- */
+  const wave = [38, 72, 52, 90, 44, 66, 30, 58, 80, 46, 64, 36];
+  const SCREENS = {
+    voz: `
+      <div class="screen">
+        <div class="scr-timer"><b class="mono">18:42</b><span>Tempo decorrido</span></div>
+        <div class="scr-mets">
+          <div class="scr-met od-stat"><b style="color:var(--primary)">3,12</b><span>km</span></div>
+          <div class="scr-met od-stat"><b>5:08</b><span>/ km</span></div>
+          <div class="scr-met od-stat"><b style="color:var(--warn)">168</b><span>bpm</span></div>
+        </div>
+        <div class="voice">
+          <div class="voice__wave">${wave.map((h, i) => `<i style="--h:${h}%;--i:${i}"></i>`).join('')}</div>
+          <q>Recuperação. 90 segundos. Faltam dois tiros.</q>
+          <small>Aviso por voz · Tiro 2 de 4 concluído</small>
+        </div>
+      </div>`,
+    lock: `
+      <div class="screen">
+        <div class="lock-time"><small>quarta-feira, 10 de dezembro</small><b>7:24</b></div>
+        <div class="live">
+          <div class="live__top"><b>Athly · Intervalado</b><span>Tiro 3 de 4</span></div>
+          <div class="live__row">
+            <div class="od-stat"><b>5:06</b><span>/ km</span></div>
+            <div class="od-stat"><b style="color:var(--warn)">171</b><span>bpm</span></div>
+            <div class="od-stat"><b>0:48</b><span>restante</span></div>
+          </div>
+          <div class="live__prog"><i></i></div>
+        </div>
+      </div>`,
+    fc: `
+      <div class="screen">
+        <div class="zone-now"><span>Agora</span><b>142 bpm</b><span>Zona 2</span></div>
+        <div class="zones">
+          ${[['Z1', '108 a 128 bpm', 40], ['Z2', '128 a 147 bpm', 55], ['Z3', '147 a 163 bpm', 70], ['Z4', '163 a 178 bpm', 85], ['Z5', '178 a 192 bpm', 100]]
+            .map(([z, r, w]) => `<div class="zone${z === 'Z2' ? ' is-now' : ''}"><b>${z}</b><span class="zone__track"><span class="zone__bar" style="--w:${w}%"></span><small>${r}</small></span></div>`).join('')}
+        </div>
+      </div>`,
+  };
+  const panel = document.getElementById('phone-panel');
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  function selectTab(tab, focus) {
+    tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.innerHTML = SCREENS[tab.dataset.screen];
+    if (focus) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', (e) => {
+      const dir = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (dir) { e.preventDefault(); selectTab(tabs[(i + dir + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); selectTab(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
+    });
+  });
+  selectTab(tabs[0]);
+
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = document.querySelector('.menu-btn');
+  const links = document.getElementById('nav-links');
+  function closeMenu() { links.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Abrir menu'); }
+  menuBtn.addEventListener('click', () => {
+    const open = !links.classList.contains('is-open');
+    links.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  });
+  links.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && links.classList.contains('is-open')) { closeMenu(); menuBtn.focus(); } });
+
+  /* ---------- Mobile CTA bar: hidden while the hero CTA is visible ---------- */
+  const bar = document.getElementById('cta-bar');
+  const heroCta = document.getElementById('hero-cta');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => bar.classList.toggle('is-away', en.isIntersecting)).observe(heroCta);
+  }
+})();
+</script>
