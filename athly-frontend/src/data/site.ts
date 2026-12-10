@@ -13,8 +13,8 @@ export const site = {
       ? `https://apps.apple.com/br/app/athly/id${this.appStoreId}`
       : 'https://apps.apple.com/br/search?term=athly';
   },
-  // Fill with the App Store prices (e.g. 'R$ 29,90'). The FAQ shows them only when set.
-  price: { monthly: '', yearly: '' },
+  //   // Fill with the App Store prices (e.g. 'R$ 29,90'). The FAQ shows them only when set.
+  price: { monthly: 'R$ 29,90', yearly: 'R$ 199,90' },
   support: 'mailto:support@athlyproject.app', // from the app's SupportView
   privacy: '/privacy',
   terms: '/terms',
@@ -47,7 +47,8 @@ export const week = [
 
 export const nextWeek = [0.46, 0.06, 0.6, 0.06, 0.64, 0.06, 1];
 
-const priceLine = site.price.monthly && site.price.yearly ? ` Mensal ${site.price.monthly} ou anual ${site.price.yearly}.` : '';
+const { monthly, yearly } = site.price;
+const priceLine = monthly && yearly ? ` Mensal ${monthly} ou anual ${yearly}.` : monthly ? ` O plano mensal custa ${monthly}.` : '';
 export const faq = [
   { q: 'Preciso de relógio?', a: 'Não. O iPhone grava a corrida com GPS e dá os avisos por voz. Se você corre com Apple Watch, a corrida chega pelo Apple Health.' },
   { q: 'E se eu perder um treino?', a: 'A próxima semana é gerada a partir do que você fez. Treinos pulados entram no cálculo.' },

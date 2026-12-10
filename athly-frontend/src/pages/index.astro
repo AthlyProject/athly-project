@@ -4,7 +4,8 @@ import Cta from '../components/Cta.astro';
 import { site, session, week, nextWeek, faq } from '../data/site';
 import { withBase } from '../data/base';
 const wave = [38, 72, 52, 90, 44, 66, 30];
-const homeFaq = faq.slice(0, 3);
+// the three doubts that stop an install: am I too new, do I need a watch, what does it cost
+const homeFaq = ['Serve para quem está começando?', 'Preciso de relógio?', 'Quanto custa?'].map((q) => faq.find((f) => f.q === q)!);
 const status = (w: (typeof week)[number], i: number) =>
   w.today ? { cls: 'badge--scheduled', txt: 'Hoje' } : w.h < 0.1 ? { cls: 'badge--rest', txt: 'Descanso' } : i < 2 ? { cls: 'badge--done', txt: 'Feito' } : { cls: 'badge--scheduled', txt: 'Agendado' };
 ---
@@ -188,7 +189,7 @@ const status = (w: (typeof week)[number], i: number) =>
     <div class="grid">
       <div class="cool__head">
         <h2 id="dq" class="title" data-split="lines">Antes de começar, três perguntas</h2>
-        <p class="cool__side" data-reveal="up">Relógio, arquivos, idiomas e exclusão de dados estão na <a class="link" href={withBase('/perguntas')}>página de perguntas</a>.</p>
+        <p class="cool__side" data-reveal="up">Treinos perdidos, arquivos, idiomas e exclusão de dados estão na <a class="link" href={withBase('/perguntas')}>página de perguntas</a>.</p>
       </div>
       <div class="qa" data-reveal="up">
         {homeFaq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}
