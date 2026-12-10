@@ -1,3 +1,10 @@
+## [1.22.1](https://github.com/AthlyProject/athly-project/compare/v1.22.0...v1.22.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* add a v2 ([3a5d76c](https://github.com/AthlyProject/athly-project/commit/3a5d76c553bd4b26cdefc6b9f154a2c8c0467963))
+
 # [1.22.0](https://github.com/AthlyProject/athly-project/compare/v1.21.7...v1.22.0) (2026-12-10)
 
 
