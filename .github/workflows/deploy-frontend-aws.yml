@@ -49,12 +49,16 @@ jobs:
         run: aws s3 sync dist s3://${{ secrets.AWS_S3_BUCKET_NAME }} --delete
 
       - name: 🌐 Upload page entry points
-        # Astro writes each page as <page>/index.html. Also upload it as <page> so links
-        # without a trailing slash (e.g. athlyproject.app/privacy from the iOS app) resolve.
+        # Astro writes each page as <page>/index.html, but the S3 origin does not map a URL to
+        # its index.html. Upload each page under both keys a visitor can ask for:
+        #   <page>   athlyproject.app/privacy  (iOS app links)
+        #   <page>/  athlyproject.app/privacy/ (the site's own links and the sitemap)
         run: |
           for page in company privacy terms support perguntas; do
-            aws s3 cp "dist/${page}/index.html" "s3://${{ secrets.AWS_S3_BUCKET_NAME }}/${page}" \
-              --content-type "text/html; charset=utf-8"
+            for key in "${page}" "${page}/"; do
+              aws s3api put-object --bucket "${{ secrets.AWS_S3_BUCKET_NAME }}" --key "${key}" \
+                --body "dist/${page}/index.html" --content-type "text/html; charset=utf-8" > /dev/null
+            done
           done
 
       - name: 🔄 Invalidate CloudFront
