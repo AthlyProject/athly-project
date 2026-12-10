@@ -1,3 +1,10 @@
+# [1.22.0](https://github.com/AthlyProject/athly-project/compare/v1.21.7...v1.22.0) (2026-12-10)
+
+
+### Features
+
+* **frontend:** show prices, answer the beginner question on the home page, new share image ([551d31c](https://github.com/AthlyProject/athly-project/commit/551d31cedc8006afd56ed77c6d2a10c23ebb976e))
+
 ## [1.21.7](https://github.com/AthlyProject/athly-project/compare/v1.21.6...v1.21.7) (2026-12-10)
 
 
