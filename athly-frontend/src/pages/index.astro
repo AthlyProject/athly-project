@@ -188,7 +188,7 @@ const status = (w: (typeof week)[number], i: number) =>
     <div class="grid">
       <div class="cool__head">
         <h2 id="dq" class="title" data-split="lines">Antes de começar, três perguntas</h2>
-        <p class="cool__side" data-reveal="up">Relógio, arquivos, idiomas e exclusão de dados estão na <a class="link" href={withBase('/perguntas/')}>página de perguntas</a>.</p>
+        <p class="cool__side" data-reveal="up">Relógio, arquivos, idiomas e exclusão de dados estão na <a class="link" href={withBase('/perguntas')}>página de perguntas</a>.</p>
       </div>
       <div class="qa" data-reveal="up">
         {homeFaq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}
@@ -226,7 +226,7 @@ const status = (w: (typeof week)[number], i: number) =>
       <div class="footer">
         <div class="footer__brand"><img class="logo__mark" src={withBase('/logo-96.png')} alt="" width="32" height="32" /><span><b>Athly</b>© 2026. Planos de corrida com IA para iPhone.</span></div>
         <nav aria-label="Rodapé">
-          <a href={withBase('/perguntas/')}>Perguntas</a>
+          <a href={withBase('/perguntas')}>Perguntas</a>
           <a href={site.support}>Suporte</a>
           <a href={site.privacy}>Privacidade</a>
           <a href={site.terms}>Termos</a>

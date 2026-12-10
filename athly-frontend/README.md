@@ -5,11 +5,11 @@ The public website at https://athlyproject.app, built with [Astro](https://astro
 | Path | Page | Source |
 | --- | --- | --- |
 | `/` | Landing page | `src/pages/index.astro` |
-| `/perguntas/` | FAQ | `src/pages/perguntas/index.astro` |
-| `/privacy/` | Privacy policy (PT/EN) | `src/pages/privacy.astro` |
-| `/terms/` | Terms of use (PT/EN) | `src/pages/terms.astro` |
-| `/support/` | Support (PT/EN) | `src/pages/support.astro` |
-| `/company/` | Company information (EN) | `src/pages/company.astro` |
+| `/perguntas` | FAQ | `src/pages/perguntas/index.astro` |
+| `/privacy` | Privacy policy (PT/EN) | `src/pages/privacy.astro` |
+| `/terms` | Terms of use (PT/EN) | `src/pages/terms.astro` |
+| `/support` | Support (PT/EN) | `src/pages/support.astro` |
+| `/company` | Company information (EN) | `src/pages/company.astro` |
 
 Copy lives in `src/data/`: `site.ts` (landing), `legal.ts` (privacy, terms, support) and
 `company.ts` (legal entity details). The legal pages open in Portuguese; add `?lang=en` to
