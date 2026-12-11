@@ -1,3 +1,10 @@
+## [1.22.3](https://github.com/AthlyProject/athly-project/compare/v1.22.2...v1.22.3) (2026-12-11)
+
+
+### Bug Fixes
+
+* **ci:** redeploy frontend when its deploy workflow changes ([f1eeb15](https://github.com/AthlyProject/athly-project/commit/f1eeb15476274d2253bf115f5443e9666dcb807b))
+
 ## [1.22.2](https://github.com/AthlyProject/athly-project/compare/v1.22.1...v1.22.2) (2026-12-11)
 
 
