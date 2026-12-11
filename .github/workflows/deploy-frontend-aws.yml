@@ -6,6 +6,7 @@ on:
       - main # Altere para a branch que desejar disparar o deploy
     paths:
       - 'athly-frontend/**' # Apenas roda a action se houver mudança nesta pasta
+      - '.github/workflows/deploy-frontend-aws.yml' # Redeploy when the deploy itself changes
   workflow_dispatch: # Permite disparar o deploy manualmente
 
 jobs:
