@@ -53,8 +53,9 @@ jobs:
         # its index.html. Upload each page under both keys a visitor can ask for:
         #   <page>   athlyproject.app/privacy  (iOS app links)
         #   <page>/  athlyproject.app/privacy/ (the site's own links and the sitemap)
+        # Pages are discovered from dist, so new pages (e.g. v2) are covered automatically.
         run: |
-          for page in company privacy terms support perguntas; do
+          find dist -mindepth 2 -name index.html | sed -e 's|^dist/||' -e 's|/index.html$||' | while read -r page; do
             for key in "${page}" "${page}/"; do
               aws s3api put-object --bucket "${{ secrets.AWS_S3_BUCKET_NAME }}" --key "${key}" \
                 --body "dist/${page}/index.html" --content-type "text/html; charset=utf-8" > /dev/null
