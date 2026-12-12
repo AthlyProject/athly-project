@@ -17,7 +17,7 @@ struct WorkoutCardView: View {
                     SportBadgeView(sport: workout.sportType)
                     Text(workout.title)
                         .font(compact ? AthlyTheme.Typography.body(15) : AthlyTheme.Typography.semibold(17))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                         .lineLimit(2)
                 }
                 Spacer()
@@ -36,7 +36,7 @@ struct WorkoutCardView: View {
             if !compact, let desc = workout.description, !desc.isEmpty {
                 Text(desc)
                     .font(AthlyTheme.Typography.body(15))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
                     .lineLimit(3)
             }
 
@@ -46,7 +46,7 @@ struct WorkoutCardView: View {
                 Label(workout.parsedDate.formatted(date: .abbreviated, time: .omitted),
                       systemImage: "calendar")
                     .font(AthlyTheme.Typography.body(12))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
 
                 // Intensity
                 if let intensity = workout.intensity {
@@ -61,7 +61,7 @@ struct WorkoutCardView: View {
                 if workout.trainingPlanId != nil {
                     Label("IA", systemImage: "sparkles")
                         .font(AthlyTheme.Typography.label())
-                        .foregroundStyle(AthlyTheme.Color.secondary)
+                        .foregroundStyle(AthlyTheme.Color.violetText)
                 }
             }
         }
@@ -75,7 +75,7 @@ struct WorkoutCardView: View {
             Text("Treino-alvo")
                 .font(AthlyTheme.Typography.label())
                 .textCase(.uppercase)
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 4)
@@ -89,8 +89,8 @@ struct WorkoutCardView: View {
     private func intensityColor(_ value: Double) -> Color {
         switch Int(value) {
         case 1...3: return AthlyTheme.Color.success
-        case 4...6: return AthlyTheme.Color.warning
-        default: return AthlyTheme.Color.error
+        case 4...6: return AthlyTheme.Color.warn
+        default: return AthlyTheme.Color.dangerInk
         }
     }
 }

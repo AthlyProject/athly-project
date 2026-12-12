@@ -47,7 +47,7 @@ struct WatermarkOverlayView: View {
             Spacer(minLength: 0)
             VStack(spacing: 0) {
                 Rectangle()
-                    .fill(AthlyTheme.Gradient.brand)
+                    .fill(AthlyTheme.Gradient.grad)
                     .frame(height: 2 * scale)
 
                 HStack(alignment: .center, spacing: 10 * scale) {
@@ -138,11 +138,11 @@ struct WatermarkOverlayView: View {
                 .padding(17 * scale)
                 .background(
                     RoundedRectangle(cornerRadius: 22 * scale, style: .continuous)
-                        .fill(AthlyTheme.Color.surfaceCard.opacity(0.72))
+                        .fill(AthlyTheme.Color.card.opacity(0.72))
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 22 * scale, style: .continuous)
-                        .stroke(AthlyTheme.Gradient.gradientBorder, lineWidth: 1.2 * scale)
+                        .stroke(AthlyTheme.Color.borderMid, lineWidth: 1.2 * scale)
                 )
                 .shadow(color: AthlyTheme.Color.primary.opacity(0.4), radius: 14 * scale, y: 4 * scale)
 
@@ -174,7 +174,7 @@ struct WatermarkOverlayView: View {
                     HStack(alignment: .lastTextBaseline, spacing: 6 * scale) {
                         Text(data.formattedDistance)
                             .font(.custom("SpaceGrotesk-Bold", size: 76 * scale))
-                            .foregroundStyle(AthlyTheme.Gradient.brand)
+                            .foregroundStyle(AthlyTheme.Gradient.grad)
                         Text("KM")
                             .font(.custom("SpaceGrotesk-Bold", size: 22 * scale))
                             .foregroundStyle(.white)
@@ -224,7 +224,7 @@ struct WatermarkOverlayView: View {
             HStack(alignment: .center, spacing: 14 * scale) {
                 RouteTraceShape(coordinates: data.routeCoordinates)
                     .stroke(style: StrokeStyle(lineWidth: 2.5 * scale, lineCap: .round, lineJoin: .round))
-                    .foregroundStyle(AthlyTheme.Gradient.brand)
+                    .foregroundStyle(AthlyTheme.Gradient.grad)
                     .frame(width: 96 * scale, height: 64 * scale)
                     .shadow(color: AthlyTheme.Color.primary.opacity(0.6), radius: 4 * scale)
 

@@ -116,12 +116,14 @@ final class AuthViewModel: ObservableObject {
         }
     }
 
-    func register(email: String, password: String) async {
+    /// `name` (opcional) só pré-preenche a etapa "Seus dados" — o backend recebe o nome lá.
+    func register(email: String, password: String, name: String? = nil) async {
         isLoading = true
         errorMessage = nil
 
         do {
             _ = try await APIClient.shared.register(email: email, password: password)
+            if let name, !name.isEmpty { userName = name }
             assessmentCompleted = false
             needsProfileCompletion = true
             // O cadastro por email já envia (e o backend registra) o aceite.

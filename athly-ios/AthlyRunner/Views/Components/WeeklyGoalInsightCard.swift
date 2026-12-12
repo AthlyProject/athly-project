@@ -15,7 +15,7 @@ struct WeeklyGoalInsightCard: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(weekChipLabel)
                     .font(AthlyTheme.Typography.body(10))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
 
                 HStack(spacing: 6) {
                     Image(systemName: "plus.circle")
@@ -23,7 +23,7 @@ struct WeeklyGoalInsightCard: View {
                         .foregroundStyle(AthlyTheme.Color.primary)
                     Text("Meta da Semana")
                         .font(AthlyTheme.Typography.semibold(15))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                     Spacer()
                     if let trend = metrics.trend, !trend.isEmpty {
                         trendBadge(trend)
@@ -32,7 +32,7 @@ struct WeeklyGoalInsightCard: View {
 
                 Text(insights)
                     .font(AthlyTheme.Typography.body(14))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
                     .fixedSize(horizontal: false, vertical: true)
                     .lineLimit(4)
 
@@ -40,12 +40,12 @@ struct WeeklyGoalInsightCard: View {
                     HStack(spacing: 0) {
                         metricChip(label: "Vol. alvo", value: String(format: "%.1f km", dist))
                         Rectangle()
-                            .fill(AthlyTheme.Color.glassBorder)
+                            .fill(AthlyTheme.Color.borderMid)
                             .frame(width: 1, height: 28)
                         metricChip(label: "Pace ref.", value: pace)
                         if let runs = metrics.runsAnalyzed {
                             Rectangle()
-                                .fill(AthlyTheme.Color.glassBorder)
+                                .fill(AthlyTheme.Color.borderMid)
                                 .frame(width: 1, height: 28)
                             metricChip(label: "Corridas anal.", value: "\(runs)")
                         }
@@ -53,11 +53,11 @@ struct WeeklyGoalInsightCard: View {
                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .stroke(AthlyTheme.Color.glassBorder, lineWidth: 1)
+                            .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
                     )
                 }
             }
-            .padding(AthlyTheme.Spacing.sm)
+            .padding(AthlyTheme.Space.s4)
             .athlyInsightCard()
         )
     }
@@ -112,9 +112,9 @@ struct WeeklyGoalInsightCard: View {
         case "maintaining":
             return (String(localized: "Estável"), AthlyTheme.Color.primary)
         case "declining":
-            return (String(localized: "Em baixa"), AthlyTheme.Color.warning)
+            return (String(localized: "Em baixa"), AthlyTheme.Color.warn)
         default:
-            return (trend, AthlyTheme.Color.textSecondary)
+            return (trend, AthlyTheme.Color.text2)
         }
     }
 
@@ -122,12 +122,12 @@ struct WeeklyGoalInsightCard: View {
         VStack(spacing: 2) {
             Text(value)
                 .font(AthlyTheme.Typography.semibold(13))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(label)
                 .font(AthlyTheme.Typography.body(10))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)

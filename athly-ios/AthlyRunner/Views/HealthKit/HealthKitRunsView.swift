@@ -82,7 +82,7 @@ struct HealthKitRunsView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
             RadialGradient(
@@ -98,7 +98,7 @@ struct HealthKitRunsView: View {
 
             RadialGradient(
                 colors: [
-                    AthlyTheme.Color.secondary.opacity(0.08),
+                    AthlyTheme.Color.violet.opacity(0.08),
                     Color.clear
                 ],
                 center: .init(x: 1.0, y: 1.0),
@@ -118,8 +118,8 @@ struct HealthKitRunsView: View {
             #if DEBUG
             if let message = viewModel.zeppDiagnosticMessage {
                 debugDiagnosticBanner(message)
-                    .padding(.horizontal, AthlyTheme.Spacing.sm)
-                    .padding(.bottom, AthlyTheme.Spacing.md)
+                    .padding(.horizontal, AthlyTheme.Space.s4)
+                    .padding(.bottom, AthlyTheme.Space.s5)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                     .transition(.opacity)
                     .allowsHitTesting(false)
@@ -190,7 +190,7 @@ struct HealthKitRunsView: View {
                     }
                 }
                 .pickerStyle(.segmented)
-                .padding(.horizontal, AthlyTheme.Spacing.sm)
+                .padding(.horizontal, AthlyTheme.Space.s4)
                 .padding(.top, 8)
                 .padding(.bottom, 12)
             }
@@ -237,7 +237,7 @@ struct HealthKitRunsView: View {
 
     private var healthKitRunsList: some View {
         ScrollView {
-            LazyVStack(spacing: AthlyTheme.Spacing.sm) {
+            LazyVStack(spacing: AthlyTheme.Space.s4) {
                 ForEach(historyEntries) { entry in
                     switch entry {
                     case .health(let run):
@@ -263,10 +263,10 @@ struct HealthKitRunsView: View {
                 if viewModel.isLoadingMore {
                     ProgressView()
                         .tint(AthlyTheme.Color.primary)
-                        .padding(.vertical, AthlyTheme.Spacing.md)
+                        .padding(.vertical, AthlyTheme.Space.s5)
                 }
             }
-            .padding(AthlyTheme.Spacing.sm)
+            .padding(AthlyTheme.Space.s4)
         }
         .athlyTabBarContentClearance()
         .scrollContentBackground(.hidden)
@@ -275,7 +275,7 @@ struct HealthKitRunsView: View {
 
     private var prescribedRunsList: some View {
         ScrollView {
-            LazyVStack(spacing: AthlyTheme.Spacing.sm) {
+            LazyVStack(spacing: AthlyTheme.Space.s4) {
                 ForEach(prescribedRuns) { item in
                     switch item.source {
                     case .health(let run):
@@ -306,7 +306,7 @@ struct HealthKitRunsView: View {
                     }
                 }
             }
-            .padding(AthlyTheme.Spacing.sm)
+            .padding(AthlyTheme.Space.s4)
         }
         .athlyTabBarContentClearance()
         .scrollContentBackground(.hidden)
@@ -400,13 +400,13 @@ struct HealthKitRunsView: View {
         VStack(spacing: 12) {
             Image(systemName: "figure.run")
                 .font(.system(size: 48))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
             Text("Nenhuma corrida encontrada")
                 .font(AthlyTheme.Typography.semibold(17))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
             Text("Nao ha corridas no Apple Health neste dispositivo. No simulador pode nao haver dados.")
                 .font(AthlyTheme.Typography.body(15))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
         }
@@ -417,13 +417,13 @@ struct HealthKitRunsView: View {
         VStack(spacing: 12) {
             Image(systemName: "list.clipboard")
                 .font(.system(size: 48))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
             Text("Nenhum treino prescrito com corrida vinculada")
                 .font(AthlyTheme.Typography.semibold(17))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
             Text("Quando um treino do plano for concluido com uma corrida do Apple Health, ele aparece aqui com o prescrito e o executado.")
                 .font(AthlyTheme.Typography.body(15))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
         }
@@ -431,16 +431,16 @@ struct HealthKitRunsView: View {
     }
 
     private var healthUnavailableContent: some View {
-        VStack(spacing: AthlyTheme.Spacing.md) {
+        VStack(spacing: AthlyTheme.Space.s5) {
             Image(systemName: "heart.slash")
                 .font(.system(size: 48))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
             Text("Apple Health indisponivel")
                 .font(AthlyTheme.Typography.heading(18))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
             Text("O Health nao esta disponivel neste dispositivo (por exemplo, no simulador). Use um iPhone fisico para testar.")
                 .font(AthlyTheme.Typography.body(14))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
             Button("Tentar novamente") {
@@ -453,16 +453,16 @@ struct HealthKitRunsView: View {
     }
 
     private func errorContent(message: String) -> some View {
-        VStack(spacing: AthlyTheme.Spacing.md) {
+        VStack(spacing: AthlyTheme.Space.s5) {
             Image(systemName: "exclamationmark.triangle")
                 .font(.system(size: 48))
-                .foregroundStyle(AthlyTheme.Color.warning)
+                .foregroundStyle(AthlyTheme.Color.warn)
             Text("Erro ao carregar")
                 .font(AthlyTheme.Typography.heading(18))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
             Text(message)
                 .font(AthlyTheme.Typography.body(14))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
             Button("Tentar novamente") {
@@ -481,17 +481,17 @@ struct HealthKitRunsView: View {
                 .foregroundStyle(AthlyTheme.Color.primary)
             Text(message)
                 .font(AthlyTheme.Typography.body(12))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .background(AthlyTheme.Color.surfaceDark.opacity(0.96))
+        .background(AthlyTheme.Color.surface.opacity(0.96))
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(AthlyTheme.Color.glassBorder, lineWidth: 1)
+                .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
         )
     }
     #endif
@@ -516,14 +516,14 @@ struct HealthKitRunCard: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(dateTimeText)
                         .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                     HStack(spacing: 6) {
                         Image(systemName: "figure.run")
                             .font(.caption)
                             .foregroundStyle(AthlyTheme.Color.primary)
                         Text("Corrida")
                             .font(AthlyTheme.Typography.semibold(17))
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
+                            .foregroundStyle(AthlyTheme.Color.text1)
                     }
                 }
                 Spacer()
@@ -532,11 +532,11 @@ struct HealthKitRunCard: View {
             HStack(alignment: .top, spacing: 0) {
                 mainStat(value: item.formattedDuration, label: "Duracao")
                 Rectangle()
-                    .fill(AthlyTheme.Color.glassBorder)
+                    .fill(AthlyTheme.Color.borderMid)
                     .frame(width: 1, height: 44)
                 mainStat(value: "\(item.formattedDistance) km", label: "Distancia")
                 Rectangle()
-                    .fill(AthlyTheme.Color.glassBorder)
+                    .fill(AthlyTheme.Color.borderMid)
                     .frame(width: 1, height: 44)
                 mainStat(value: "\(item.formattedPace)/km", label: "Pace")
             }
@@ -548,7 +548,7 @@ struct HealthKitRunCard: View {
                     systemImage: "flame"
                 )
                 .font(AthlyTheme.Typography.body(12))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
 
                 if let elevation = item.elevationGainMeters, elevation > 0 {
                     Label(
@@ -556,11 +556,11 @@ struct HealthKitRunCard: View {
                         systemImage: "mountain.2"
                     )
                     .font(AthlyTheme.Typography.body(12))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
                 }
             }
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
     }
 
@@ -568,12 +568,12 @@ struct HealthKitRunCard: View {
         VStack(spacing: 2) {
             Text(value)
                 .font(AthlyTheme.Typography.semibold(16))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(label)
                 .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)
     }
@@ -596,14 +596,14 @@ struct LocalRunCard: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(dateTimeText)
                         .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                     HStack(spacing: 6) {
                         Image(systemName: "figure.run")
                             .font(.caption)
                             .foregroundStyle(AthlyTheme.Color.primary)
                         Text("Corrida")
                             .font(AthlyTheme.Typography.semibold(17))
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
+                            .foregroundStyle(AthlyTheme.Color.text1)
                     }
                 }
                 Spacer()
@@ -613,11 +613,11 @@ struct LocalRunCard: View {
             HStack(alignment: .top, spacing: 0) {
                 mainStat(value: session.formattedDuration, label: "Duracao")
                 Rectangle()
-                    .fill(AthlyTheme.Color.glassBorder)
+                    .fill(AthlyTheme.Color.borderMid)
                     .frame(width: 1, height: 44)
                 mainStat(value: "\(session.formattedDistance) km", label: "Distancia")
                 Rectangle()
-                    .fill(AthlyTheme.Color.glassBorder)
+                    .fill(AthlyTheme.Color.borderMid)
                     .frame(width: 1, height: 44)
                 mainStat(value: "\(session.formattedPace)/km", label: "Pace")
             }
@@ -637,9 +637,9 @@ struct LocalRunCard: View {
                 }
             }
             .font(AthlyTheme.Typography.body(12))
-            .foregroundStyle(AthlyTheme.Color.textSecondary)
+            .foregroundStyle(AthlyTheme.Color.text2)
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
     }
 
@@ -651,7 +651,7 @@ struct LocalRunCard: View {
         case .notRequested:
             text = String(localized: "Somente Athly")
             icon = "heart.slash"
-            color = AthlyTheme.Color.textSecondary
+            color = AthlyTheme.Color.text2
         case .synced:
             text = String(localized: "Apple Health")
             icon = "checkmark.circle.fill"
@@ -659,11 +659,11 @@ struct LocalRunCard: View {
         case .failed:
             text = String(localized: "Pendente")
             icon = "exclamationmark.triangle.fill"
-            color = AthlyTheme.Color.warning
+            color = AthlyTheme.Color.warn
         case .unavailable:
             text = String(localized: "Local")
             icon = "iphone"
-            color = AthlyTheme.Color.textSecondary
+            color = AthlyTheme.Color.text2
         case .pending:
             text = String(localized: "Sincronizando")
             icon = "arrow.triangle.2.circlepath"
@@ -671,7 +671,7 @@ struct LocalRunCard: View {
         case nil:
             text = "Athly"
             icon = "iphone"
-            color = AthlyTheme.Color.textSecondary
+            color = AthlyTheme.Color.text2
         }
 
         return Label(text, systemImage: icon)
@@ -687,12 +687,12 @@ struct LocalRunCard: View {
         VStack(spacing: 2) {
             Text(value)
                 .font(AthlyTheme.Typography.semibold(16))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(label)
                 .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)
     }
@@ -721,15 +721,15 @@ struct PrescribedRunCard: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(dateTimeText)
                         .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                     Text(workout.title)
                         .font(AthlyTheme.Typography.semibold(17))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                         .lineLimit(2)
                     if let description = workout.description, !description.isEmpty {
                         Text(description)
                             .font(AthlyTheme.Typography.body(12))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                             .lineLimit(2)
                     }
                 }
@@ -738,17 +738,17 @@ struct PrescribedRunCard: View {
 
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
             }
 
             HStack(alignment: .top, spacing: 0) {
                 mainStat(value: item.formattedDuration, label: "Tempo")
                 Rectangle()
-                    .fill(AthlyTheme.Color.glassBorder)
+                    .fill(AthlyTheme.Color.borderMid)
                     .frame(width: 1, height: 44)
                 mainStat(value: "\(item.formattedDistance) km", label: "Distancia")
                 Rectangle()
-                    .fill(AthlyTheme.Color.glassBorder)
+                    .fill(AthlyTheme.Color.borderMid)
                     .frame(width: 1, height: 44)
                 mainStat(value: "\(item.formattedPace)/km", label: "Pace")
             }
@@ -759,9 +759,9 @@ struct PrescribedRunCard: View {
                 Label(String(format: "%.0f kcal", item.activeEnergyBurned), systemImage: "flame")
             }
             .font(AthlyTheme.Typography.body(12))
-            .foregroundStyle(AthlyTheme.Color.textSecondary)
+            .foregroundStyle(AthlyTheme.Color.text2)
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
     }
 
@@ -769,12 +769,12 @@ struct PrescribedRunCard: View {
         VStack(spacing: 2) {
             Text(value)
                 .font(AthlyTheme.Typography.semibold(16))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(label)
                 .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)
     }
@@ -803,15 +803,15 @@ struct PrescribedLocalRunCard: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(dateTimeText)
                         .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                     Text(workout.title)
                         .font(AthlyTheme.Typography.semibold(17))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                         .lineLimit(2)
                     if let description = workout.description, !description.isEmpty {
                         Text(description)
                             .font(AthlyTheme.Typography.body(12))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                             .lineLimit(2)
                     }
                 }
@@ -820,17 +820,17 @@ struct PrescribedLocalRunCard: View {
 
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
             }
 
             HStack(alignment: .top, spacing: 0) {
                 mainStat(value: session.formattedDuration, label: "Tempo")
                 Rectangle()
-                    .fill(AthlyTheme.Color.glassBorder)
+                    .fill(AthlyTheme.Color.borderMid)
                     .frame(width: 1, height: 44)
                 mainStat(value: "\(session.formattedDistance) km", label: "Distancia")
                 Rectangle()
-                    .fill(AthlyTheme.Color.glassBorder)
+                    .fill(AthlyTheme.Color.borderMid)
                     .frame(width: 1, height: 44)
                 mainStat(value: "\(session.formattedPace)/km", label: "Pace")
             }
@@ -841,9 +841,9 @@ struct PrescribedLocalRunCard: View {
                 Label(syncText, systemImage: syncIcon)
             }
             .font(AthlyTheme.Typography.body(12))
-            .foregroundStyle(AthlyTheme.Color.textSecondary)
+            .foregroundStyle(AthlyTheme.Color.text2)
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
     }
 
@@ -873,12 +873,12 @@ struct PrescribedLocalRunCard: View {
         VStack(spacing: 2) {
             Text(value)
                 .font(AthlyTheme.Typography.semibold(16))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(label)
                 .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)
     }
@@ -896,26 +896,26 @@ struct MissingPrescribedRunCard: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(workout.parsedDate.formatted(date: .abbreviated, time: .omitted))
                         .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                     Text(workout.title)
                         .font(AthlyTheme.Typography.semibold(17))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                 }
                 Spacer()
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
             }
 
             Label("Concluído sem dados de execução", systemImage: "exclamationmark.circle")
                 .font(AthlyTheme.Typography.body(13))
-                .foregroundStyle(AthlyTheme.Color.warning)
+                .foregroundStyle(AthlyTheme.Color.warn)
 
             Label("Adicionar FIT, TCX, GPX ou corrida do Apple Health", systemImage: "doc.badge.plus")
                 .font(AthlyTheme.Typography.semibold(13))
                 .foregroundStyle(AthlyTheme.Color.primary)
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
     }
 }

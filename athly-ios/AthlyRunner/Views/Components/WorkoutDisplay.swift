@@ -30,7 +30,7 @@ extension WorkoutModel {
         switch Int(intensity) {
         case ...3:  return AthlyTheme.Color.success
         case 4...6: return AthlyTheme.Color.primary
-        default:    return AthlyTheme.Color.error
+        default:    return AthlyTheme.Color.dangerInk
         }
     }
 }

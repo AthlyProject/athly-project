@@ -46,11 +46,11 @@ struct FloatingTabBar: View {
                     VStack(spacing: 3) {
                         Image(systemName: tab.icon)
                             .font(.system(size: tab == .run ? 20 : 17))
-                            .foregroundStyle(isActive ? AthlyTheme.Color.primary : AthlyTheme.Color.textTertiary)
+                            .foregroundStyle(isActive ? AthlyTheme.Color.primary : AthlyTheme.Color.text3)
 
                         Text(tab.title)
-                            .font(AthlyTheme.Typography.label())
-                            .foregroundStyle(isActive ? AthlyTheme.Color.primary : AthlyTheme.Color.textTertiary)
+                            .font(AthlyTheme.Typography.semibold(11))
+                            .foregroundStyle(isActive ? AthlyTheme.Color.primary : AthlyTheme.Color.text3)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)

@@ -75,9 +75,9 @@ struct MainTabView: View {
                     }
                     .accessibilityLabel(Text("Fechar"))
                 }
-                .padding(AthlyTheme.Spacing.sm)
+                .padding(AthlyTheme.Space.s4)
                 .athlyCard()
-                .padding(.horizontal, AthlyTheme.Spacing.sm)
+                .padding(.horizontal, AthlyTheme.Space.s4)
                 .accessibilityElement(children: .combine)
             }
         }

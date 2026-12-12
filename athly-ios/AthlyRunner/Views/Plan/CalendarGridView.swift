@@ -21,7 +21,7 @@ struct CalendarGridView: View {
                     Text(day)
                         .font(AthlyTheme.Typography.label())
                         .textCase(.uppercase)
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                         .frame(maxWidth: .infinity)
                 }
             }
@@ -72,7 +72,7 @@ struct CalendarGridView: View {
 
             Text(insight.isEmpty ? String(localized: "Meta da semana") : insight)
                 .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .lineLimit(1)
                 .truncationMode(.tail)
 
@@ -80,7 +80,7 @@ struct CalendarGridView: View {
 
             if hasPrevious, let rate = goal.previousWeekAnalysis?.completionRate {
                 let pct = Int(rate * 100)
-                let color: Color = rate >= 0.8 ? AthlyTheme.Color.success : (rate >= 0.5 ? AthlyTheme.Color.warning : AthlyTheme.Color.error)
+                let color: Color = rate >= 0.8 ? AthlyTheme.Color.success : (rate >= 0.5 ? AthlyTheme.Color.warn : AthlyTheme.Color.danger)
                 Text("↩ \(pct)%")
                     .font(AthlyTheme.Typography.semibold(10))
                     .foregroundStyle(color)

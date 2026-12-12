@@ -95,7 +95,7 @@ struct WorkoutCompletionSheet: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                AthlyTheme.Color.backgroundDark
+                AthlyTheme.Color.bg
                     .ignoresSafeArea()
 
                 if step == .completed {
@@ -120,10 +120,10 @@ struct WorkoutCompletionSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     if step == .feedback || step == .preview {
                         Button("Voltar") { step = step == .feedback ? feedbackOrigin : .healthKit }
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     } else {
                         Button(step == .completed ? String(localized: "Concluir") : String(localized: "Cancelar")) { onDismiss() }
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -191,18 +191,18 @@ struct WorkoutCompletionSheet: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(workout.title)
                         .font(AthlyTheme.Typography.semibold(17))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                     Text("Escolha uma corrida para conferir os dados antes de vincular.")
                         .font(AthlyTheme.Typography.body(14))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
-                .padding(.horizontal, AthlyTheme.Spacing.sm)
+                .padding(.horizontal, AthlyTheme.Space.s4)
 
                 if isLoading {
-                    ProgressView("Buscando no Apple Health…").padding(.horizontal, AthlyTheme.Spacing.sm)
+                    ProgressView("Buscando no Apple Health…").padding(.horizontal, AthlyTheme.Space.s4)
                 } else if let error = loadError {
-                    Text(error).font(.footnote).foregroundStyle(AthlyTheme.Color.textSecondary)
-                        .padding(.horizontal, AthlyTheme.Spacing.sm)
+                    Text(error).font(.footnote).foregroundStyle(AthlyTheme.Color.text2)
+                        .padding(.horizontal, AthlyTheme.Space.s4)
                 }
                 if !visibleHealthRuns.isEmpty {
                     sourceHeading("Apple Health")
@@ -213,16 +213,16 @@ struct WorkoutCompletionSheet: View {
                     ForEach(visibleZeppRuns) { imported in
                         Button { selectZepp(imported) } label: { importedActivityRow(imported) }
                             .buttonStyle(.plain)
-                            .padding(.horizontal, AthlyTheme.Spacing.sm)
+                            .padding(.horizontal, AthlyTheme.Space.s4)
                     }
                 }
                 if zeppConnected && zeppLoading && zeppRuns.isEmpty {
                     ProgressView("Buscando no Zepp…")
-                        .font(.footnote).padding(.horizontal, AthlyTheme.Spacing.sm)
+                        .font(.footnote).padding(.horizontal, AthlyTheme.Space.s4)
                 }
                 if let zeppError, zeppConnected {
-                    Text(zeppError).font(.footnote).foregroundStyle(AthlyTheme.Color.textSecondary)
-                        .padding(.horizontal, AthlyTheme.Spacing.sm)
+                    Text(zeppError).font(.footnote).foregroundStyle(AthlyTheme.Color.text2)
+                        .padding(.horizontal, AthlyTheme.Space.s4)
                 }
                 if !isLoading && !zeppLoading && visibleHealthRuns.isEmpty && visibleZeppRuns.isEmpty {
                     VStack(spacing: 10) {
@@ -231,15 +231,15 @@ struct WorkoutCompletionSheet: View {
                             .font(AthlyTheme.Typography.semibold(16))
                         Text("Buscamos no dia planejado e nos dois dias seguintes. Sincronize o relógio ou importe um arquivo em Mais opções.")
                             .font(AthlyTheme.Typography.body(14)).multilineTextAlignment(.center)
-                    }.foregroundStyle(AthlyTheme.Color.textSecondary).padding()
+                    }.foregroundStyle(AthlyTheme.Color.text2).padding()
                 }
                 if isImportingFile { ProgressView("Lendo atividade…").padding() }
-                if let importError { Text(importError).font(.footnote).foregroundStyle(AthlyTheme.Color.error).padding() }
+                if let importError { Text(importError).font(.footnote).foregroundStyle(AthlyTheme.Color.dangerInk).padding() }
                 if importedCandidates.count > 1 {
                     sourceHeading(String(localized: "Atividades do arquivo"))
                     ForEach(importedCandidates) { imported in
                         Button { openImportedPreview(imported) } label: { importedActivityRow(imported) }
-                            .buttonStyle(.plain).padding(.horizontal, AthlyTheme.Spacing.sm)
+                            .buttonStyle(.plain).padding(.horizontal, AthlyTheme.Space.s4)
                     }
                 }
                 if !isEnrichment {
@@ -249,7 +249,7 @@ struct WorkoutCompletionSheet: View {
                         step = .feedback
                     }
                     .font(AthlyTheme.Typography.body(14))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
                     .frame(maxWidth: .infinity).padding(.vertical, 16)
                 }
             }.padding(.vertical, 20)
@@ -259,8 +259,8 @@ struct WorkoutCompletionSheet: View {
 
     private func sourceHeading(_ source: String) -> some View {
         Text(source).font(AthlyTheme.Typography.semibold(13))
-            .foregroundStyle(AthlyTheme.Color.textSecondary)
-            .padding(.horizontal, AthlyTheme.Spacing.sm)
+            .foregroundStyle(AthlyTheme.Color.text2)
+            .padding(.horizontal, AthlyTheme.Space.s4)
     }
 
     private func refreshZepp() {
@@ -272,17 +272,17 @@ struct WorkoutCompletionSheet: View {
 
     private var feedbackContent: some View {
         ScrollView {
-            VStack(spacing: AthlyTheme.Spacing.sm) {
+            VStack(spacing: AthlyTheme.Space.s4) {
                 // Header
                 VStack(spacing: 8) {
                     Text(completed ? "🎉" : "💪")
                         .font(.system(size: 48))
                     Text(completed ? String(localized: "Parabéns!") : String(localized: "Bom trabalho!"))
                         .font(AthlyTheme.Typography.heading(22))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                     Text("Conta como foi o seu treino")
                         .font(AthlyTheme.Typography.body(14))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
@@ -316,7 +316,7 @@ struct WorkoutCompletionSheet: View {
                     if let submitError {
                         Text(submitError)
                             .font(AthlyTheme.Typography.body(13))
-                            .foregroundStyle(AthlyTheme.Color.error)
+                            .foregroundStyle(AthlyTheme.Color.dangerInk)
                             .multilineTextAlignment(.center)
                     }
 
@@ -325,21 +325,21 @@ struct WorkoutCompletionSheet: View {
                     } label: {
                         Group {
                             if isCompleting {
-                                ProgressView().tint(AthlyTheme.Color.textSecondary)
+                                ProgressView().tint(AthlyTheme.Color.text2)
                             } else {
                                 Text("Pular por agora")
                             }
                         }
                         .font(AthlyTheme.Typography.body(15))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                     }
                     .buttonStyle(.plain)
                     .disabled(isCompleting)
                 }
-                .padding(.horizontal, AthlyTheme.Spacing.sm)
+                .padding(.horizontal, AthlyTheme.Space.s4)
                 .padding(.top, 4)
             }
-            .padding(AthlyTheme.Spacing.sm)
+            .padding(AthlyTheme.Space.s4)
         }
         .scrollContentBackground(.hidden)
     }
@@ -350,7 +350,7 @@ struct WorkoutCompletionSheet: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Conseguiu completar?")
                 .font(AthlyTheme.Typography.semibold(15))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
 
             HStack(spacing: 12) {
                 completionButton(label: "Sim", emoji: "✓", selected: completed) {
@@ -361,9 +361,9 @@ struct WorkoutCompletionSheet: View {
                 }
             }
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
-        .padding(.horizontal, AthlyTheme.Spacing.sm)
+        .padding(.horizontal, AthlyTheme.Space.s4)
     }
 
     private func completionButton(label: LocalizedStringKey, emoji: String, selected: Bool, action: @escaping () -> Void) -> some View {
@@ -378,14 +378,14 @@ struct WorkoutCompletionSheet: View {
             .padding(.vertical, 16)
             .background(
                 selected
-                    ? AthlyTheme.Gradient.brand
-                    : LinearGradient(colors: [AthlyTheme.Color.surfaceDark], startPoint: .leading, endPoint: .trailing)
+                    ? AthlyTheme.Gradient.grad
+                    : LinearGradient(colors: [AthlyTheme.Color.surface], startPoint: .leading, endPoint: .trailing)
             )
-            .foregroundStyle(selected ? Color.white : AthlyTheme.Color.textSecondary)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+            .foregroundStyle(selected ? Color.white : AthlyTheme.Color.text2)
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous)
-                    .stroke(selected ? Color.clear : AthlyTheme.Color.borderDark, lineWidth: 1)
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
+                    .stroke(selected ? Color.clear : AthlyTheme.Color.border, lineWidth: 1)
             )
             .scaleEffect(selected ? 1.03 : 1.0)
             .animation(.spring(response: 0.3), value: selected)
@@ -399,7 +399,7 @@ struct WorkoutCompletionSheet: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Nível de Esforço")
                 .font(AthlyTheme.Typography.semibold(15))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
 
             VStack(spacing: 8) {
                 HStack {
@@ -425,12 +425,12 @@ struct WorkoutCompletionSheet: View {
                     Text("Intenso")
                 }
                 .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
             }
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
-        .padding(.horizontal, AthlyTheme.Spacing.sm)
+        .padding(.horizontal, AthlyTheme.Space.s4)
     }
 
     // MARK: - Fatigue Card
@@ -439,7 +439,7 @@ struct WorkoutCompletionSheet: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Nível de Fadiga")
                 .font(AthlyTheme.Typography.semibold(15))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
 
             VStack(spacing: 8) {
                 HStack {
@@ -448,14 +448,14 @@ struct WorkoutCompletionSheet: View {
                     Spacer()
                     Text("\(fatigue)/10")
                         .font(.custom("SpaceGrotesk-Bold", size: 28))
-                        .foregroundStyle(AthlyTheme.Color.secondary)
+                        .foregroundStyle(AthlyTheme.Color.violetText)
                 }
 
                 Slider(value: Binding(
                     get: { Double(fatigue) },
                     set: { fatigue = Int($0) }
                 ), in: 1...10, step: 1)
-                .tint(AthlyTheme.Color.secondary)
+                .tint(AthlyTheme.Color.violet)
 
                 HStack {
                     Text("Energizado")
@@ -465,12 +465,12 @@ struct WorkoutCompletionSheet: View {
                     Text("Exausto")
                 }
                 .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
             }
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
-        .padding(.horizontal, AthlyTheme.Spacing.sm)
+        .padding(.horizontal, AthlyTheme.Space.s4)
     }
 
     // MARK: - Submit
@@ -532,10 +532,10 @@ struct WorkoutCompletionSheet: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(run.startDate.formatted(date: .abbreviated, time: .shortened))
                             .font(AthlyTheme.Typography.semibold(14))
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
+                            .foregroundStyle(AthlyTheme.Color.text1)
                         Text("\(run.formattedDistance) km · \(run.formattedDuration)")
                             .font(AthlyTheme.Typography.body(14))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
                     Spacer()
                     Image(systemName: "chevron.right").foregroundStyle(AthlyTheme.Color.primary)
@@ -543,28 +543,28 @@ struct WorkoutCompletionSheet: View {
                 activityIndicators(hasRoute: healthRoutes[run.id], hasHeartRate: WorkoutCompletionSelection.healthKit(run).hasHeartRate || (matchingZepp(run).map { WorkoutCompletionSelection.imported($0, saveToHealthKit: true).hasHeartRate } ?? false))
             }
             .padding(14)
-            .background(AthlyTheme.Color.surfaceCard)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+            .background(AthlyTheme.Color.card)
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
         }
         .buttonStyle(.plain)
-        .padding(.horizontal, AthlyTheme.Spacing.sm)
+        .padding(.horizontal, AthlyTheme.Space.s4)
     }
 
     private func metricCell(value: String, label: LocalizedStringKey) -> some View {
         VStack(spacing: 2) {
             Text(value)
                 .font(.custom("SpaceGrotesk-Bold", size: 16).monospacedDigit())
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
             Text(label)
                 .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)
     }
 
     private var metricDivider: some View {
         Rectangle()
-            .fill(AthlyTheme.Color.borderDark)
+            .fill(AthlyTheme.Color.border)
             .frame(width: 1, height: 32)
     }
 
@@ -577,7 +577,7 @@ struct WorkoutCompletionSheet: View {
             Label(hasHeartRate ? String(localized: "Com FC") : String(localized: "Sem FC"), systemImage: hasHeartRate ? "heart.fill" : "heart")
         }
         .font(AthlyTheme.Typography.body(12))
-        .foregroundStyle(AthlyTheme.Color.textSecondary)
+        .foregroundStyle(AthlyTheme.Color.text2)
         .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -587,10 +587,10 @@ struct WorkoutCompletionSheet: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(imported.startDate.formatted(date: .abbreviated, time: .shortened))
                         .font(AthlyTheme.Typography.semibold(14))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                     Text("\(LocalizedFormatting.formattedDistanceKm(imported.distanceMeters / 1_000)) km · \(formatDuration(imported.activeDurationSeconds))")
                         .font(AthlyTheme.Typography.body(14))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
                 Spacer()
                 Image(systemName: "chevron.right").foregroundStyle(AthlyTheme.Color.primary)
@@ -599,8 +599,8 @@ struct WorkoutCompletionSheet: View {
                 hasHeartRate: WorkoutCompletionSelection.imported(imported, saveToHealthKit: false).hasHeartRate)
         }
         .padding(14)
-        .background(AthlyTheme.Color.surfaceCard)
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+        .background(AthlyTheme.Color.card)
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
     }
 
     private var previewCoordinates: [CLLocationCoordinate2D] {
@@ -627,7 +627,7 @@ struct WorkoutCompletionSheet: View {
                             .font(AthlyTheme.Typography.heading(20))
                     }
                     Text("Treino: \(workout.title)").font(AthlyTheme.Typography.body(14))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
                 if isLoadingPreview {
                     ProgressView("Carregando rota e frequência cardíaca…").frame(maxWidth: .infinity, minHeight: 180)
@@ -638,9 +638,9 @@ struct WorkoutCompletionSheet: View {
                 } else {
                     Label(previewRouteUnavailableText, systemImage: "map")
                         .font(AthlyTheme.Typography.body(14))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                         .frame(maxWidth: .infinity, minHeight: 100)
-                        .background(AthlyTheme.Color.surfaceCard)
+                        .background(AthlyTheme.Color.card)
                         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
                 HStack(spacing: 0) {
@@ -667,7 +667,7 @@ struct WorkoutCompletionSheet: View {
                         }.font(AthlyTheme.Typography.body(14))
                     } else {
                         Label("Esta corrida não tem frequência cardíaca disponível.", systemImage: "heart")
-                            .font(AthlyTheme.Typography.body(14)).foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .font(AthlyTheme.Typography.body(14)).foregroundStyle(AthlyTheme.Color.text2)
                     }
                 }
                 if let imported = selectedImportedWorkout {
@@ -677,11 +677,11 @@ struct WorkoutCompletionSheet: View {
                     }
                     ForEach(imported.warnings, id: \.self) { warning in
                         Label(warning, systemImage: "exclamationmark.triangle").font(.footnote)
-                            .foregroundStyle(AthlyTheme.Color.warning)
+                            .foregroundStyle(AthlyTheme.Color.warn)
                     }
                 }
                 if let submitError {
-                    Text(submitError).font(.footnote).foregroundStyle(AthlyTheme.Color.error)
+                    Text(submitError).font(.footnote).foregroundStyle(AthlyTheme.Color.dangerInk)
                 }
                 Button { requestPreviewConfirmation() } label: {
                     Text(isEnrichment ? String(localized: "Adicionar dados ao treino") : previewHasHeartRate ? String(localized: "Vincular e concluir") : String(localized: "Continuar"))
@@ -691,13 +691,13 @@ struct WorkoutCompletionSheet: View {
                 if !isEnrichment && previewHasHeartRate {
                     Button("Adicionar como me senti (opcional)") { requestPreviewConfirmation(includeFeedback: true) }
                         .font(AthlyTheme.Typography.body(14))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary).frame(maxWidth: .infinity)
+                        .foregroundStyle(AthlyTheme.Color.text2).frame(maxWidth: .infinity)
                         .disabled(isLoadingPreview || isCompleting || isSubmitting)
                 }
                 if isCompleting { ProgressView("Salvando…").frame(maxWidth: .infinity) }
             }.padding(20)
         }
-        .foregroundStyle(AthlyTheme.Color.textPrimary)
+        .foregroundStyle(AthlyTheme.Color.text1)
         .task { await loadPreviewDetail() }
     }
 

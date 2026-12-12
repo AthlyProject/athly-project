@@ -74,56 +74,25 @@ struct LegalConsentChecklist: View {
     @Binding var privacyAccepted: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            row(
+        VStack(alignment: .leading, spacing: 4) {
+            OBCheckbox(
                 isOn: $termsAccepted,
-                text: Text("Li e aceito os [Termos de Uso](https://athlyproject.app/terms) da Athly")
+                label: Text("Li e aceito os [Termos de Uso](https://athlyproject.app/terms) da Athly")
             )
-            row(
+            OBCheckbox(
                 isOn: $privacyAccepted,
-                text: Text("Li e aceito a [Política de Privacidade](https://athlyproject.app/privacy) da Athly")
+                label: Text("Li e aceito a [Política de Privacidade](https://athlyproject.app/privacy) da Athly")
             )
         }
+        .tint(OB.C.primaryInk)
         .legalDocumentLinks()
-    }
-
-    private func row(isOn: Binding<Bool>, text: Text) -> some View {
-        HStack(alignment: .top, spacing: 9) {
-            Button { isOn.wrappedValue.toggle() } label: {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 5, style: .continuous)
-                        .fill(isOn.wrappedValue ? AthlyTheme.Color.primarySoft : .clear)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 5, style: .continuous)
-                                .stroke(
-                                    isOn.wrappedValue ? AthlyTheme.Color.primaryBorder : AthlyTheme.Color.borderMid,
-                                    lineWidth: 2
-                                )
-                        )
-                        .frame(width: 18, height: 18)
-                    if isOn.wrappedValue {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(AthlyTheme.Color.primary)
-                    }
-                }
-            }
-            .buttonStyle(.plain)
-            .accessibilityAddTraits(isOn.wrappedValue ? .isSelected : [])
-            .padding(.top, 1)
-
-            text
-                .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
     }
 }
 
 // MARK: - Tela de aceite
 
-/// Aceite explícito de Termos + Privacidade fora do cadastro por email: contas sem aceite
-/// registrado (ou de uma versão antiga dos documentos) e login social que criaria uma conta nova.
+/// Aceite explícito de Termos + Privacidade: cadastro por email (antes de criar a conta), login
+/// social que criaria uma conta nova e contas sem aceite registrado da versão vigente.
 struct LegalConsentView: View {
     let subtitle: LocalizedStringKey
     let cancelTitle: LocalizedStringKey
@@ -135,87 +104,117 @@ struct LegalConsentView: View {
     @State private var privacyAccepted = false
     @State private var isSubmitting = false
 
-    private var canContinue: Bool { termsAccepted && privacyAccepted && !isSubmitting }
+    private var bothAccepted: Bool { termsAccepted && privacyAccepted }
 
     var body: some View {
-        ZStack {
-            AthlyTheme.Color.backgroundDark.ignoresSafeArea()
-            RadialGradient(
-                colors: [AthlyTheme.Color.primary.opacity(0.12), .clear],
-                center: .top, startRadius: 0, endRadius: 300
-            )
-            .ignoresSafeArea()
+        OBScaffold {
+            topBar
+        } content: {
+            Text(subtitle)
+                .font(OB.font(16))
+                .foregroundStyle(OB.C.text2)
+                .lineSpacing(3)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, 16)
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    Image(systemName: "doc.text.magnifyingglass")
-                        .font(.system(size: 22, weight: .semibold))
-                        .foregroundStyle(AthlyTheme.Color.primary)
-                        .frame(width: 46, height: 46)
-                        .background(AthlyTheme.Color.primarySoft)
-                        .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
-                        .padding(.top, 32)
-                        .padding(.bottom, 16)
+            documents
+                .padding(.bottom, 16)
 
-                    Text("Termos e Privacidade")
-                        .font(AthlyTheme.Typography.heading(20))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
-                        .padding(.bottom, 6)
+            if let error = authViewModel.errorMessage {
+                OBBanner(message: error).padding(.bottom, 12)
+            }
 
-                    Text(subtitle)
-                        .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.bottom, 20)
-
-                    LegalConsentChecklist(termsAccepted: $termsAccepted, privacyAccepted: $privacyAccepted)
-                        .padding(.bottom, 18)
-
-                    if let error = authViewModel.errorMessage {
-                        Text(error)
-                            .font(AthlyTheme.Typography.body(12))
-                            .foregroundStyle(AthlyTheme.Color.error)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.bottom, 8)
-                    }
-
-                    Button {
-                        Task {
-                            isSubmitting = true
-                            await onAccept()
-                            isSubmitting = false
-                        }
-                    } label: {
-                        Group {
-                            if isSubmitting {
-                                ProgressView().tint(.white).scaleEffect(0.85)
-                            } else {
-                                Text("Aceitar e continuar")
-                                    .font(AthlyTheme.Typography.semibold(14))
-                            }
-                        }
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 48)
-                        .background(AthlyTheme.Gradient.brand)
-                        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                        .opacity(canContinue ? 1 : 0.55)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(!canContinue)
-                    .padding(.bottom, 10)
-
-                    Button(cancelTitle, action: onCancel)
-                        .font(AthlyTheme.Typography.semibold(12))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
-                        .buttonStyle(.plain)
-                        .frame(maxWidth: .infinity)
-                        .disabled(isSubmitting)
-                        .padding(.bottom, 28)
+            LegalConsentChecklist(termsAccepted: $termsAccepted, privacyAccepted: $privacyAccepted)
+        } footer: {
+            OBPrimaryButton("Aceitar e continuar", isLoading: isSubmitting) {
+                Task {
+                    isSubmitting = true
+                    await onAccept()
+                    isSubmitting = false
                 }
-                .padding(.horizontal, 20)
+            }
+            .disabled(!bothAccepted)
+
+            if !bothAccepted {
+                Text("Marque as duas opções para continuar")
+                    .font(OB.font(12))
+                    .foregroundStyle(OB.C.text2)
+                    .frame(maxWidth: .infinity)
             }
         }
         .onAppear { authViewModel.errorMessage = nil }
+    }
+
+    private var topBar: some View {
+        HStack(spacing: 0) {
+            Color.clear.frame(width: 104, height: 44)
+            Text("Termos e Privacidade")
+                .font(OB.font(17, .semibold))
+                .foregroundStyle(OB.C.text)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity)
+                .accessibilityAddTraits(.isHeader)
+            Button(action: onCancel) {
+                Text(cancelTitle)
+                    .font(OB.font(16, .medium))
+                    .foregroundStyle(OB.C.primaryInk)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .frame(width: 104, height: 44, alignment: .trailing)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(isSubmitting)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 4)
+        .frame(minHeight: 52)
+    }
+
+    /// Os documentos completos, abertos no web view do app.
+    private var documents: some View {
+        VStack(spacing: 0) {
+            LegalDocumentRow(document: .terms, icon: "doc.text")
+            Rectangle().fill(OB.C.border).frame(height: 1).padding(.leading, 56)
+            LegalDocumentRow(document: .privacy, icon: "lock.shield")
+        }
+        .background(RoundedRectangle(cornerRadius: OB.R.lg, style: .continuous).fill(OB.C.surface))
+        .overlay(
+            RoundedRectangle(cornerRadius: OB.R.lg, style: .continuous)
+                .strokeBorder(OB.C.border, lineWidth: 1)
+        )
+        .legalDocumentLinks()
+    }
+}
+
+private struct LegalDocumentRow: View {
+    let document: LegalDocument
+    let icon: String
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Button { openURL(document.url) } label: {
+            HStack(spacing: 12) {
+                Image(systemName: icon)
+                    .font(.system(size: 17, weight: .medium))
+                    .foregroundStyle(OB.C.primaryInk)
+                    .frame(width: 28)
+                Text(document.title)
+                    .font(OB.font(16, .semibold))
+                    .foregroundStyle(OB.C.text)
+                Spacer(minLength: 8)
+                Text("Ler")
+                    .font(OB.font(14))
+                    .foregroundStyle(OB.C.text2)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(OB.C.text3)
+            }
+            .padding(.horizontal, 16)
+            .frame(minHeight: 56)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }

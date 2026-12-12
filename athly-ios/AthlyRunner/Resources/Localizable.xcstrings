@@ -1,1754 +1,9 @@
 {
   "sourceLanguage" : "pt-BR",
   "strings" : {
-  "Mais opções": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Mais opções"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "More options"
-        }
-      }
-    }
-  },
-  "Atualizar atividades": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Atualizar atividades"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Refresh activities"
-        }
-      }
-    }
-  },
-  "Escolha uma corrida para conferir os dados antes de vincular.": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Escolha uma corrida para conferir os dados antes de vincular."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Choose a run to review its details before linking."
-        }
-      }
-    }
-  },
-  "Buscando no Apple Health…": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Buscando no Apple Health…"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Searching Apple Health…"
-        }
-      }
-    }
-  },
-  "Buscando no Zepp…": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Buscando no Zepp…"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Searching Zepp…"
-        }
-      }
-    }
-  },
-  "Nenhuma corrida disponível neste período": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Nenhuma corrida disponível neste período"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "No runs available in this date range"
-        }
-      }
-    }
-  },
-  "Buscamos no dia planejado e nos dois dias seguintes. Sincronize o relógio ou importe um arquivo em Mais opções.": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Buscamos no dia planejado e nos dois dias seguintes. Sincronize o relógio ou importe um arquivo em Mais opções."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "We search the planned day and the following two days. Sync your watch or import a file under More options."
-        }
-      }
-    }
-  },
-  "Atividades do arquivo": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Atividades do arquivo"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Activities in file"
-        }
-      }
-    }
-  },
-  "Concluir sem uma corrida": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Concluir sem uma corrida"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Complete without a run"
-        }
-      }
-    }
-  },
-  "Com rota": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Com rota"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Route available"
-        }
-      }
-    }
-  },
-  "Sem rota": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Sem rota"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "No route"
-        }
-      }
-    }
-  },
-  "Rota não verificada": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Rota não verificada"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Route unverified"
-        }
-      }
-    }
-  },
-  "Com FC": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Com FC"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Heart rate available"
-        }
-      }
-    }
-  },
-  "Sem FC": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Sem FC"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "No heart rate"
-        }
-      }
-    }
-  },
-  "%@ km · %@": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ km · %@"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ km · %@"
-        }
-      }
-    }
-  },
-  "Treino: %@": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Treino: %@"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Workout: %@"
-        }
-      }
-    }
-  },
-  "Carregando rota e frequência cardíaca…": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Carregando rota e frequência cardíaca…"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Loading route and heart rate…"
-        }
-      }
-    }
-  },
-  "Média: %lld bpm": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Média: %lld bpm"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Average: %lld bpm"
-        }
-      }
-    }
-  },
-  "Máxima: %lld bpm": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Máxima: %lld bpm"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Maximum: %lld bpm"
-        }
-      }
-    }
-  },
-  "Esta corrida não tem frequência cardíaca disponível.": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Esta corrida não tem frequência cardíaca disponível."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "No heart rate data is available for this run."
-        }
-      }
-    }
-  },
-  "Adicionar dados ao treino": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Adicionar dados ao treino"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Add data to workout"
-        }
-      }
-    }
-  },
-  "Vincular e concluir": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Vincular e concluir"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Link and complete"
-        }
-      }
-    }
-  },
-  "Adicionar como me senti (opcional)": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Adicionar como me senti (opcional)"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Add how I felt (optional)"
-        }
-      }
-    }
-  },
-  "Não foi possível confirmar a rota no Apple Health.": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Não foi possível confirmar a rota no Apple Health."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "The route could not be verified in Apple Health."
-        }
-      }
-    }
-  },
-  "Esta corrida não tem rota disponível.": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Esta corrida não tem rota disponível."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "No route is available for this run."
-        }
-      }
-    }
-  },
-  "Há mais de uma corrida equivalente no Apple Health. Escolha o registro na lista Apple Health ou desative Salvar também no Apple Health.": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Há mais de uma corrida equivalente no Apple Health. Escolha o registro na lista Apple Health ou desative Salvar também no Apple Health."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "More than one matching run was found in Apple Health. Choose a record from the Apple Health list or turn off Also save to Apple Health."
-        }
-      }
-    }
-  },
-  "Uma atividade Zepp não pôde ser carregada. Tente atualizar novamente.": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Uma atividade Zepp não pôde ser carregada. Tente atualizar novamente."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "A Zepp activity could not be loaded. Try refreshing again."
-        }
-      }
-    }
-  },
-  "Prévia da corrida": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Prévia da corrida"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Run preview"
-        }
-      }
-    }
-  },
-  "Treino guiado indisponível": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Treino guiado indisponível"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Guided workout unavailable"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Geführtes Training nicht verfügbar"
-        }
-      }
-    }
-  },
-  "Iniciar corrida livre": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Iniciar corrida livre"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Start a free run"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Freien Lauf starten"
-        }
-      }
-    }
-  },
-  "Não foi possível carregar os blocos deste treino. Você pode voltar ou iniciar uma corrida livre, sem vínculo automático com este treino.": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Não foi possível carregar os blocos deste treino. Você pode voltar ou iniciar uma corrida livre, sem vínculo automático com este treino."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "The workout steps could not be loaded. You can go back or start a free run without automatically linking it to this workout."
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Die Trainingsabschnitte konnten nicht geladen werden. Du kannst zurückgehen oder einen freien Lauf ohne automatische Verknüpfung mit diesem Training starten."
-        }
-      }
-    }
-  }
-,
+    "" : {
 
-  "speech.block.warmup": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Aquecimento"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Warm-up"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Aufwärmen"
-        }
-      }
-    }
-  },
-  "speech.block.work": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Tiro"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Interval"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Intervall"
-        }
-      }
-    }
-  },
-  "speech.block.recovery": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Recuperação"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Recovery"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Erholung"
-        }
-      }
-    }
-  },
-  "speech.block.cooldown": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Desaceleramento"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Cool-down"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Abwärmen"
-        }
-      }
-    }
-  },
-  "speech.block.rest": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Descanso"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Rest"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Pause"
-        }
-      }
-    }
-  },
-  "speech.block.next": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Próximo bloco"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Next block"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Nächster Abschnitt"
-        }
-      }
-    }
-  },
-  "speech.position": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ %@ de %@"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ %@ of %@"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ %@ von %@"
-        }
-      }
-    }
-  },
-  "speech.boundary": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@, %@"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@, %@"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@, %@"
-        }
-      }
-    }
-  },
-  "speech.setComplete": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Série concluída"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Set completed"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Serie abgeschlossen"
-        }
-      }
-    }
-  },
-  "speech.durationCombined": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ e %@"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ and %@"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ und %@"
-        }
-      }
-    }
-  },
-  "speech.targetReached": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Ponto de retorno alcançado, %@."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Turnaround point reached, %@."
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Umkehrpunkt erreicht, %@."
-        }
-      }
-    }
-  },
-  "speech.kilometer.one": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ quilômetro"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ kilometer"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ Kilometer"
-        }
-      }
-    }
-  },
-  "speech.kilometer.other": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ quilômetros"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ kilometers"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ Kilometer"
-        }
-      }
-    }
-  },
-  "speech.meter.one": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ metro"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ meter"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ Meter"
-        }
-      }
-    }
-  },
-  "speech.meter.other": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ metros"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ meters"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ Meter"
-        }
-      }
-    }
-  },
-  "speech.second.one": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ segundo"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ second"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ Sekunde"
-        }
-      }
-    }
-  },
-  "speech.second.other": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ segundos"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ seconds"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ Sekunden"
-        }
-      }
-    }
-  },
-  "speech.minute.one": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ minuto"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ minute"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ Minute"
-        }
-      }
-    }
-  },
-  "speech.minute.other": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ minutos"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ minutes"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ Minuten"
-        }
-      }
-    }
-  },
-  "speech.repetition.one": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ repetição"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ repetition"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ Wiederholung"
-        }
-      }
-    }
-  },
-  "speech.repetition.other": {
-    "comment": "Spoken workout cue. %@ placeholders contain localized text or numbers.",
-    "extractionState": "manual",
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ repetições"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ repetitions"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "%@ Wiederholungen"
-        }
-      }
-    }
-  },
-  "Gerar treinos da próxima semana": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Gerar treinos da próxima semana"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Generate next week’s workouts"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Trainings für nächste Woche erstellen"
-        }
-      }
-    }
-  },
-  "Gerar treinos desta semana": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Gerar treinos desta semana"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Generate this week’s workouts"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Trainings für diese Woche erstellen"
-        }
-      }
-    }
-  },
-  "Gerar treinos": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Gerar treinos"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Generate workouts"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Trainings erstellen"
-        }
-      }
-    }
-  },
-  "Semana de": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Semana de"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Week of"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Woche vom"
-        }
-      }
-    }
-  },
-  "Gerar agora": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Gerar agora"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Generate now"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Jetzt erstellen"
-        }
-      }
-    }
-  },
-  "Agora não": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Agora não"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Not now"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Jetzt nicht"
-        }
-      }
-    }
-  },
-  "Antes de gerar, confira se você já importou suas corridas e ajustou os treinos realizados. Os treinos ainda pendentes da semana encerrada serão marcados como pulados.": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Antes de gerar, confira se você já importou suas corridas e ajustou os treinos realizados. Os treinos ainda pendentes da semana encerrada serão marcados como pulados."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Before generating, make sure you have imported your runs and reviewed completed workouts. Pending workouts in the closing week will be marked as skipped."
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Prüfe vor dem Erstellen, ob du deine Läufe importiert und absolvierte Trainings angepasst hast. Offene Trainings der abgeschlossenen Woche werden als übersprungen markiert."
-        }
-      }
-    }
-  }
-,
-
-  "Descreva um objetivo relacionado a corrida.": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Descreva um objetivo relacionado a corrida."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Describe a running-related goal."
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Beschreibe ein Ziel zum Laufen."
-        }
-      }
-    }
-  },
-  "Escrever meu objetivo": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Escrever meu objetivo"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Write my goal"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Mein Ziel beschreiben"
-        }
-      }
-    }
-  },
-  "Editar meu objetivo": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Editar meu objetivo"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Edit my goal"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Mein Ziel bearbeiten"
-        }
-      }
-    }
-  },
-  "Voltar ao guiado": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Voltar ao guiado"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Return to guided setup"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Zur geführten Einrichtung"
-        }
-      }
-    }
-  },
-  "Revise seu objetivo": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Revise seu objetivo"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Review your goal"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Ziel überprüfen"
-        }
-      }
-    }
-  },
-  "Confira os detalhes antes de criar seus treinos": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Confira os detalhes antes de criar seus treinos"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Check the details before creating your workouts"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Prüfe die Angaben, bevor deine Trainings erstellt werden"
-        }
-      }
-    }
-  },
-  "Completar a distância e evoluir na corrida": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Completar a distância e evoluir na corrida"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Complete the distance and improve my running"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Die Distanz schaffen und mich beim Laufen verbessern"
-        }
-      }
-    }
-  },
-  "Outra distância": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Outra distância"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Other distance"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Andere Distanz"
-        }
-      }
-    }
-  },
-  "Escolha quantos quilômetros": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Escolha quantos quilômetros"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Choose how many kilometers"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Wähle die Kilometerzahl"
-        }
-      }
-    }
-  },
-  "Distância em km": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Distância em km"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Distance in km"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Distanz in km"
-        }
-      }
-    }
-  },
-  "Descrição do objetivo": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Descrição do objetivo"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Goal description"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Zielbeschreibung"
-        }
-      }
-    }
-  },
-  "Seu objetivo": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Seu objetivo"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Your goal"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Dein Ziel"
-        }
-      }
-    }
-  },
-  "Distância em km (opcional)": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Distância em km (opcional)"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Distance in km (optional)"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Distanz in km (optional)"
-        }
-      }
-    }
-  },
-  "Ex.: 4 ou 30": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Ex.: 4 ou 30"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "E.g. 4 or 30"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Z. B. 4 oder 30"
-        }
-      }
-    }
-  },
-  "Tempo alvo (opcional)": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Tempo alvo (opcional)"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Target time (optional)"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Zielzeit (optional)"
-        }
-      }
-    }
-  },
-  "MM:SS ou HH:MM:SS": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "MM:SS ou HH:MM:SS"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "MM:SS or HH:MM:SS"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "MM:SS oder HH:MM:SS"
-        }
-      }
-    }
-  },
-  "Tenho uma prova marcada": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Tenho uma prova marcada"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "I have a race scheduled"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Ich habe einen Wettkampf geplant"
-        }
-      }
-    }
-  },
-  "Data da prova": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Data da prova"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Race date"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Wettkampfdatum"
-        }
-      }
-    }
-  },
-  "Nome da prova (opcional)": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Nome da prova (opcional)"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Race name (optional)"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Wettkampfname (optional)"
-        }
-      }
-    }
-  },
-  "Confira a descrição, a distância e o formato do tempo.": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Confira a descrição, a distância e o formato do tempo."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Check the description, distance and time format."
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Prüfe die Beschreibung, die Distanz und das Zeitformat."
-        }
-      }
-    }
-  },
-  "Escreva o que você quer alcançar correndo": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Escreva o que você quer alcançar correndo"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Describe what you want to achieve with running"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Beschreibe, was du beim Laufen erreichen möchtest"
-        }
-      }
-    }
-  },
-  "Ex.: Quero correr 4 km sem parar ou completar uma prova de 30 km.": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Ex.: Quero correr 4 km sem parar ou completar uma prova de 30 km."
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "E.g. I want to run 4 km without stopping or finish a 30 km race."
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Z. B. Ich möchte 4 km ohne Pause laufen oder einen 30-km-Lauf schaffen."
-        }
-      }
-    }
-  },
-  "Interpretar objetivo": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Interpretar objetivo"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Interpret goal"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Ziel auswerten"
-        }
-      }
-    }
-  },
-  "Usar este objetivo": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Usar este objetivo"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Use this goal"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Dieses Ziel verwenden"
-        }
-      }
-    }
-  },
-  "Continuar pelo guiado": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Continuar pelo guiado"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Continue with guided setup"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Mit geführter Einrichtung fortfahren"
-        }
-      }
-    }
-  },
-  "Meu objetivo": {
-    "localizations": {
-      "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Meu objetivo"
-        }
-      },
-      "en": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "My goal"
-        }
-      },
-      "de": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Mein Ziel"
-        }
-      }
-    }
-  },
+    },
     " (pulado)" : {
       "comment" : "Suffix appended to a segment label when it was skipped, e.g. 'Sprint 1 (pulado)'. Leading space is intentional.",
       "extractionState" : "stale",
@@ -1793,6 +48,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : " da Athly"
+          }
+        }
+      }
+    },
+    " min / km" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " min / km"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " min / km"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " min / km"
           }
         }
       }
@@ -1848,8 +125,28 @@
         }
       }
     },
-    "‹" : {
-
+    "(min:seg ou h:mm:ss)" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(min:sek oder h:mm:ss)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(min:sec or h:mm:ss)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(min:seg ou h:mm:ss)"
+          }
+        }
+      }
     },
     "(opcional)" : {
       "comment" : "Suffix next to an optional form field label.",
@@ -1910,6 +207,9 @@
         }
       }
     },
+    "%@ bpm" : {
+
+    },
     "%@ Exibindo os laps reais gravados pelo dispositivo." : {
       "comment" : "Appended note after an existing fallback reason, explaining that real device-recorded laps are being shown instead. %@ is the preceding fallback reason text.",
       "extractionState" : "stale",
@@ -1936,6 +236,22 @@
     },
     "%@ km" : {
 
+    },
+    "%@ km · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ km · %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ km · %@"
+          }
+        }
+      }
     },
     "%@ min" : {
 
@@ -2014,6 +330,9 @@
       }
     },
     "%@/10" : {
+
+    },
+    "%@/500" : {
 
     },
     "%@×" : {
@@ -2099,6 +418,29 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld dias por semana" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Tage pro Woche"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld days per week"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dias por semana"
           }
         }
       }
@@ -2262,6 +604,28 @@
         }
       }
     },
+    "✓ Senha com pelo menos 8 caracteres" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ Passwort hat mindestens 8 Zeichen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ Password has at least 8 characters"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ Senha com pelo menos 8 caracteres"
+          }
+        }
+      }
+    },
     "✦ IA Athly" : {
       "comment" : "AI insight card eyebrow label",
       "localizations" : {
@@ -2287,6 +651,29 @@
     },
     "🎯" : {
 
+    },
+    "1 dia por semana" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Tag pro Woche"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 day per week"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 dia por semana"
+          }
+        }
+      }
     },
     "5 km" : {
       "extractionState" : "manual",
@@ -2635,6 +1022,28 @@
         }
       }
     },
+    "A FC máxima usada nas zonas foi estimada pela sua idade." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die maximale Herzfrequenz für deine Zonen wurde anhand deines Alters geschätzt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The maximum heart rate used for your zones was estimated from your age."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A FC máxima usada nas zonas foi estimada pela sua idade."
+          }
+        }
+      }
+    },
     "A geração de planos está indisponível no momento. Tente novamente mais tarde." : {
       "comment" : "Backend error message, resolved from an API error code. See BackendErrorCode.swift.",
       "extractionState" : "stale",
@@ -2797,6 +1206,29 @@
         }
       }
     },
+    "A senha precisa de pelo menos 8 caracteres. Faltam %lld." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Passwort braucht mindestens 8 Zeichen. Es fehlen %lld."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password needs at least 8 characters. %lld to go."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A senha precisa de pelo menos 8 caracteres. Faltam %lld."
+          }
+        }
+      }
+    },
     "A voz vai avisar uma única vez quando esse ponto for alcançado." : {
       "localizations" : {
         "de" : {
@@ -2912,6 +1344,7 @@
       }
     },
     "Aceitar e continuar" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3121,6 +1554,23 @@
         }
       }
     },
+    "Adicionar como me senti (opcional)" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add how I felt (optional)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar como me senti (opcional)"
+          }
+        }
+      }
+    },
     "Adicionar dados" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3140,6 +1590,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adicionar dados"
+          }
+        }
+      }
+    },
+    "Adicionar dados ao treino" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add data to workout"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar dados ao treino"
           }
         }
       }
@@ -3254,6 +1721,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agendado"
+          }
+        }
+      }
+    },
+    "Agora não" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt nicht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora não"
           }
         }
       }
@@ -3377,7 +1867,6 @@
       }
     },
     "Altura" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3399,6 +1888,9 @@
         }
       }
     },
+    "Amazfit / Zepp" : {
+
+    },
     "Ambicioso" : {
       "comment" : "Goal feasibility verdict badge",
       "extractionState" : "stale",
@@ -3419,6 +1911,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ambicioso"
+          }
+        }
+      }
+    },
+    "Analisando seu nível e ritmo" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Level und Tempo werden analysiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyzing your level and pace"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisando seu nível e ritmo"
           }
         }
       }
@@ -3487,6 +2002,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ANÁLISE SEMANAL DA IA"
+          }
+        }
+      }
+    },
+    "Antes de gerar, confira se você já importou suas corridas e ajustou os treinos realizados. Os treinos ainda pendentes da semana encerrada serão marcados como pulados." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe vor dem Erstellen, ob du deine Läufe importiert und absolvierte Trainings angepasst hast. Offene Trainings der abgeschlossenen Woche werden als übersprungen markiert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before generating, make sure you have imported your runs and reviewed completed workouts. Pending workouts in the closing week will be marked as skipped."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de gerar, confira se você já importou suas corridas e ajustou os treinos realizados. Os treinos ainda pendentes da semana encerrada serão marcados como pulados."
           }
         }
       }
@@ -3561,6 +2098,7 @@
       }
     },
     "Apenas marcar como concluído" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3788,6 +2326,29 @@
         }
       }
     },
+    "As senhas não são iguais. Digite a mesma senha nos dois campos." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Passwörter stimmen nicht überein. Gib in beiden Feldern dasselbe Passwort ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwords don't match. Enter the same password in both fields."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As senhas não são iguais. Digite a mesma senha nos dois campos."
+          }
+        }
+      }
+    },
     "Assinatura" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3933,6 +2494,9 @@
     "ATHLY" : {
 
     },
+    "Athly " : {
+
+    },
     "Athly · %@" : {
 
     },
@@ -4030,6 +2594,9 @@
         }
       }
     },
+    "Athly Runner" : {
+
+    },
     "Ativado" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4049,6 +2616,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ativado"
+          }
+        }
+      }
+    },
+    "Atividades do arquivo" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activities in file"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atividades do arquivo"
           }
         }
       }
@@ -4120,6 +2704,45 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualizando zonas"
+          }
+        }
+      }
+    },
+    "Atualizar atividades" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh activities"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar atividades"
+          }
+        }
+      }
+    },
+    "Atualizar maior FC observada" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höchste gemessene Herzfrequenz aktualisieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh highest observed heart rate"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar maior FC observada"
           }
         }
       }
@@ -4498,7 +3121,24 @@
         }
       }
     },
+    "Buscamos no dia planejado e nos dois dias seguintes. Sincronize o relógio ou importe um arquivo em Mais opções." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We search the planned day and the following two days. Sync your watch or import a file under More options."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscamos no dia planejado e nos dois dias seguintes. Sincronize o relógio ou importe um arquivo em Mais opções."
+          }
+        }
+      }
+    },
     "Buscando corridas no Apple Health…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4538,6 +3178,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscando GPS..."
+          }
+        }
+      }
+    },
+    "Buscando no Apple Health…" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching Apple Health…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando no Apple Health…"
+          }
+        }
+      }
+    },
+    "Buscando no Zepp…" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching Zepp…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando no Zepp…"
+          }
+        }
+      }
+    },
+    "Cadastro pausado. Aceite os termos para continuar quando voltar." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrierung pausiert. Akzeptiere die Bedingungen, um später fortzufahren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign-up paused. Accept the terms to continue when you come back."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cadastro pausado. Aceite os termos para continuar quando voltar."
+          }
+        }
+      }
+    },
+    "Calculando zonas de ritmo" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempozonen werden berechnet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculating pace zones"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculando zonas de ritmo"
           }
         }
       }
@@ -4704,6 +3424,93 @@
         }
       }
     },
+    "Carregando" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird geladen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando"
+          }
+        }
+      }
+    },
+    "Carregando rota e frequência cardíaca…" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading route and heart rate…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando rota e frequência cardíaca…"
+          }
+        }
+      }
+    },
+    "Ciclismo" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radfahren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cycling"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciclismo"
+          }
+        }
+      }
+    },
+    "cm" : {
+
+    },
+    "Código de 6 dígitos" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6-stelliger Code"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6-digit code"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de 6 dígitos"
+          }
+        }
+      }
+    },
     "Código do relógio" : {
       "comment" : "Garmin watch (Connect IQ) pairing screen.",
       "localizations" : {
@@ -4723,6 +3530,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Código do relógio"
+          }
+        }
+      }
+    },
+    "Código enviado para %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code an %@ gesendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code sent to %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código enviado para %@"
           }
         }
       }
@@ -4799,6 +3629,23 @@
         }
       }
     },
+    "Com FC" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heart rate available"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com FC"
+          }
+        }
+      }
+    },
     "Com o campo de dados, a corrida chega à Athly alguns minutos depois de salva no relógio (com o celular por perto) e aparece para você vincular a um treino." : {
       "comment" : "Garmin data field (Connect IQ): setup screen and detected run.",
       "extractionState" : "stale",
@@ -4819,6 +3666,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Com o campo de dados, a corrida chega à Athly alguns minutos depois de salva no relógio (com o celular por perto) e aparece para você vincular a um treino."
+          }
+        }
+      }
+    },
+    "Com rota" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route available"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com rota"
           }
         }
       }
@@ -4962,8 +3826,54 @@
         }
       }
     },
+    "Como você quer ser chamado" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie sollen wir dich nennen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What should we call you"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como você quer ser chamado"
+          }
+        }
+      }
+    },
     "Compartilhar .txt" : {
 
+    },
+    "Completar a distância e evoluir na corrida" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Distanz schaffen und mich beim Laufen verbessern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete the distance and improve my running"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completar a distância e evoluir na corrida"
+          }
+        }
+      }
     },
     "Complete os dados abaixo para calcular suas zonas." : {
       "extractionState" : "manual",
@@ -4990,7 +3900,6 @@
     },
     "Concluído" : {
       "comment" : "Used for both a completed workout day tag and a completed plan status",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5031,6 +3940,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Concluído sem dados de execução"
+          }
+        }
+      }
+    },
+    "Concluir sem uma corrida" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete without a run"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluir sem uma corrida"
           }
         }
       }
@@ -5223,6 +4149,52 @@
         }
       }
     },
+    "Confira a descrição, a distância e o formato do tempo." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe die Beschreibung, die Distanz und das Zeitformat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the description, distance and time format."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confira a descrição, a distância e o formato do tempo."
+          }
+        }
+      }
+    },
+    "Confira os detalhes antes de criar seus treinos" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe die Angaben, bevor deine Trainings erstellt werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the details before creating your workouts"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confira os detalhes antes de criar seus treinos"
+          }
+        }
+      }
+    },
     "Confirmando..." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -5242,6 +4214,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confirmando..."
+          }
+        }
+      }
+    },
+    "Confirmar senha" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort bestätigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm password"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmar senha"
           }
         }
       }
@@ -5606,6 +4600,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continuar com Google"
+          }
+        }
+      }
+    },
+    "Continuar pelo guiado" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit geführter Einrichtung fortfahren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue with guided setup"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar pelo guiado"
           }
         }
       }
@@ -6075,6 +5092,7 @@
       }
     },
     "Corridas próximas a %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6166,6 +5184,7 @@
       }
     },
     "Criar conta grátis" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6278,8 +5297,29 @@
         }
       }
     },
+    "Data da prova" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wettkampfdatum"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Race date"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data da prova"
+          }
+        }
+      }
+    },
     "Data de nascimento" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6558,6 +5598,29 @@
         }
       }
     },
+    "Descreva um objetivo relacionado a corrida." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschreibe ein Ziel zum Laufen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Describe a running-related goal."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descreva um objetivo relacionado a corrida."
+          }
+        }
+      }
+    },
     "Descrição" : {
       "localizations" : {
         "de" : {
@@ -6576,6 +5639,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Descrição"
+          }
+        }
+      }
+    },
+    "Descrição do objetivo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zielbeschreibung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goal description"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrição do objetivo"
           }
         }
       }
@@ -6698,6 +5783,29 @@
         }
       }
     },
+    "Dias" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dias"
+          }
+        }
+      }
+    },
     "Dias de treino salvos!" : {
       "localizations" : {
         "de" : {
@@ -6744,7 +5852,26 @@
       }
     },
     "Digite o código" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code eingeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the code"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite o código"
+          }
+        }
+      }
     },
     "Digite o código abaixo" : {
       "comment" : "Garmin watch (Connect IQ) pairing screen.",
@@ -6886,6 +6013,73 @@
         }
       }
     },
+    "Distância em km" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distanz in km"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distance in km"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distância em km"
+          }
+        }
+      }
+    },
+    "Distância em km " : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distanz in km "
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distance in km "
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distância em km "
+          }
+        }
+      }
+    },
+    "Distância em km (opcional)" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distanz in km (optional)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distance in km (optional)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distância em km (opcional)"
+          }
+        }
+      }
+    },
     "Distância média" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -6950,6 +6144,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Distância total"
+          }
+        }
+      }
+    },
+    "Distribuindo os treinos na semana" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainings werden auf die Woche verteilt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spreading workouts across the week"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distribuindo os treinos na semana"
           }
         }
       }
@@ -7044,6 +6261,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editar dados de frequência cardíaca"
+          }
+        }
+      }
+    },
+    "Editar meu objetivo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Ziel bearbeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit my goal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar meu objetivo"
           }
         }
       }
@@ -7305,7 +6544,6 @@
       }
     },
     "Email" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7467,8 +6705,27 @@
         }
       }
     },
-    "Enviamos um código para %@" : {
-
+    "Enviamos um código para " : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir haben einen Code gesendet an "
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We sent a code to "
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviamos um código para "
+          }
+        }
+      }
     },
     "Enviando..." : {
       "extractionState" : "stale",
@@ -7517,7 +6774,27 @@
       }
     },
     "Enviar código" : {
-
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code senden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send code"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar código"
+          }
+        }
+      }
     },
     "Enviar feedback" : {
       "extractionState" : "stale",
@@ -7541,6 +6818,9 @@
           }
         }
       }
+    },
+    "Envie os treinos de corrida de hoje e dos próximos seis dias. Depois, abra o Zepp para sincronizar com o relógio." : {
+
     },
     "Equipamento não encontrado" : {
       "comment" : "Backend error message, resolved from an API error code. See BackendErrorCode.swift.",
@@ -7615,6 +6895,7 @@
       }
     },
     "Erro ao acessar o Apple Health" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7704,6 +6985,52 @@
         }
       }
     },
+    "Escolha quantos km" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die km"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose how many km"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha quantos km"
+          }
+        }
+      }
+    },
+    "Escolha quantos quilômetros" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die Kilometerzahl"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose how many kilometers"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha quantos quilômetros"
+          }
+        }
+      }
+    },
     "Escolha um arquivo FIT, TCX ou GPX válido." : {
       "comment" : "WorkoutImportError.unsupportedFormat — user picked a file that isn't one of the supported activity formats.",
       "extractionState" : "stale",
@@ -7728,8 +7055,60 @@
         }
       }
     },
+    "Escolha um tempo maior que zero." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle eine Zeit größer als null."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a time greater than zero."
+          }
+        }
+      }
+    },
+    "Escolha uma corrida para conferir os dados antes de vincular." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a run to review its details before linking."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha uma corrida para conferir os dados antes de vincular."
+          }
+        }
+      }
+    },
     "Escolha uma nova senha para sua conta" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle ein neues Passwort für dein Konto"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a new password for your account"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha uma nova senha para sua conta"
+          }
+        }
+      }
     },
     "Escolher da galeria" : {
       "localizations" : {
@@ -7749,6 +7128,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolher da galeria"
+          }
+        }
+      }
+    },
+    "Escreva o que você quer alcançar correndo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschreibe, was du beim Laufen erreichen möchtest"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Describe what you want to achieve with running"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escreva o que você quer alcançar correndo"
+          }
+        }
+      }
+    },
+    "Escrever meu objetivo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Ziel beschreiben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write my goal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escrever meu objetivo"
           }
         }
       }
@@ -7795,6 +7218,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esqueceu sua senha?"
+          }
+        }
+      }
+    },
+    "Esse email parece incompleto. Confira se tem @ e o domínio, como nome@email.com." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese E-Mail-Adresse scheint unvollständig. Prüfe, ob sie ein @ und eine Domain enthält, z. B. name@email.com."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This email looks incomplete. Check that it has an @ and a domain, like name@email.com."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esse email parece incompleto. Confira se tem @ e o domínio, como nome@email.com."
           }
         }
       }
@@ -7867,6 +7313,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esta conta usa login social. Entre com Apple ou Google."
+          }
+        }
+      }
+    },
+    "Esta corrida não tem frequência cardíaca disponível." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No heart rate data is available for this run."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta corrida não tem frequência cardíaca disponível."
+          }
+        }
+      }
+    },
+    "Esta corrida não tem rota disponível." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No route is available for this run."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta corrida não tem rota disponível."
           }
         }
       }
@@ -8034,6 +7514,32 @@
         }
       }
     },
+    "Este treino registrou %@ bpm." : {
+
+    },
+    "Este treino registrou %lld bpm." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei diesem Training wurden %lld bpm gemessen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This workout recorded %lld bpm."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este treino registrou %lld bpm."
+          }
+        }
+      }
+    },
     "Estimada" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8189,6 +7695,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Evoluir sem meta específica"
+          }
+        }
+      }
+    },
+    "Ex.: 4 ou 30" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Z. B. 4 oder 30"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E.g. 4 or 30"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ex.: 4 ou 30"
+          }
+        }
+      }
+    },
+    "Ex.: 15" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Z. B. 15"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E.g. 15"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ex.: 15"
+          }
+        }
+      }
+    },
+    "Ex.: Quero correr 4 km sem parar ou completar uma prova de 30 km." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Z. B. Ich möchte 4 km ohne Pause laufen oder einen 30-km-Lauf schaffen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E.g. I want to run 4 km without stopping or finish a 30 km race."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ex.: Quero correr 4 km sem parar ou completar uma prova de 30 km."
           }
         }
       }
@@ -8493,6 +8067,29 @@
         }
       }
     },
+    "FC acima da máxima atual" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herzfrequenz über deinem aktuellen Maximum"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heart rate above your current maximum"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FC acima da máxima atual"
+          }
+        }
+      }
+    },
     "FC de repouso" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8658,6 +8255,7 @@
     },
     "Final" : {
       "comment" : "Badge shown on the last onboarding step.",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8675,6 +8273,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Final"
+          }
+        }
+      }
+    },
+    "Fitness e endurance" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fitness und Ausdauer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fitness and endurance"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fitness e endurance"
           }
         }
       }
@@ -8794,7 +8415,6 @@
       }
     },
     "Gênero" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8842,6 +8462,120 @@
     },
     "Gerado em: %@" : {
 
+    },
+    "Gerar agora" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt erstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate now"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerar agora"
+          }
+        }
+      }
+    },
+    "Gerar meu plano" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meinen Plan erstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate my plan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerar meu plano"
+          }
+        }
+      }
+    },
+    "Gerar treinos" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainings erstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate workouts"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerar treinos"
+          }
+        }
+      }
+    },
+    "Gerar treinos da próxima semana" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainings für nächste Woche erstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate next week’s workouts"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerar treinos da próxima semana"
+          }
+        }
+      }
+    },
+    "Gerar treinos desta semana" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainings für diese Woche erstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate this week’s workouts"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerar treinos desta semana"
+          }
+        }
+      }
     },
     "Gerenciar assinatura" : {
       "localizations" : {
@@ -8974,6 +8708,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "GPS ativo"
+          }
+        }
+      }
+    },
+    "Grave a corrida no Amazfit e sincronize o relógio pelo Zepp. Depois, confirme a atividade na Athly." : {
+
+    },
+    "Há mais de uma corrida equivalente no Apple Health. Escolha o registro na lista Apple Health ou desative Salvar também no Apple Health." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More than one matching run was found in Apple Health. Choose a record from the Apple Health list or turn off Also save to Apple Health."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Há mais de uma corrida equivalente no Apple Health. Escolha o registro na lista Apple Health ou desative Salvar também no Apple Health."
           }
         }
       }
@@ -9167,8 +8921,21 @@
         }
       }
     },
-    "ℹ" : {
-
+    "Horas" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hours"
+          }
+        }
+      }
     },
     "I.A Report" : {
       "comment" : "Share-link label for the AI-generated run report file",
@@ -9357,7 +9124,72 @@
       }
     },
     "Informe seu email e enviaremos um código para redefinir sua senha" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib deine E-Mail-Adresse ein und wir senden dir einen Code zum Zurücksetzen deines Passworts"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter your email and we'll send you a code to reset your password"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe seu email e enviaremos um código para redefinir sua senha"
+          }
+        }
+      }
+    },
+    "Informe seu email." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib deine E-Mail-Adresse ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter your email."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe seu email."
+          }
+        }
+      }
+    },
+    "Informe seu nome (pelo menos 2 letras)." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib deinen Namen ein (mindestens 2 Buchstaben)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter your name (at least 2 letters)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe seu nome (pelo menos 2 letras)."
+          }
+        }
+      }
     },
     "Informe seu nome completo." : {
       "extractionState" : "manual",
@@ -9405,6 +9237,29 @@
         }
       }
     },
+    "Informe sua senha." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib dein Passwort ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter your password."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe sua senha."
+          }
+        }
+      }
+    },
     "Informe um peso válido em kg." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -9424,6 +9279,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Informe um peso válido em kg."
+          }
+        }
+      }
+    },
+    "Informe uma distância maior que 0 km." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib eine Distanz größer als 0 km ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a distance greater than 0 km."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe uma distância maior que 0 km."
           }
         }
       }
@@ -9471,6 +9349,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "INICIAR"
+          }
+        }
+      }
+    },
+    "Iniciar corrida livre" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freien Lauf starten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start a free run"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar corrida livre"
           }
         }
       }
@@ -9611,6 +9512,9 @@
           }
         }
       }
+    },
+    "Integração Zepp temporariamente indisponível." : {
+
     },
     "Integrações" : {
       "extractionState" : "manual",
@@ -9773,6 +9677,29 @@
         }
       }
     },
+    "Interpretar objetivo" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel auswerten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interpret goal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interpretar objetivo"
+          }
+        }
+      }
+    },
     "Inviável no prazo" : {
       "comment" : "Goal feasibility verdict badge",
       "extractionState" : "stale",
@@ -9798,7 +9725,27 @@
       }
     },
     "Ir para o login" : {
-
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zur Anmeldung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to login"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ir para o login"
+          }
+        }
+      }
     },
     "Isso apaga este plano e todos os treinos e semanas. Guardamos um resumo das últimas semanas para personalizar seu próximo plano. Esta ação não pode ser desfeita." : {
       "localizations" : {
@@ -9936,6 +9883,7 @@
       }
     },
     "Já tenho uma conta" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9956,6 +9904,9 @@
           }
         }
       }
+    },
+    "kg" : {
+
     },
     "km" : {
 
@@ -10064,6 +10015,7 @@
     },
     "Leia nossos [Termos de Uso](https://athlyproject.app/terms) e nossa [Política de Privacidade](https://athlyproject.app/privacy)" : {
       "comment" : "Welcome screen footer. Keep the markdown links and their URLs.",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10171,6 +10123,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lendo atividade…"
+          }
+        }
+      }
+    },
+    "Ler" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lesen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ler"
           }
         }
       }
@@ -10430,6 +10404,51 @@
         }
       }
     },
+    "Maior FC observada nos últimos 90 dias" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höchste gemessene Herzfrequenz der letzten 90 Tage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highest observed heart rate in the last 90 days"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maior FC observada nos últimos 90 dias"
+          }
+        }
+      }
+    },
+    "Maior registro encontrado nos seus exercícios. Suas zonas só mudam quando você escolher e salvar este valor." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höchster Messwert aus deinen Trainings. Deine Zonen ändern sich erst, wenn du diesen Wert auswählst und speicherst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highest reading found in your workouts. Your zones only change when you choose and save this value."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maior registro encontrado nos seus exercícios. Suas zonas só mudam quando você escolher e salvar este valor."
+          }
+        }
+      }
+    },
     "Mais" : {
       "comment" : "Volume change: increase.",
       "extractionState" : "stale",
@@ -10473,6 +10492,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mais de 42 km"
+          }
+        }
+      }
+    },
+    "Mais opções" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More options"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais opções"
           }
         }
       }
@@ -10523,6 +10559,28 @@
         }
       }
     },
+    "Marque as duas opções para continuar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere beide Optionen, um fortzufahren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check both boxes to continue"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marque as duas opções para continuar"
+          }
+        }
+      }
+    },
     "Masculino" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10569,6 +10627,26 @@
         }
       }
     },
+    "Máxima: %@ bpm" : {
+
+    },
+    "Máxima: %lld bpm" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum: %lld bpm"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máxima: %lld bpm"
+          }
+        }
+      }
+    },
     "Média" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10588,6 +10666,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Média"
+          }
+        }
+      }
+    },
+    "Média: %@ bpm" : {
+
+    },
+    "Média: %lld bpm" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average: %lld bpm"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Média: %lld bpm"
           }
         }
       }
@@ -10757,6 +10855,7 @@
     },
     "Meta" : {
       "comment" : "Feasibility metric chip label for the goal time",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10774,6 +10873,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meta"
+          }
+        }
+      }
+    },
+    "Meta " : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel "
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target "
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meta "
           }
         }
       }
@@ -10963,11 +11085,31 @@
         }
       }
     },
-    "min / km" : {
-
+    "Meu objetivo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Ziel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My goal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meu objetivo"
+          }
+        }
+      }
     },
     "min:seg" : {
       "comment" : "Unit suffix for a minutes:seconds time field.",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10991,7 +11133,6 @@
     },
     "Minutos" : {
       "comment" : "Hidden picker title for the minutes wheel.",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11009,6 +11150,51 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minutos"
+          }
+        }
+      }
+    },
+    "Minutos por quilômetro" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minuten pro Kilometer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minutes per kilometer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minutos por quilômetro"
+          }
+        }
+      }
+    },
+    "MM:SS ou HH:MM:SS" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MM:SS oder HH:MM:SS"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MM:SS or HH:MM:SS"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MM:SS ou HH:MM:SS"
           }
         }
       }
@@ -11057,6 +11243,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Moderado"
+          }
+        }
+      }
+    },
+    "Montando seu plano…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Plan wird erstellt…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Building your plan…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montando seu plano…"
+          }
+        }
+      }
+    },
+    "Mostrar senha" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort anzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show password"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar senha"
           }
         }
       }
@@ -11342,6 +11572,29 @@
         }
       }
     },
+    "Não foi possível atualizar seu perfil. Tente novamente." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Profil konnte nicht aktualisiert werden. Versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not refresh your profile. Try again."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível atualizar seu perfil. Tente novamente."
+          }
+        }
+      }
+    },
     "Não foi possível atualizar suas zonas. Tente novamente." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11365,6 +11618,29 @@
         }
       }
     },
+    "Não foi possível buscar a maior FC observada. Tente novamente." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die höchste gemessene Herzfrequenz konnte nicht abgerufen werden. Versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not retrieve the highest observed heart rate. Try again."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível buscar a maior FC observada. Tente novamente."
+          }
+        }
+      }
+    },
     "Não foi possível carregar o conteúdo" : {
       "localizations" : {
         "de" : {
@@ -11383,6 +11659,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível carregar o conteúdo"
+          }
+        }
+      }
+    },
+    "Não foi possível carregar os blocos deste treino. Você pode voltar ou iniciar uma corrida livre, sem vínculo automático com este treino." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Trainingsabschnitte konnten nicht geladen werden. Du kannst zurückgehen oder einen freien Lauf ohne automatische Verknüpfung mit diesem Training starten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The workout steps could not be loaded. You can go back or start a free run without automatically linking it to this workout."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar os blocos deste treino. Você pode voltar ou iniciar uma corrida livre, sem vínculo automático com este treino."
           }
         }
       }
@@ -11491,6 +11789,26 @@
           }
         }
       }
+    },
+    "Não foi possível confirmar a rota no Apple Health." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The route could not be verified in Apple Health."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível confirmar a rota no Apple Health."
+          }
+        }
+      }
+    },
+    "Não foi possível consultar a conexão." : {
+
     },
     "Não foi possível encontrar fronteiras confiáveis para os blocos." : {
       "comment" : "Generic fallback reason used when block boundaries could not be reliably reconstructed and no more specific reason was set.",
@@ -11938,6 +12256,28 @@
         }
       }
     },
+    "Não recebeu?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht erhalten?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Didn't get it?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não recebeu?"
+          }
+        }
+      }
+    },
     "Não tem conta?" : {
       "localizations" : {
         "de" : {
@@ -11979,6 +12319,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não vinculada"
+          }
+        }
+      }
+    },
+    "Natação" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schwimmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swimming"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natação"
           }
         }
       }
@@ -12073,6 +12436,22 @@
         }
       }
     },
+    "Nenhuma corrida disponível neste período" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No runs available in this date range"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma corrida disponível neste período"
+          }
+        }
+      }
+    },
     "Nenhuma corrida encontrada" : {
       "localizations" : {
         "de" : {
@@ -12096,6 +12475,7 @@
       }
     },
     "Nenhuma corrida encontrada entre %@ e os 2 dias seguintes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12166,8 +12546,54 @@
         }
       }
     },
+    "Nenhuma medição elegível encontrada nos exercícios dos últimos 90 dias. Verifique os dados e o acesso no app Saúde." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine geeignete Messung in Trainings der letzten 90 Tage gefunden. Prüfe die Daten und den Zugriff in der Health-App."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No eligible reading found in workouts from the last 90 days. Check the data and access in the Health app."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma medição elegível encontrada nos exercícios dos últimos 90 dias. Verifique os dados e o acesso no app Saúde."
+          }
+        }
+      }
+    },
     "Nenhuma semana disponível" : {
 
+    },
+    "Nível" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nível"
+          }
+        }
+      }
     },
     "Nível · %@" : {
       "extractionState" : "manual",
@@ -12259,6 +12685,28 @@
         }
       }
     },
+    "Nome" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
+          }
+        }
+      }
+    },
     "Nome completo" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -12278,6 +12726,51 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nome completo"
+          }
+        }
+      }
+    },
+    "Nome da prova " : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name des Wettkampfs "
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Race name "
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome da prova "
+          }
+        }
+      }
+    },
+    "Nome da prova (opcional)" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wettkampfname (optional)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Race name (optional)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome da prova (opcional)"
           }
         }
       }
@@ -12373,7 +12866,49 @@
       }
     },
     "Nova senha" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues Passwort"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New password"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nova senha"
+          }
+        }
+      }
+    },
+    "Novo código enviado para %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Code an %@ gesendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New code sent to %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo código enviado para %@"
+          }
+        }
+      }
     },
     "Nunca corri de forma consistente" : {
       "extractionState" : "stale",
@@ -12517,6 +13052,7 @@
       }
     },
     "O arquivo contém mais de uma atividade. Escolha a corrida:" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12635,6 +13171,7 @@
       }
     },
     "O Athly evita duplicar uma corrida equivalente" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12821,6 +13358,29 @@
     "O treino volta para agendado e você poderá assinalar outra corrida. As métricas e o feedback enviados serão apagados." : {
 
     },
+    "Objetivo" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objetivo"
+          }
+        }
+      }
+    },
     "Objetivo pessoal" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -12840,6 +13400,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Objetivo pessoal"
+          }
+        }
+      }
+    },
+    "Ocultar senha" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort ausblenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide password"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar senha"
           }
         }
       }
@@ -13028,6 +13610,52 @@
         }
       }
     },
+    "Outra" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outra"
+          }
+        }
+      }
+    },
+    "Outra distância" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Distanz"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other distance"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outra distância"
+          }
+        }
+      }
+    },
     "Outro" : {
       "comment" : "Gender option: other.",
       "extractionState" : "stale",
@@ -13048,6 +13676,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Outro"
+          }
+        }
+      }
+    },
+    "Outro exercício" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anderes Training"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other workout"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro exercício"
           }
         }
       }
@@ -13123,7 +13774,30 @@
         }
       }
     },
+    "Pace confortável" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wohlfühltempo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comfortable pace"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pace confortável"
+          }
+        }
+      }
+    },
     "PACE CONFORTÁVEL" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13447,6 +14121,9 @@
         }
       }
     },
+    "Para vincular uma corrida, abra o workout planejado e escolha Concluir treino ou Adicionar dados." : {
+
+    },
     "Parabéns!" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -13512,6 +14189,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Participo de provas com preparação"
+          }
+        }
+      }
+    },
+    "Passo %@ de %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Passo %1$@ de %2$@"
+          }
+        }
+      }
+    },
+    "Passo %lld de %lld" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritt %lld von %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step %lld of %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passo %lld de %lld"
           }
         }
       }
@@ -13785,7 +14495,6 @@
       }
     },
     "Peso" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14110,6 +14819,50 @@
         }
       }
     },
+    "Plano pronto, %@!" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan fertig, %@!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan ready, %@!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano pronto, %@!"
+          }
+        }
+      }
+    },
+    "Plano pronto!" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan fertig!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan ready!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano pronto!"
+          }
+        }
+      }
+    },
     "Planos inteligentes para evoluir sem improviso." : {
       "localizations" : {
         "de" : {
@@ -14244,6 +14997,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prévia %@"
+          }
+        }
+      }
+    },
+    "Prévia da corrida" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run preview"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prévia da corrida"
           }
         }
       }
@@ -14909,7 +15679,71 @@
       }
     },
     "Redefinir senha" : {
-
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort zurücksetzen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset password"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redefinir senha"
+          }
+        }
+      }
+    },
+    "Reenviar código" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code erneut senden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resend code"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reenviar código"
+          }
+        }
+      }
+    },
+    "Reenviar em 0:%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut senden in 0:%@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resend in 0:%@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reenviar em 0:%@"
+          }
+        }
+      }
     },
     "Refazer" : {
       "comment" : "Retake photo button",
@@ -15045,6 +15879,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "rep"
+          }
+        }
+      }
+    },
+    "Repita a nova senha." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederhole das neue Passwort."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repeat the new password."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repita a nova senha."
           }
         }
       }
@@ -15211,6 +16068,29 @@
         }
       }
     },
+    "Revisar FC máxima" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximale Herzfrequenz prüfen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review maximum heart rate"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar FC máxima"
+          }
+        }
+      }
+    },
     "Revise a FC de repouso e a FC máxima: os valores precisam formar cinco zonas válidas." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15230,6 +16110,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revise a FC de repouso e a FC máxima: os valores precisam formar cinco zonas válidas."
+          }
+        }
+      }
+    },
+    "Revise seu objetivo" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel überprüfen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review your goal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revise seu objetivo"
           }
         }
       }
@@ -15396,6 +16299,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rota e resultado de cada tiro"
+          }
+        }
+      }
+    },
+    "Rota não verificada" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route unverified"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota não verificada"
           }
         }
       }
@@ -15658,6 +16578,7 @@
       }
     },
     "Salvar também no Apple Health" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15703,6 +16624,7 @@
       }
     },
     "Se você correu, verifique se o Apple Health está ativado nas configurações do app." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15750,7 +16672,6 @@
     },
     "Segundos" : {
       "comment" : "Hidden picker title for the seconds wheel.",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15768,6 +16689,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segundos"
+          }
+        }
+      }
+    },
+    "Segundos por quilômetro" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sekunden pro Kilometer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seconds per kilometer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segundos por quilômetro"
           }
         }
       }
@@ -15795,7 +16738,31 @@
         }
       }
     },
+    "Selecionado — salve para aplicar" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgewählt — zum Anwenden speichern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected — save to apply"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecionado — salve para aplicar"
+          }
+        }
+      }
+    },
     "Selecione a corrida que corresponde a este treino (até 2 dias após o planejado):" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15889,6 +16856,23 @@
         }
       }
     },
+    "Sem FC" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No heart rate"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem FC"
+          }
+        }
+      }
+    },
     "Sem meta definida" : {
       "comment" : "Empty state title when the user has no active goal/plan",
       "localizations" : {
@@ -15914,6 +16898,23 @@
     },
     "Sem prompt log para esta semana" : {
 
+    },
+    "Sem rota" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No route"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem rota"
+          }
+        }
+      }
     },
     "Sem treino planejado neste dia" : {
       "extractionState" : "manual",
@@ -16033,6 +17034,29 @@
         }
       }
     },
+    "Semana de" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woche vom"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Week of"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semana de"
+          }
+        }
+      }
+    },
     "Semanas" : {
       "comment" : "Label: number of weeks in the plan",
       "extractionState" : "stale",
@@ -16081,7 +17105,6 @@
       }
     },
     "Senha" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -16104,7 +17127,49 @@
       }
     },
     "Senha atualizada" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort aktualisiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password updated"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senha atualizada"
+          }
+        }
+      }
+    },
+    "Senha atualizada. Entre com a nova senha." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort aktualisiert. Melde dich mit dem neuen Passwort an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password updated. Log in with your new password."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senha atualizada. Entre com a nova senha."
+          }
+        }
+      }
     },
     "Senha deve conter letras maiúsculas, minúsculas e números" : {
       "comment" : "Backend error message, resolved from an API error code. See BackendErrorCode.swift.",
@@ -16312,6 +17377,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seu nível\nno momento"
+          }
+        }
+      }
+    },
+    "Seu objetivo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Ziel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your goal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu objetivo"
           }
         }
       }
@@ -16736,6 +17823,9 @@
         }
       }
     },
+    "Sincronize o relógio pelo Zepp após a corrida. Você poderá vincular o resultado a um treino, salvar como corrida livre ou ignorar." : {
+
+    },
     "Site oficial" : {
       "localizations" : {
         "de" : {
@@ -16871,6 +17961,510 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Somente Athly"
+          }
+        }
+      }
+    },
+    "speech.block.cooldown" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abwärmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cool-down"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desaceleramento"
+          }
+        }
+      }
+    },
+    "speech.block.next" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächster Abschnitt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next block"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo bloco"
+          }
+        }
+      }
+    },
+    "speech.block.recovery" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erholung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovery"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recuperação"
+          }
+        }
+      }
+    },
+    "speech.block.rest" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descanso"
+          }
+        }
+      }
+    },
+    "speech.block.warmup" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufwärmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warm-up"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquecimento"
+          }
+        }
+      }
+    },
+    "speech.block.work" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervall"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interval"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiro"
+          }
+        }
+      }
+    },
+    "speech.boundary" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@"
+          }
+        }
+      }
+    },
+    "speech.durationCombined" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ und %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ and %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ e %@"
+          }
+        }
+      }
+    },
+    "speech.kilometer.one" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Kilometer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kilometer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ quilômetro"
+          }
+        }
+      }
+    },
+    "speech.kilometer.other" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Kilometer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kilometers"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ quilômetros"
+          }
+        }
+      }
+    },
+    "speech.meter.one" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Meter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ meter"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ metro"
+          }
+        }
+      }
+    },
+    "speech.meter.other" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Meter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ meters"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ metros"
+          }
+        }
+      }
+    },
+    "speech.minute.one" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Minute"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ minute"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ minuto"
+          }
+        }
+      }
+    },
+    "speech.minute.other" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Minuten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ minutes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ minutos"
+          }
+        }
+      }
+    },
+    "speech.position" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@ von %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@ of %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@ de %@"
+          }
+        }
+      }
+    },
+    "speech.repetition.one" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Wiederholung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ repetition"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ repetição"
+          }
+        }
+      }
+    },
+    "speech.repetition.other" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Wiederholungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ repetitions"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ repetições"
+          }
+        }
+      }
+    },
+    "speech.second.one" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Sekunde"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ second"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ segundo"
+          }
+        }
+      }
+    },
+    "speech.second.other" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Sekunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ seconds"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ segundos"
+          }
+        }
+      }
+    },
+    "speech.setComplete" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serie abgeschlossen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set completed"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Série concluída"
+          }
+        }
+      }
+    },
+    "speech.targetReached" : {
+      "comment" : "Spoken workout cue. %@ placeholders contain localized text or numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umkehrpunkt erreicht, %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turnaround point reached, %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponto de retorno alcançado, %@."
           }
         }
       }
@@ -17034,6 +18628,76 @@
         }
       }
     },
+    "Sua FC máxima atual é %@ bpm." : {
+
+    },
+    "Sua FC máxima atual é %lld bpm." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine aktuelle maximale Herzfrequenz beträgt %lld bpm."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your current maximum heart rate is %lld bpm."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua FC máxima atual é %lld bpm."
+          }
+        }
+      }
+    },
+    "Sua FC máxima configurada já é maior que este pico." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine eingestellte maximale Herzfrequenz ist bereits höher als dieser Spitzenwert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your configured maximum heart rate is already higher than this peak."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua FC máxima configurada já é maior que este pico."
+          }
+        }
+      }
+    },
+    "Sua primeira semana está sendo gerada agora. Você pode mudar tudo depois no Perfil." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine erste Woche wird gerade erstellt. Du kannst später alles im Profil ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first week is being generated now. You can change everything later in Profile."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua primeira semana está sendo gerada agora. Você pode mudar tudo depois no Perfil."
+          }
+        }
+      }
+    },
     "Sua próxima semana está sendo preparada. Avisaremos quando estiver pronta." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17058,7 +18722,26 @@
       }
     },
     "Sua senha foi redefinida. Faça login novamente com a nova senha." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Passwort wurde zurückgesetzt. Melde dich mit dem neuen Passwort erneut an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your password has been reset. Log in again with your new password."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua senha foi redefinida. Faça login novamente com a nova senha."
+          }
+        }
+      }
     },
     "Sua sessão expirou. Faça login novamente." : {
       "comment" : "Shown after a 401 that could not be recovered by refresh; the user is logged out.",
@@ -17225,7 +18908,6 @@
       }
     },
     "Tempo alvo" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17243,6 +18925,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tempo alvo"
+          }
+        }
+      }
+    },
+    "Tempo alvo " : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zielzeit "
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target time "
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo alvo "
+          }
+        }
+      }
+    },
+    "Tempo alvo · %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zielzeit · %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target time · %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo alvo · %@"
+          }
+        }
+      }
+    },
+    "Tempo alvo (opcional)" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zielzeit (optional)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target time (optional)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo alvo (opcional)"
           }
         }
       }
@@ -17333,6 +19083,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tendência:"
+          }
+        }
+      }
+    },
+    "Tenho uma prova marcada" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich habe einen Wettkampf geplant"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I have a race scheduled"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tenho uma prova marcada"
           }
         }
       }
@@ -17685,6 +19457,29 @@
         }
       }
     },
+    "Treino de força" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krafttraining"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strength training"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treino de força"
+          }
+        }
+      }
+    },
     "Treino de hoje" : {
       "comment" : "Local notification title for today's scheduled workout reminder.",
       "extractionState" : "stale",
@@ -17752,6 +19547,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Treino estruturado, meia-maratona+"
+          }
+        }
+      }
+    },
+    "Treino guiado indisponível" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geführtes Training nicht verfügbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guided workout unavailable"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treino guiado indisponível"
           }
         }
       }
@@ -17849,6 +19667,22 @@
         }
       }
     },
+    "Treino: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workout: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treino: %@"
+          }
+        }
+      }
+    },
     "Treinos" : {
       "comment" : "Weekly summary chip label: completed/total workouts",
       "extractionState" : "stale",
@@ -17918,6 +19752,9 @@
           }
         }
       }
+    },
+    "Treinos e corridas" : {
+
     },
     "treinos em sequência" : {
       "comment" : "Plural form, used when streak count is not 1.",
@@ -18013,6 +19850,9 @@
         }
       }
     },
+    "Último envio confirmado: %@" : {
+
+    },
     "Ultra" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -18032,6 +19872,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ultra"
+          }
+        }
+      }
+    },
+    "Uma atividade Zepp não pôde ser carregada. Tente atualizar novamente." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Zepp activity could not be loaded. Try refreshing again."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma atividade Zepp não pôde ser carregada. Tente atualizar novamente."
           }
         }
       }
@@ -18131,6 +19988,52 @@
         }
       }
     },
+    "Usar este objetivo" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Ziel verwenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use this goal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar este objetivo"
+          }
+        }
+      }
+    },
+    "Usar este valor" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Wert verwenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use this value"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar este valor"
+          }
+        }
+      }
+    },
     "Usar FC de repouso automática" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18201,6 +20104,7 @@
       }
     },
     "Use o arquivo exportado pelo Zepp ou outro relógio" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18218,6 +20122,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use o arquivo exportado pelo Zepp ou outro relógio"
+          }
+        }
+      }
+    },
+    "Use o formato min:seg (47:30) ou h:mm:ss (1:52:00)." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende das Format min:sek (47:30) oder h:mm:ss (1:52:00)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the format min:sec (47:30) or h:mm:ss (1:52:00)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use o formato min:seg (47:30) ou h:mm:ss (1:52:00)."
           }
         }
       }
@@ -18246,6 +20173,29 @@
         }
       }
     },
+    "Valor em uso" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wert wird verwendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Value in use"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valor em uso"
+          }
+        }
+      }
+    },
     "Valores informados por você têm prioridade. Use o automático para ler o repouso do Apple Health e estimar a FC máxima pela idade." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18265,6 +20215,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Valores informados por você têm prioridade. Use o automático para ler o repouso do Apple Health e estimar a FC máxima pela idade."
+          }
+        }
+      }
+    },
+    "Ver meu plano" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meinen Plan ansehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See my plan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver meu plano"
           }
         }
       }
@@ -18515,6 +20488,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vincular conta Google"
+          }
+        }
+      }
+    },
+    "Vincular e concluir" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link and complete"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vincular e concluir"
           }
         }
       }
@@ -18777,7 +20767,6 @@
       }
     },
     "Voltar" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18795,6 +20784,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voltar"
+          }
+        }
+      }
+    },
+    "Voltar ao guiado" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zur geführten Einrichtung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to guided setup"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar ao guiado"
           }
         }
       }
@@ -18864,6 +20876,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Workload adaptado pela IA"
+          }
+        }
+      }
+    },
+    "Workload pela IA" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-gesteuerte Belastung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI-driven workload"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workload pela IA"
           }
         }
       }
@@ -18989,424 +21024,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zonas estimadas"
-          }
-        }
-      }
-    },
-    "A FC máxima usada nas zonas foi estimada pela sua idade." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die maximale Herzfrequenz für deine Zonen wurde anhand deines Alters geschätzt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The maximum heart rate used for your zones was estimated from your age."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A FC máxima usada nas zonas foi estimada pela sua idade."
-          }
-        }
-      }
-    },
-    "Atualizar maior FC observada" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Höchste gemessene Herzfrequenz aktualisieren"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Refresh highest observed heart rate"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atualizar maior FC observada"
-          }
-        }
-      }
-    },
-    "Ciclismo" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Radfahren"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cycling"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ciclismo"
-          }
-        }
-      }
-    },
-    "Maior FC observada nos últimos 90 dias" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Höchste gemessene Herzfrequenz der letzten 90 Tage"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Highest observed heart rate in the last 90 days"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maior FC observada nos últimos 90 dias"
-          }
-        }
-      }
-    },
-    "Maior registro encontrado nos seus exercícios. Suas zonas só mudam quando você escolher e salvar este valor." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Höchster Messwert aus deinen Trainings. Deine Zonen ändern sich erst, wenn du diesen Wert auswählst und speicherst."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Highest reading found in your workouts. Your zones only change when you choose and save this value."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maior registro encontrado nos seus exercícios. Suas zonas só mudam quando você escolher e salvar este valor."
-          }
-        }
-      }
-    },
-    "Natação" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schwimmen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Swimming"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Natação"
-          }
-        }
-      }
-    },
-    "Nenhuma medição elegível encontrada nos exercícios dos últimos 90 dias. Verifique os dados e o acesso no app Saúde." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keine geeignete Messung in Trainings der letzten 90 Tage gefunden. Prüfe die Daten und den Zugriff in der Health-App."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No eligible reading found in workouts from the last 90 days. Check the data and access in the Health app."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhuma medição elegível encontrada nos exercícios dos últimos 90 dias. Verifique os dados e o acesso no app Saúde."
-          }
-        }
-      }
-    },
-    "Não foi possível buscar a maior FC observada. Tente novamente." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die höchste gemessene Herzfrequenz konnte nicht abgerufen werden. Versuche es erneut."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not retrieve the highest observed heart rate. Try again."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível buscar a maior FC observada. Tente novamente."
-          }
-        }
-      }
-    },
-    "Outro exercício" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anderes Training"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Other workout"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outro exercício"
-          }
-        }
-      }
-    },
-    "Treino de força" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Krafttraining"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Strength training"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Treino de força"
-          }
-        }
-      }
-    },
-    "Usar este valor" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diesen Wert verwenden"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use this value"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar este valor"
-          }
-        }
-      }
-    },
-    "Valor em uso" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wert wird verwendet"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Value in use"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Valor em uso"
-          }
-        }
-      }
-    },
-    "Selecionado — salve para aplicar" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ausgewählt — zum Anwenden speichern"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selected — save to apply"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selecionado — salve para aplicar"
-          }
-        }
-      }
-    },
-    "Sua FC máxima configurada já é maior que este pico." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine eingestellte maximale Herzfrequenz ist bereits höher als dieser Spitzenwert."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your configured maximum heart rate is already higher than this peak."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua FC máxima configurada já é maior que este pico."
-          }
-        }
-      }
-    },
-    "FC acima da máxima atual" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Herzfrequenz über deinem aktuellen Maximum"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Heart rate above your current maximum"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FC acima da máxima atual"
-          }
-        }
-      }
-    },
-    "Este treino registrou %lld bpm." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bei diesem Training wurden %lld bpm gemessen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This workout recorded %lld bpm."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este treino registrou %lld bpm."
-          }
-        }
-      }
-    },
-    "Sua FC máxima atual é %lld bpm." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine aktuelle maximale Herzfrequenz beträgt %lld bpm."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your current maximum heart rate is %lld bpm."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua FC máxima atual é %lld bpm."
-          }
-        }
-      }
-    },
-    "Revisar FC máxima" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maximale Herzfrequenz prüfen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Review maximum heart rate"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revisar FC máxima"
-          }
-        }
-      }
-    },
-    "Não foi possível atualizar seu perfil. Tente novamente." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Profil konnte nicht aktualisiert werden. Versuche es erneut."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not refresh your profile. Try again."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível atualizar seu perfil. Tente novamente."
           }
         }
       }

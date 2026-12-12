@@ -4,130 +4,136 @@ import SwiftUI
 /// antes de avançar para a tela de nova senha (`ResetPasswordView`).
 struct VerifyResetCodeView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
+    @EnvironmentObject var flow: AuthFlow
     @Environment(\.dismiss) private var dismiss
 
     let email: String
-    /// Fecha todo o fluxo de "esqueci minha senha" (não só este passo) e volta para o login.
-    let onFinished: () -> Void
+
+    private static let codeLength = 6
+    private static let resendInterval = 30
 
     @State private var code = ""
-    @State private var codeVerified = false
+    @State private var isInvalid = false
+    @State private var shakes: CGFloat = 0
+    @State private var resendLeft = Self.resendInterval
+    @State private var resendCycle = 0
+    @FocusState private var codeFocused: Bool
 
     var body: some View {
-        ZStack {
-            AthlyTheme.Color.backgroundDark.ignoresSafeArea()
-            RadialGradient(
-                colors: [AthlyTheme.Color.secondary.opacity(0.14), .clear],
-                center: .topLeading, startRadius: 0, endRadius: 280
+        OBScaffold {
+            OBTopBar(onBack: { dismiss() })
+        } content: {
+            OBHeader(
+                title: Text("Digite o código"),
+                subtitle: Text("Enviamos um código para ") + Text(email).foregroundColor(OB.C.text).fontWeight(.semibold)
             )
-            .ignoresSafeArea()
 
-            ScrollView {
-                VStack(spacing: 0) {
-                    // Back + heading
-                    HStack(alignment: .center, spacing: 10) {
-                        Button { dismiss() } label: {
-                            Image(systemName: "chevron.left")
-                                .font(.system(size: 12, weight: .semibold))
-                                .foregroundStyle(AthlyTheme.Color.textSecondary)
-                                .frame(width: 34, height: 34)
-                                .background(AthlyTheme.Color.surfaceCard)
-                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
+            otpBoxes
 
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text("Digite o código")
-                                .font(AthlyTheme.Typography.heading(20))
-                                .foregroundStyle(AthlyTheme.Color.textPrimary)
-                            Text("Enviamos um código para \(email)")
-                                .font(AthlyTheme.Typography.body(12))
-                                .foregroundStyle(AthlyTheme.Color.textSecondary)
-                                .lineLimit(1)
-                                .truncationMode(.middle)
-                        }
-                        Spacer()
-                    }
-                    .padding(.top, 8)
-                    .padding(.bottom, 18)
-
-                    // Code
-                    authField(label: String(localized: "Código")) {
-                        TextField("", text: $code)
-                            .font(AthlyTheme.Typography.body(13))
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
-                            .keyboardType(.numberPad)
-                            .textContentType(.oneTimeCode)
-                            .onChange(of: code) { newValue in
-                                code = String(newValue.filter(\.isNumber).prefix(6))
-                            }
-                    }
-                    .padding(.bottom, 4)
-
-                    // Error
-                    if let error = authViewModel.errorMessage {
-                        Text(error)
-                            .font(AthlyTheme.Typography.body(12))
-                            .foregroundStyle(AthlyTheme.Color.error)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.top, 8)
-                            .padding(.bottom, 8)
-                    }
-
-                    // Primary CTA
-                    Button {
-                        Task {
-                            let success = await authViewModel.verifyResetCode(email: email, code: code)
-                            if success { codeVerified = true }
-                        }
-                    } label: {
-                        Group {
-                            if authViewModel.isLoading {
-                                ProgressView().tint(.white).scaleEffect(0.85)
-                            } else {
-                                Text("Continuar")
-                                    .font(AthlyTheme.Typography.semibold(14))
-                            }
-                        }
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 48)
-                        .background(AthlyTheme.Gradient.brand)
-                        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                        .opacity((code.count != 6 || authViewModel.isLoading) ? 0.55 : 1)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(code.count != 6 || authViewModel.isLoading)
-                    .padding(.top, 14)
-                }
-                .padding(.horizontal, 20)
+            if isInvalid, let message = authViewModel.errorMessage {
+                OBFieldError(message: message).padding(.top, 12)
             }
-            .scrollDismissesKeyboard(.interactively)
+
+            OBAltLine(
+                prompt: Text("Não recebeu?"),
+                action: resendLeft > 0
+                    ? Text("Reenviar em 0:\(String(format: "%02d", resendLeft))")
+                    : Text("Reenviar código"),
+                onTap: resend
+            )
+            .disabled(resendLeft > 0 || authViewModel.isLoading)
+            .padding(.top, 16)
+        } footer: {
+            OBPrimaryButton("Continuar", isLoading: authViewModel.isLoading, action: submit)
+                .disabled(code.count != Self.codeLength)
         }
-        .navigationBarBackButtonHidden()
-        .navigationDestination(isPresented: $codeVerified) {
-            ResetPasswordView(email: email, code: code, onFinished: onFinished)
+        .task(id: resendCycle) {
+            resendLeft = Self.resendInterval
+            while resendLeft > 0 {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                guard !Task.isCancelled else { return }
+                resendLeft -= 1
+            }
+        }
+        .onAppear {
+            authViewModel.errorMessage = nil
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { codeFocused = true }
         }
         .onDisappear { authViewModel.errorMessage = nil }
     }
 
-    // MARK: - Helpers
+    // MARK: - OTP
 
-    private func authField<Content: View>(label: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text(label.uppercased())
-                .font(AthlyTheme.Typography.label())
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                .kerning(0.8)
-            content()
-                .padding(.vertical, 11)
-                .padding(.horizontal, 13)
-                .background(AthlyTheme.Color.surfaceCard)
-                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                        .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
-                )
+    private var otpBoxes: some View {
+        ZStack {
+            // Campo real (invisível): teclado numérico, colar e preenchimento automático do código.
+            TextField("", text: $code)
+                .keyboardType(.numberPad)
+                .textContentType(.oneTimeCode)
+                .focused($codeFocused)
+                .foregroundStyle(.clear)
+                .tint(.clear)
+                .frame(height: 60)
+                .opacity(0.02)
+                .accessibilityLabel(Text("Código de 6 dígitos"))
+                .onChange(of: code) { newValue in
+                    let digits = String(newValue.filter(\.isNumber).prefix(Self.codeLength))
+                    if digits != newValue { code = digits; return }
+                    if !digits.isEmpty {
+                        isInvalid = false
+                        authViewModel.errorMessage = nil
+                    }
+                    if digits.count == Self.codeLength { submit() }
+                }
+
+            HStack(spacing: 8) {
+                ForEach(0..<Self.codeLength, id: \.self) { index in
+                    digitBox(at: index)
+                }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { codeFocused = true }
+        .modifier(OBShakeEffect(animatableData: shakes))
+    }
+
+    private func digitBox(at index: Int) -> some View {
+        let chars = Array(code)
+        let digit = index < chars.count ? String(chars[index]) : ""
+        let isActive = codeFocused && index == min(chars.count, Self.codeLength - 1)
+        return Text(digit)
+            .font(OB.mono(26, .bold))
+            .foregroundStyle(OB.C.text)
+            .frame(maxWidth: .infinity)
+            .frame(height: 60)
+            .obControl(focused: isActive, invalid: isInvalid)
+    }
+
+    // MARK: - Actions
+
+    private func submit() {
+        guard code.count == Self.codeLength, !authViewModel.isLoading else { return }
+        let submitted = code
+        Task {
+            if await authViewModel.verifyResetCode(email: email, code: submitted) {
+                flow.push(.reset(email: email, code: submitted))
+            } else {
+                OB.haptic(.error)
+                isInvalid = true
+                code = ""
+                withAnimation(.easeOut(duration: 0.32)) { shakes += 1 }
+                codeFocused = true
+            }
+        }
+    }
+
+    private func resend() {
+        Task {
+            guard await authViewModel.requestPasswordReset(email: email) else { return }
+            resendCycle += 1
+            flow.showToast(String(localized: "Novo código enviado para \(email)"))
         }
     }
 }

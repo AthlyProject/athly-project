@@ -57,7 +57,7 @@ struct SummaryMapView: UIViewRepresentable {
         func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
             if let polyline = overlay as? MKPolyline {
                 let renderer = MKPolylineRenderer(polyline: polyline)
-                renderer.strokeColor = UIColor(AthlyTheme.Color.secondary)
+                renderer.strokeColor = UIColor(AthlyTheme.Color.violet)
                 renderer.lineWidth = 3
                 return renderer
             }
@@ -75,7 +75,7 @@ struct SummaryMapView: UIViewRepresentable {
 
             let color: UIColor = marker.markerType == .start
                 ? UIColor(AthlyTheme.Color.success)
-                : UIColor(AthlyTheme.Color.error)
+                : UIColor(AthlyTheme.Color.danger)
 
             let size: CGFloat = 10
             let renderer = UIGraphicsImageRenderer(size: CGSize(width: size, height: size))

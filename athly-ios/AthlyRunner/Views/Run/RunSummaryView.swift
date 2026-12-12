@@ -14,11 +14,11 @@ struct RunSummaryView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: AthlyTheme.Spacing.md) {
+                VStack(spacing: AthlyTheme.Space.s5) {
                     // Header
                     VStack(spacing: 8) {
                         Image(systemName: "checkmark.circle.fill")
@@ -27,12 +27,12 @@ struct RunSummaryView: View {
 
                         Text("Corrida finalizada!")
                             .font(AthlyTheme.Typography.heading(22))
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
+                            .foregroundStyle(AthlyTheme.Color.text1)
 
                         if let result = viewModel.lastRunResult {
                             Text(result.startDate.formatted(date: .abbreviated, time: .shortened))
                                 .font(AthlyTheme.Typography.body(15))
-                                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                                .foregroundStyle(AthlyTheme.Color.text2)
                         }
                     }
                     .padding(.top, 24)
@@ -42,7 +42,7 @@ struct RunSummaryView: View {
                         if !result.locations.isEmpty {
                             summaryMap(locations: result.locations)
                                 .frame(height: 200)
-                                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+                                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
                                 .padding(.horizontal, 16)
                         }
 
@@ -74,7 +74,7 @@ struct RunSummaryView: View {
                                     .tint(AthlyTheme.Color.primary)
                                 Text("Salvando corrida...")
                                     .font(AthlyTheme.Typography.body(15))
-                                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                                    .foregroundStyle(AthlyTheme.Color.text2)
                             }
                             .padding(.vertical, 8)
                         } else if let error = viewModel.saveError {
@@ -85,7 +85,7 @@ struct RunSummaryView: View {
                                     Text(error)
                                         .font(AthlyTheme.Typography.body(13))
                                 }
-                                .foregroundStyle(AthlyTheme.Color.warning)
+                                .foregroundStyle(AthlyTheme.Color.warn)
                                 .multilineTextAlignment(.center)
 
                                 if viewModel.healthKitWriteDenied {
@@ -140,7 +140,7 @@ struct RunSummaryView: View {
                         .buttonStyle(AthlyGradientButtonStyle())
                         .disabled(viewModel.isSaving)
                     }
-                    .padding(.horizontal, AthlyTheme.Spacing.md)
+                    .padding(.horizontal, AthlyTheme.Space.s5)
                     .padding(.bottom, AthlyTheme.Layout.fullScreenBottomActionPadding)
                 }
             }
@@ -257,13 +257,13 @@ struct RunStatsGrid: View {
 
                     Text(stat.value)
                         .font(AthlyTheme.Typography.heading(20))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                         .lineLimit(1)
                         .minimumScaleFactor(0.75)
 
                     Text(stat.label)
                         .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
@@ -308,7 +308,7 @@ struct RunSplitsSection: View {
                 HStack {
                     Text("Km \(split.kilometer)")
                         .font(AthlyTheme.Typography.medium(16))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
 
                     Spacer()
 
@@ -318,7 +318,7 @@ struct RunSplitsSection: View {
 
                     Text("/km")
                         .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
@@ -375,12 +375,12 @@ struct RunExecutedSegmentsSection: View {
     private func sourceBadge(_ text: String, highlighted: Bool) -> some View {
         Text(text)
             .font(AthlyTheme.Typography.medium(10))
-            .foregroundStyle(highlighted ? AthlyTheme.Color.primary : AthlyTheme.Color.textSecondary)
+            .foregroundStyle(highlighted ? AthlyTheme.Color.primary : AthlyTheme.Color.text2)
             .padding(.horizontal, 8)
             .padding(.vertical, 5)
             .background(
                 Capsule()
-                    .fill((highlighted ? AthlyTheme.Color.primary : AthlyTheme.Color.textSecondary).opacity(0.12))
+                    .fill((highlighted ? AthlyTheme.Color.primary : AthlyTheme.Color.text2).opacity(0.12))
             )
     }
 
@@ -401,16 +401,16 @@ struct RunExecutedSegmentsSection: View {
         HStack(spacing: 10) {
             Image(systemName: RunSummaryFormatting.icon(for: segment.kind))
                 .font(.system(size: 14))
-                .foregroundStyle(isWork ? AthlyTheme.Color.primary : AthlyTheme.Color.textSecondary)
+                .foregroundStyle(isWork ? AthlyTheme.Color.primary : AthlyTheme.Color.text2)
                 .frame(width: 20)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(segment.skipped ? segment.label + String(localized: " (pulado)") : segment.label)
                     .font(AthlyTheme.Typography.medium(15))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                 Text(RunSummaryFormatting.segmentDetail(segment))
                     .font(AthlyTheme.Typography.body(12))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
             }
 
             Spacer()
@@ -419,10 +419,10 @@ struct RunExecutedSegmentsSection: View {
                 HStack(alignment: .firstTextBaseline, spacing: 2) {
                     Text(RunSummaryFormatting.pace(segment.paceSecondsPerKm))
                         .font(.custom("SpaceGrotesk-SemiBold", size: 16).monospacedDigit())
-                        .foregroundStyle(isWork ? AthlyTheme.Color.primary : AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(isWork ? AthlyTheme.Color.primary : AthlyTheme.Color.text1)
                     Text("/km")
                         .font(AthlyTheme.Typography.body(11))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
             }
         }
@@ -437,10 +437,10 @@ struct WorkoutSegmentationNotice: View {
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "info.circle.fill")
-                .foregroundStyle(AthlyTheme.Color.warning)
+                .foregroundStyle(AthlyTheme.Color.warn)
             Text(message)
                 .font(AthlyTheme.Typography.body(12))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
@@ -465,11 +465,11 @@ struct WorkoutPrescriptionSection: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(workout.title)
                             .font(AthlyTheme.Typography.semibold(16))
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
+                            .foregroundStyle(AthlyTheme.Color.text1)
                         if let description = workout.description, !description.isEmpty {
                             Text(description)
                                 .font(AthlyTheme.Typography.body(12))
-                                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                                .foregroundStyle(AthlyTheme.Color.text2)
                                 .lineLimit(3)
                         }
                     }
@@ -487,16 +487,16 @@ struct WorkoutPrescriptionSection: View {
                         HStack(spacing: 10) {
                             Image(systemName: RunSummaryFormatting.icon(for: row.kind))
                                 .font(.system(size: 14))
-                                .foregroundStyle(row.kind == .work ? AthlyTheme.Color.primary : AthlyTheme.Color.textSecondary)
+                                .foregroundStyle(row.kind == .work ? AthlyTheme.Color.primary : AthlyTheme.Color.text2)
                                 .frame(width: 20)
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(row.title)
                                     .font(AthlyTheme.Typography.medium(14))
-                                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                                    .foregroundStyle(AthlyTheme.Color.text1)
                                 Text(row.detail)
                                     .font(AthlyTheme.Typography.body(12))
-                                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                                    .foregroundStyle(AthlyTheme.Color.text2)
                             }
 
                             Spacer()
@@ -553,7 +553,7 @@ struct RunSummaryListSection<Content: View>: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title)
                 .font(AthlyTheme.Typography.semibold(17))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .padding(.horizontal, 16)
 
             VStack(spacing: 0) {
@@ -561,7 +561,7 @@ struct RunSummaryListSection<Content: View>: View {
             }
             .background(
                 ZStack {
-                    AthlyTheme.Color.surfaceCard
+                    AthlyTheme.Color.card
                     LinearGradient(
                         colors: [AthlyTheme.Color.primary.opacity(0.08), Color.clear],
                         startPoint: .topLeading,
@@ -569,10 +569,10 @@ struct RunSummaryListSection<Content: View>: View {
                     )
                 }
             )
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous)
-                    .stroke(AthlyTheme.Gradient.gradientBorder, lineWidth: 1)
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
+                    .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
             )
             .padding(.horizontal, 16)
         }
@@ -582,7 +582,7 @@ struct RunSummaryListSection<Content: View>: View {
 struct RunSummaryDivider: View {
     var body: some View {
         Divider()
-            .background(AthlyTheme.Color.borderDark)
+            .background(AthlyTheme.Color.border)
             .padding(.horizontal, 16)
     }
 }

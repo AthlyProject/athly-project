@@ -18,7 +18,7 @@ struct AthlyPaywallView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                AthlyTheme.Color.backgroundDark
+                AthlyTheme.Color.bg
                     .ignoresSafeArea()
 
                 if didFinishLoading {
@@ -39,9 +39,9 @@ struct AthlyPaywallView: View {
                     } label: {
                         Image(systemName: "xmark")
                             .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                             .frame(width: 34, height: 34)
-                            .background(AthlyTheme.Color.surfaceCard)
+                            .background(AthlyTheme.Color.card)
                             .clipShape(Circle())
                     }
                     .buttonStyle(.plain)
@@ -69,11 +69,11 @@ struct AthlyPaywallView: View {
                 if let errorMessage {
                     Text(errorMessage)
                         .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.error)
+                        .foregroundStyle(AthlyTheme.Color.dangerInk)
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity)
                         .padding(12)
-                        .background(AthlyTheme.Color.error.opacity(0.10))
+                        .background(AthlyTheme.Color.danger.opacity(0.10))
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
 
@@ -108,14 +108,14 @@ struct AthlyPaywallView: View {
                         Text(isRestoring ? String(localized: "Restaurando...") : String(localized: "Restaurar compra"))
                     }
                     .font(AthlyTheme.Typography.semibold(14))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
                 }
                 .buttonStyle(.plain)
                 .disabled(isPurchasing || isRestoring)
 
                 legalText
             }
-            .padding(.horizontal, AthlyTheme.Spacing.sm)
+            .padding(.horizontal, AthlyTheme.Space.s4)
             .padding(.top, 20)
             .padding(.bottom, 28)
         }
@@ -134,10 +134,10 @@ struct AthlyPaywallView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(founderEligible ? String(localized: "Athly Founder") : String(localized: "Athly Basic"))
                         .font(AthlyTheme.Typography.heading(26))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                     Text("Planos inteligentes para evoluir sem improviso.")
                         .font(AthlyTheme.Typography.body(14))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
             }
 
@@ -159,7 +159,7 @@ struct AthlyPaywallView: View {
                 .frame(width: 22)
             Text(text)
                 .font(AthlyTheme.Typography.body(14))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
@@ -177,7 +177,7 @@ struct AthlyPaywallView: View {
             HStack(spacing: 14) {
                 ZStack {
                     Circle()
-                        .stroke(selected ? AthlyTheme.Color.primary : AthlyTheme.Color.glassBorder, lineWidth: 2)
+                        .stroke(selected ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: 2)
                         .frame(width: 22, height: 22)
                     if selected {
                         Circle()
@@ -190,11 +190,11 @@ struct AthlyPaywallView: View {
                     HStack(spacing: 8) {
                         Text(packageTitle(package))
                             .font(AthlyTheme.Typography.semibold(16))
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
+                            .foregroundStyle(AthlyTheme.Color.text1)
                         if package.packageType == .annual {
                             Text("Melhor valor")
                                 .font(AthlyTheme.Typography.semibold(11))
-                                .foregroundStyle(AthlyTheme.Color.backgroundDark)
+                                .foregroundStyle(AthlyTheme.Color.bg)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 3)
                                 .background(AthlyTheme.Color.primary)
@@ -203,23 +203,23 @@ struct AthlyPaywallView: View {
                     }
                     Text(packageSubtitle(package))
                         .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                 }
 
                 Spacer(minLength: 8)
 
                 Text(package.localizedPriceString)
                     .font(AthlyTheme.Typography.semibold(17))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
             }
             .padding(16)
-            .background(selected ? AthlyTheme.Color.primary.opacity(0.12) : AthlyTheme.Color.surfaceCard)
+            .background(selected ? AthlyTheme.Color.primary.opacity(0.12) : AthlyTheme.Color.card)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(selected ? AthlyTheme.Color.primary : AthlyTheme.Color.glassBorder, lineWidth: selected ? 1.5 : 1)
+                    .stroke(selected ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: selected ? 1.5 : 1)
             )
         }
         .buttonStyle(.plain)
@@ -229,7 +229,7 @@ struct AthlyPaywallView: View {
         VStack(spacing: 8) {
             Text("A assinatura e cobrada pela Apple e renova automaticamente ate ser cancelada. Voce pode cancelar nas configuracoes da App Store.")
                 .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -246,20 +246,20 @@ struct AthlyPaywallView: View {
         VStack(spacing: 16) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.system(size: 34))
-                .foregroundStyle(AthlyTheme.Color.warning)
+                .foregroundStyle(AthlyTheme.Color.warn)
             Text("Assinaturas indisponíveis")
                 .font(AthlyTheme.Typography.heading(22))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
             Text("Nao foi possivel carregar os planos agora. Confira a configuracao da App Store e tente novamente.")
                 .font(AthlyTheme.Typography.body(14))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 24)
             Button("Tentar novamente") {
                 Task { await loadOffering() }
             }
             .buttonStyle(AthlyGradientButtonStyle())
-            .padding(.horizontal, AthlyTheme.Spacing.sm)
+            .padding(.horizontal, AthlyTheme.Space.s4)
         }
     }
 

@@ -32,8 +32,8 @@ Screenshot:  a dark tiro section, "Tiro 2 de 4" huge, the strip half full under 
 ```
 
 ## System
-Source of truth: `../design-system/athly-design-system.html` (Athly Design System v2). Tokens are copied
-verbatim into `src/styles/tokens.css`; components follow its specs.
+Source of truth: `../design-system/tokens.json`, shared with the iOS app (see `../DESIGN.md`). `npm run tokens`
+at the repo root generates `src/styles/ds-tokens.css`, imported first by both layouts; never edit it by hand.
 - Colour: --bg #060810 (effort blocks), --surface #0F1624 (recovery bands), --card / --card-2, --primary
   #0EA5E9, --violet #7C3AED, --grad (primary to violet), --text-1/2, semantic --success/--warn/--danger.
 - Type: Space Grotesk (UI and display, hero-title clamp 52 to 88px, section title 38/700), JetBrains Mono

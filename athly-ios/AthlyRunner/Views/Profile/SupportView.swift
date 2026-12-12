@@ -10,7 +10,7 @@ struct SupportView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
             List {
@@ -24,14 +24,14 @@ struct SupportView: View {
                                 .frame(width: 28)
                             Text("Falar com suporte")
                                 .font(AthlyTheme.Typography.body())
-                                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                                .foregroundStyle(AthlyTheme.Color.text1)
                             Spacer()
                             Text(supportEmail)
                                 .font(AthlyTheme.Typography.medium(14))
-                                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                                .foregroundStyle(AthlyTheme.Color.text3)
                         }
                     }
-                    .listRowBackground(AthlyTheme.Color.surfaceDark)
+                    .listRowBackground(AthlyTheme.Color.surface)
                 } header: {
                     Text("Contato")
                 } footer: {
@@ -42,13 +42,13 @@ struct SupportView: View {
                     HStack {
                         Text("Versão")
                             .font(AthlyTheme.Typography.body())
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
+                            .foregroundStyle(AthlyTheme.Color.text1)
                         Spacer()
                         Text(Bundle.main.appVersionDisplay)
                             .font(AthlyTheme.Typography.medium(16))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
-                    .listRowBackground(AthlyTheme.Color.surfaceDark)
+                    .listRowBackground(AthlyTheme.Color.surface)
 
                     Link(destination: websiteURL) {
                         HStack {
@@ -57,14 +57,14 @@ struct SupportView: View {
                                 .frame(width: 28)
                             Text("Site oficial")
                                 .font(AthlyTheme.Typography.body())
-                                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                                .foregroundStyle(AthlyTheme.Color.text1)
                             Spacer()
                             Image(systemName: "arrow.up.right")
                                 .font(.system(size: 12))
-                                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                                .foregroundStyle(AthlyTheme.Color.text3)
                         }
                     }
-                    .listRowBackground(AthlyTheme.Color.surfaceDark)
+                    .listRowBackground(AthlyTheme.Color.surface)
                 }
             }
             .listStyle(.insetGrouped)

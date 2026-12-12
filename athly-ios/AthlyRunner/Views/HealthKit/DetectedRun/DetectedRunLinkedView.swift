@@ -19,11 +19,11 @@ struct DetectedRunLinkedView: View {
                     }
                     if let workout {
                         comparisonCard(workout)
-                            .padding(.horizontal, AthlyTheme.Spacing.sm)
+                            .padding(.horizontal, AthlyTheme.Space.s4)
                             .padding(.top, 16)
                     }
                 }
-                .padding(.bottom, AthlyTheme.Spacing.sm)
+                .padding(.bottom, AthlyTheme.Space.s4)
             }
             .scrollContentBackground(.hidden)
 
@@ -49,7 +49,7 @@ struct DetectedRunLinkedView: View {
 
             Text("Treino vinculado!")
                 .font(AthlyTheme.Typography.heading(19))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .padding(.top, 14)
 
             if let workout {
@@ -58,7 +58,7 @@ struct DetectedRunLinkedView: View {
                     ? Text("Sua corrida do Garmin foi atribuída ao treino \(workout.title).")
                     : Text("Sua corrida do Apple Saúde foi atribuída ao treino \(workout.title)."))
                     .font(AthlyTheme.Typography.body(11))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 250)
                     .padding(.top, 5)
@@ -74,11 +74,11 @@ struct DetectedRunLinkedView: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(workout.title)
                 .font(AthlyTheme.Typography.semibold(13))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
 
             Text(linkedMeta(workout))
                 .font(AthlyTheme.Typography.mono(9))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .padding(.top, 2)
 
             HStack(alignment: .top, spacing: 8) {
@@ -108,9 +108,9 @@ struct DetectedRunLinkedView: View {
                 .padding(.horizontal, 11)
                 .padding(.vertical, 9)
                 .background(AthlyTheme.Color.success.opacity(0.10))
-                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous)
+                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
                         .stroke(AthlyTheme.Color.success.opacity(0.22), lineWidth: 1)
                 )
                 .padding(.top, 12)
@@ -130,18 +130,18 @@ struct DetectedRunLinkedView: View {
                 .font(AthlyTheme.Typography.semibold(8))
                 .textCase(.uppercase)
                 .tracking(1)
-                .foregroundStyle(isActual ? AthlyTheme.Color.primary : AthlyTheme.Color.textTertiary)
+                .foregroundStyle(isActual ? AthlyTheme.Color.primary : AthlyTheme.Color.text3)
                 .padding(.bottom, 8)
 
             ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
                 HStack(alignment: .firstTextBaseline) {
                     Text(row.0)
                         .font(AthlyTheme.Typography.body(9))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                     Spacer(minLength: 4)
                     Text(row.1)
                         .font(AthlyTheme.Typography.mono(11))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                 }
                 .padding(.vertical, 3)
             }
@@ -149,11 +149,11 @@ struct DetectedRunLinkedView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(10)
         .background(isActual ? AthlyTheme.Color.primarySoft : Color.clear)
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous)
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
                 .stroke(
-                    isActual ? AthlyTheme.Color.primaryBorder : AthlyTheme.Color.borderDark,
+                    isActual ? AthlyTheme.Color.primaryB : AthlyTheme.Color.border,
                     lineWidth: 1
                 )
         )
@@ -226,11 +226,11 @@ struct DetectedRunLinkedView: View {
                 Text("Voltar ao início")
                     .font(AthlyTheme.Typography.semibold(11))
                     .underline()
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, AthlyTheme.Spacing.sm)
+        .padding(.horizontal, AthlyTheme.Space.s4)
         .padding(.top, 14)
         .padding(.bottom, 14)
     }

@@ -42,11 +42,11 @@ struct HealthKitRunDetailView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: AthlyTheme.Spacing.md) {
+                VStack(spacing: AthlyTheme.Space.s5) {
                     header
 
                     if let prescribedWorkout {
@@ -57,7 +57,7 @@ struct HealthKitRunDetailView: View {
                         SummaryMapView(coordinates: coordinates)
                             .allowsHitTesting(false)
                             .frame(height: 200)
-                            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+                            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
                             .padding(.horizontal, 16)
                     } else if isLoadingDetail {
                         ProgressView()
@@ -111,7 +111,7 @@ struct HealthKitRunDetailView: View {
                     .buttonStyle(AthlySecondaryButtonStyle())
                     .padding(.horizontal, 16)
 
-                    Spacer(minLength: AthlyTheme.Spacing.lg)
+                    Spacer(minLength: AthlyTheme.Space.s6)
                 }
                 .padding(.top, 24)
             }
@@ -249,10 +249,10 @@ struct HealthKitRunDetailView: View {
                 .foregroundStyle(AthlyTheme.Color.primary)
             Text("Corrida")
                 .font(AthlyTheme.Typography.heading(22))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
             Text(item.startDate.formatted(date: .abbreviated, time: .shortened))
                 .font(AthlyTheme.Typography.body(15))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
         }
     }
 

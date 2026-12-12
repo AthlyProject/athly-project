@@ -3,13 +3,17 @@ import SwiftUI
 struct ProfileCompletionView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
 
+    private enum Field: Hashable { case name }
+
     @State private var name         = ""
     @State private var gender       = ""
     @State private var birthDate    = Calendar.current.date(byAdding: .year, value: -25, to: Date()) ?? Date()
     @State private var weightKg     = 70
     @State private var heightCm     = 175
+    @State private var nameTouched  = false
     @State private var isSubmitting = false
     @State private var errorMessage: String?
+    @FocusState private var focused: Field?
 
     private static let birthDateFormatter: DateFormatter = {
         let f = DateFormatter()
@@ -17,246 +21,143 @@ struct ProfileCompletionView: View {
         return f
     }()
 
-    private var isValid: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty }
+    private static let birthDateRange: ClosedRange<Date> = {
+        let cal = Calendar.current
+        let now = Date()
+        return cal.date(byAdding: .year, value: -100, to: now)!...cal.date(byAdding: .year, value: -5, to: now)!
+    }()
+
+    private var nameError: String? { nameTouched ? OBValidation.name(name) : nil }
+
+    private static let genders: [(label: String, value: String)] = [
+        (String(localized: "Masculino"), "male"),
+        (String(localized: "Feminino"), "female"),
+        (String(localized: "Outro"), "other")
+    ]
 
     var body: some View {
-        ZStack {
-            AthlyTheme.Color.backgroundDark.ignoresSafeArea()
-            RadialGradient(
-                colors: [AthlyTheme.Color.secondary.opacity(0.14), .clear],
-                center: .topLeading, startRadius: 0, endRadius: 280
-            )
-            .ignoresSafeArea()
+        OBScaffold {
+            Color.clear.frame(height: 52)
+        } content: {
+            OBHeader(title: Text("Seus dados"), subtitle: Text("A IA usa esses dados para personalizar seu plano"))
 
-            VStack(spacing: 0) {
-                header
-                    .padding(.horizontal, 20)
+            VStack(alignment: .leading, spacing: 16) {
+                OBTextField(label: Text("Nome"), text: $name, kind: .name,
+                            error: nameError, focus: $focused, field: .name)
+                    .submitLabel(.done)
 
-                ScrollView {
-                    VStack(spacing: 9) {
-                        nameField
-                        genderSection
-                        birthDateSection
-                        drumPickerSection(
-                            label: String(localized: "Peso"),
-                            selection: $weightKg,
-                            range: 30...200,
-                            unit: String(localized: "kg")
-                        )
-                        drumPickerSection(
-                            label: String(localized: "Altura"),
-                            selection: $heightCm,
-                            range: 100...250,
-                            unit: String(localized: "cm")
-                        )
+                genderSection
+                birthDateSection
 
-                        if let errorMessage {
-                            Text(errorMessage)
-                                .font(AthlyTheme.Typography.body(12))
-                                .foregroundStyle(AthlyTheme.Color.error)
-                                .frame(maxWidth: .infinity)
-                                .padding(12)
-                                .background(AthlyTheme.Color.error.opacity(0.10))
-                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        }
-                    }
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 16)
+                VStack(spacing: 0) {
+                    drumRow(label: Text("Peso"), selection: $weightKg, range: 30...200, unit: Text("kg"))
+                    Rectangle().fill(OB.C.borderMid).frame(height: 1)
+                    drumRow(label: Text("Altura"), selection: $heightCm, range: 100...250, unit: Text("cm"))
                 }
-                .scrollDismissesKeyboard(.interactively)
+                .overlay(alignment: .top) { Rectangle().fill(OB.C.borderMid).frame(height: 1) }
+                .overlay(alignment: .bottom) { Rectangle().fill(OB.C.borderMid).frame(height: 1) }
 
-                footerCTA
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 24)
-                    .padding(.top, 10)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        }
-    }
-
-    // MARK: - Header
-
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 10) {
-                Color.clear.frame(width: 34, height: 34)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("Seus dados")
-                        .font(AthlyTheme.Typography.heading(20))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
-                    Text("A IA usa esses dados para personalizar seu plano")
-                        .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                if let errorMessage {
+                    OBBanner(message: errorMessage)
                 }
             }
-            .padding(.top, 8)
-            .padding(.bottom, 12)
-
-            HStack(spacing: 4) {
-                Capsule().fill(AthlyTheme.Color.primary.opacity(0.45)).frame(height: 3)
-                Capsule().fill(AthlyTheme.Color.primary).frame(height: 3)
+        } footer: {
+            OBPrimaryButton("Continuar", systemImage: "arrow.right", isLoading: isSubmitting) {
+                Task { await submit() }
             }
-            .padding(.bottom, 20)
         }
+        .onAppear { if name.isEmpty { name = authViewModel.userName } }
+        .onChange(of: focused) { current in if current == nil, !name.isEmpty { nameTouched = true } }
     }
 
-    // MARK: - Name
-
-    private var nameField: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            sectionLabel(String(localized: "Nome completo"))
-            HStack {
-                TextField("", text: $name)
-                    .font(AthlyTheme.Typography.body(13))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
-                    .textContentType(.name)
-                    .autocorrectionDisabled()
-                if isValid {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(AthlyTheme.Color.success)
-                        .transition(.scale.combined(with: .opacity))
-                }
-            }
-            .animation(.easeOut(duration: 0.15), value: isValid)
-            .padding(.vertical, 11)
-            .padding(.horizontal, 13)
-            .background(AthlyTheme.Color.surfaceCard)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                    .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
-            )
-        }
-    }
-
-    // MARK: - Gender
+    // MARK: - Gênero
 
     private var genderSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            sectionLabel(String(localized: "Gênero"))
-            HStack(spacing: 6) {
-                genderPill("Masculino", value: "male")
-                genderPill("Feminino",  value: "female")
-                genderPill("Outro",     value: "other")
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Gênero")
+                .font(OB.font(14, .semibold))
+            HStack(spacing: 8) {
+                ForEach(Self.genders, id: \.value) { option in
+                    let selected = gender == option.value
+                    Button { gender = option.value } label: {
+                        Text(option.label)
+                            .font(OB.font(16, .semibold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                            .foregroundStyle(OB.C.text)
+                            .padding(.horizontal, 8)
+                            .obChoice(selected: selected)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                }
             }
         }
     }
 
-    private func genderPill(_ label: LocalizedStringKey, value: String) -> some View {
-        let sel = gender == value
-        return Button { gender = value } label: {
-            Text(label)
-                .font(AthlyTheme.Typography.semibold(12))
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .foregroundStyle(sel ? AthlyTheme.Color.primary : AthlyTheme.Color.textSecondary)
-                .frame(maxWidth: .infinity)
-                .frame(height: 38)
-                .background(sel ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.surfaceCard)
-                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                        .stroke(sel ? AthlyTheme.Color.primaryBorder : AthlyTheme.Color.borderMid, lineWidth: 1)
-                )
-        }
-        .buttonStyle(.plain)
-    }
-
-    // MARK: - Birth Date
+    // MARK: - Data de nascimento
 
     private var birthDateSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            sectionLabel(String(localized: "Data de nascimento"))
-            DatePicker(
-                "",
-                selection: $birthDate,
-                in: Calendar.current.date(byAdding: .year, value: -100, to: Date())!...Calendar.current.date(byAdding: .year, value: -5, to: Date())!,
-                displayedComponents: .date
-            )
-            .labelsHidden()
-            .datePickerStyle(.compact)
-            .tint(AthlyTheme.Color.primary)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.vertical, 6)
-            .padding(.horizontal, 13)
-            .background(AthlyTheme.Color.surfaceCard)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                    .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
-            )
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Data de nascimento")
+                .font(OB.font(14, .semibold))
+            HStack {
+                DatePicker("", selection: $birthDate, in: Self.birthDateRange, displayedComponents: .date)
+                    .labelsHidden()
+                    .datePickerStyle(.compact)
+                    .tint(OB.C.primary)
+                Spacer(minLength: 0)
+                Image(systemName: "calendar")
+                    .font(.system(size: 16))
+                    .foregroundStyle(OB.C.text2)
+                    .accessibilityHidden(true)
+            }
+            .padding(.leading, 10)
+            .padding(.trailing, 16)
+            .frame(minHeight: 52)
+            .obControl()
         }
     }
 
-    // MARK: - Drum picker
+    // MARK: - Cilindros (peso / altura)
 
-    private func drumPickerSection(
-        label: String,
-        selection: Binding<Int>,
-        range: ClosedRange<Int>,
-        unit: String
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            sectionLabel(label)
-            HStack(spacing: 8) {
-                Spacer()
-                Picker(label, selection: selection) {
-                    ForEach(range, id: \.self) { v in
-                        Text("\(v)")
-                            .font(AthlyTheme.Typography.mono(24))
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
-                            .tag(v)
-                    }
+    private func drumRow(label: Text, selection: Binding<Int>, range: ClosedRange<Int>, unit: Text) -> some View {
+        HStack(spacing: 12) {
+            label
+                .font(OB.font(16, .semibold))
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Picker(selection: selection) {
+                ForEach(range, id: \.self) { value in
+                    Text("\(value)")
+                        .font(OB.mono(22))
+                        .foregroundStyle(OB.C.text)
+                        .tag(value)
                 }
-                .pickerStyle(.wheel)
-                .frame(width: 110, height: 120)
-                Text(unit)
-                    .font(AthlyTheme.Typography.medium(13))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
-                Spacer()
+            } label: {
+                label
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 6)
-            .background(AthlyTheme.Color.surfaceCard)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                    .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
-            )
+            .pickerStyle(.wheel)
+            .frame(width: 84, height: 132)
+            .clipped()
+            unit
+                .font(OB.font(14, .semibold))
+                .foregroundStyle(OB.C.text2)
+                .frame(minWidth: 48, alignment: .leading)
         }
-    }
-
-    // MARK: - Footer CTA
-
-    private var footerCTA: some View {
-        Button {
-            Task { await submit() }
-        } label: {
-            HStack(spacing: 8) {
-                if isSubmitting { ProgressView().tint(.white).scaleEffect(0.85) }
-                Text(isSubmitting ? String(localized: "Salvando...") : String(localized: "Continuar"))
-                    .font(AthlyTheme.Typography.semibold(14))
-                if !isSubmitting {
-                    Image(systemName: "arrow.right")
-                        .font(.system(size: 13, weight: .semibold))
-                }
-            }
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity)
-            .frame(height: 48)
-            .background(AthlyTheme.Gradient.brand)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-            .opacity((!isValid || isSubmitting) ? 0.55 : 1)
-        }
-        .buttonStyle(.plain)
-        .disabled(!isValid || isSubmitting)
+        .padding(.vertical, 8)
     }
 
     // MARK: - Submit
 
     @MainActor
     private func submit() async {
+        nameTouched = true
+        guard nameError == nil else {
+            focused = .name
+            OB.haptic(.error)
+            return
+        }
+        focused = nil
         isSubmitting = true
         errorMessage = nil
         do {
@@ -274,14 +175,5 @@ struct ProfileCompletionView: View {
             errorMessage = error.localizedDescription
         }
         isSubmitting = false
-    }
-
-    // MARK: - Helpers
-
-    private func sectionLabel(_ text: String) -> some View {
-        Text(text.uppercased())
-            .font(AthlyTheme.Typography.label())
-            .foregroundStyle(AthlyTheme.Color.textTertiary)
-            .kerning(0.8)
     }
 }

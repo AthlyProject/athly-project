@@ -10,11 +10,11 @@ struct AccountSettingsView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
             RadialGradient(
-                colors: [AthlyTheme.Color.error.opacity(0.10), .clear],
+                colors: [AthlyTheme.Color.danger.opacity(0.10), .clear],
                 center: .init(x: 1.0, y: 0.85),
                 startRadius: 0, endRadius: 220
             )
@@ -29,8 +29,8 @@ struct AccountSettingsView: View {
                         } label: {
                             AthlyListRow(
                                 systemImage: "rectangle.portrait.and.arrow.right",
-                                tint: AthlyTheme.Color.textSecondary,
-                                iconBackground: AthlyTheme.Color.backgroundAlt,
+                                tint: AthlyTheme.Color.text2,
+                                iconBackground: AthlyTheme.Color.bgAlt,
                                 title: Text("Sair da conta"),
                                 subtitle: Text("Encerra a sessão neste dispositivo")
                             )
@@ -38,21 +38,21 @@ struct AccountSettingsView: View {
                         .buttonStyle(.plain)
                     }
 
-                    AthlySectionLabel("Zona de risco", color: AthlyTheme.Color.error)
-                    AthlyListGroup(border: AthlyTheme.Color.error.opacity(0.22)) {
+                    AthlySectionLabel("Zona de risco", color: AthlyTheme.Color.dangerInk)
+                    AthlyListGroup(border: AthlyTheme.Color.danger.opacity(0.22)) {
                         Button {
                             showDeleteConfirmation = true
                         } label: {
                             AthlyListRow(
                                 systemImage: "trash",
-                                tint: AthlyTheme.Color.error,
+                                tint: AthlyTheme.Color.danger,
                                 title: Text("Excluir conta"),
-                                titleColor: AthlyTheme.Color.error,
+                                titleColor: AthlyTheme.Color.dangerInk,
                                 subtitle: Text("Apaga plano, treinos e histórico")
                             ) {
                                 if isDeletingAccount {
                                     ProgressView()
-                                        .tint(AthlyTheme.Color.error)
+                                        .tint(AthlyTheme.Color.danger)
                                         .scaleEffect(0.8)
                                 }
                             }
@@ -63,7 +63,7 @@ struct AccountSettingsView: View {
 
                     Text("A exclusão é permanente e não pode ser desfeita. Todos os seus dados são removidos dos nossos servidores.")
                         .font(AthlyTheme.Typography.body(11))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 4)
@@ -72,12 +72,12 @@ struct AccountSettingsView: View {
                     if let deleteError {
                         Text(deleteError)
                             .font(AthlyTheme.Typography.body(11))
-                            .foregroundStyle(AthlyTheme.Color.error)
+                            .foregroundStyle(AthlyTheme.Color.dangerInk)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.horizontal, 4)
                     }
                 }
-                .padding(AthlyTheme.Spacing.sm)
+                .padding(AthlyTheme.Space.s4)
             }
             .scrollContentBackground(.hidden)
             .athlyTabBarContentClearance()

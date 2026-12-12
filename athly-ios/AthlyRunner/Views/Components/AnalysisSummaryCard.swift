@@ -13,27 +13,27 @@ struct AnalysisSummaryCard: View {
                     .foregroundStyle(AthlyTheme.Color.primary)
                 Text("Análise dos seus treinos")
                     .font(AthlyTheme.Typography.semibold(17))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
             }
 
             Text(analysis.fitnessInsights)
                 .font(AthlyTheme.Typography.body(15))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .fixedSize(horizontal: false, vertical: true)
                 .lineLimit(4)
 
             HStack(spacing: 0) {
                 metricChip(label: "Período", value: analysis.period)
                 Rectangle()
-                    .fill(AthlyTheme.Color.glassBorder)
+                    .fill(AthlyTheme.Color.borderMid)
                     .frame(width: 1, height: 32)
                 metricChip(label: "Corridas", value: "\(analysis.runsAnalyzed)")
                 Rectangle()
-                    .fill(AthlyTheme.Color.glassBorder)
+                    .fill(AthlyTheme.Color.borderMid)
                     .frame(width: 1, height: 32)
                 metricChip(label: "Média", value: String(format: "%.1f km", analysis.avgDistanceKm))
                 Rectangle()
-                    .fill(AthlyTheme.Color.glassBorder)
+                    .fill(AthlyTheme.Color.borderMid)
                     .frame(width: 1, height: 32)
                 metricChip(label: "Pace", value: analysis.avgPace)
             }
@@ -41,22 +41,22 @@ struct AnalysisSummaryCard: View {
 
             if let previousWeekAnalysis {
                 Rectangle()
-                    .fill(AthlyTheme.Color.glassBorder)
+                    .fill(AthlyTheme.Color.borderMid)
                     .frame(height: 1)
 
                 VStack(alignment: .leading, spacing: 10) {
                     Text("SEMANA ANTERIOR")
                         .font(AthlyTheme.Typography.label())
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
 
                     HStack(spacing: 0) {
                         metricChip(label: "Treinos", value: previousWeekWorkouts(previousWeekAnalysis))
                         Rectangle()
-                            .fill(AthlyTheme.Color.glassBorder)
+                            .fill(AthlyTheme.Color.borderMid)
                             .frame(width: 1, height: 32)
                         metricChip(label: "Distância", value: previousWeekDistance(previousWeekAnalysis))
                         Rectangle()
-                            .fill(AthlyTheme.Color.glassBorder)
+                            .fill(AthlyTheme.Color.borderMid)
                             .frame(width: 1, height: 32)
                         metricChip(label: "Volume", value: previousWeekVolume(previousWeekAnalysis))
                     }
@@ -67,7 +67,7 @@ struct AnalysisSummaryCard: View {
                 HStack(spacing: 4) {
                     Text("Tendência:")
                         .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                     Text(trendLabel(analysis.trend))
                         .font(AthlyTheme.Typography.semibold(12))
                         .foregroundStyle(AthlyTheme.Color.primary)
@@ -78,7 +78,7 @@ struct AnalysisSummaryCard: View {
                 HStack(spacing: 6) {
                     Text("Toque para ver o resumo completo")
                         .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                     Spacer()
                     Image(systemName: "chevron.right")
                         .font(.system(size: 11, weight: .semibold))
@@ -87,7 +87,7 @@ struct AnalysisSummaryCard: View {
                 .padding(.top, 2)
             }
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyInsightCard()
     }
 
@@ -95,12 +95,12 @@ struct AnalysisSummaryCard: View {
         VStack(spacing: 2) {
             Text(value)
                 .font(AthlyTheme.Typography.semibold(13))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(label)
                 .font(AthlyTheme.Typography.body(10))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)
     }
@@ -154,15 +154,15 @@ struct AnalysisSummarySheet: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                AthlyTheme.Color.backgroundDark
+                AthlyTheme.Color.bg
                     .ignoresSafeArea()
 
                 ScrollView {
-                    VStack(alignment: .leading, spacing: AthlyTheme.Spacing.sm) {
+                    VStack(alignment: .leading, spacing: AthlyTheme.Space.s4) {
                         summarySection
                         metricsSection
                     }
-                    .padding(AthlyTheme.Spacing.sm)
+                    .padding(AthlyTheme.Space.s4)
                 }
             }
             .navigationTitle("Resumo da IA")
@@ -184,11 +184,11 @@ struct AnalysisSummarySheet: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Leitura da Athly")
                         .font(AthlyTheme.Typography.semibold(18))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
 
                     Text("Resumo detalhado da análise feita a partir dos seus treinos recentes.")
                         .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
 
                 Spacer()
@@ -200,10 +200,10 @@ struct AnalysisSummarySheet: View {
 
             Text(analysis.fitnessInsights)
                 .font(AthlyTheme.Typography.body(15))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyInsightCard()
     }
 
@@ -212,10 +212,10 @@ struct AnalysisSummarySheet: View {
             HStack(spacing: 8) {
                 Image(systemName: "list.bullet.rectangle.portrait")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(AthlyTheme.Color.secondary)
+                    .foregroundStyle(AthlyTheme.Color.violetText)
                 Text("Sumário da análise")
                     .font(AthlyTheme.Typography.semibold(16))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
             }
 
             LazyVGrid(columns: columns, spacing: 12) {
@@ -230,7 +230,7 @@ struct AnalysisSummarySheet: View {
                 }
             }
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
     }
 
@@ -248,20 +248,20 @@ struct AnalysisSummarySheet: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label)
                 .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
 
             Text(value)
                 .font(AthlyTheme.Typography.semibold(15))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(AthlyTheme.Color.surfaceDark)
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous))
+        .background(AthlyTheme.Color.surface)
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous)
-                .stroke(AthlyTheme.Color.glassBorder, lineWidth: 1)
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
+                .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
         )
     }
 

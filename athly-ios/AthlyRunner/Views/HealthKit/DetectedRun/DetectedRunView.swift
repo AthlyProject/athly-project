@@ -29,7 +29,7 @@ struct DetectedRunView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
             switch viewModel.step {
@@ -68,22 +68,22 @@ struct DetectedRunView: View {
                 VStack(spacing: 0) {
                     header
                     hero
-                        .padding(.horizontal, AthlyTheme.Spacing.sm)
+                        .padding(.horizontal, AthlyTheme.Space.s4)
                     stats
-                        .padding(.horizontal, AthlyTheme.Spacing.sm)
+                        .padding(.horizontal, AthlyTheme.Space.s4)
                         .padding(.top, 12)
                     question
                     options
                     if let errorMessage = viewModel.errorMessage {
                         Text(errorMessage)
                             .font(AthlyTheme.Typography.body(12))
-                            .foregroundStyle(AthlyTheme.Color.error)
+                            .foregroundStyle(AthlyTheme.Color.dangerInk)
                             .multilineTextAlignment(.center)
-                            .padding(.horizontal, AthlyTheme.Spacing.sm)
+                            .padding(.horizontal, AthlyTheme.Space.s4)
                             .padding(.top, 12)
                     }
                 }
-                .padding(.bottom, AthlyTheme.Spacing.sm)
+                .padding(.bottom, AthlyTheme.Space.s4)
             }
             .scrollContentBackground(.hidden)
 
@@ -105,14 +105,14 @@ struct DetectedRunView: View {
 
             Text("Nova atividade encontrada")
                 .font(AthlyTheme.Typography.heading(17))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
 
             Text(formattedRunDate)
                 .font(AthlyTheme.Typography.mono(10))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
         }
         .frame(maxWidth: .infinity)
-        .padding(.horizontal, AthlyTheme.Spacing.sm)
+        .padding(.horizontal, AthlyTheme.Space.s4)
         .padding(.top, 8)
         .padding(.bottom, 12)
     }
@@ -130,7 +130,7 @@ struct DetectedRunView: View {
             VStack {
                 Spacer()
                 LinearGradient(
-                    colors: [Color.clear, AthlyTheme.Color.backgroundDark.opacity(0.86)],
+                    colors: [Color.clear, AthlyTheme.Color.bg.opacity(0.86)],
                     startPoint: .top,
                     endPoint: .bottom
                 )
@@ -153,7 +153,7 @@ struct DetectedRunView: View {
                             .foregroundStyle(AthlyTheme.Color.primary)
                         Text(runTitle)
                             .font(AthlyTheme.Typography.heading(20))
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
+                            .foregroundStyle(AthlyTheme.Color.text1)
                     }
                     Spacer()
                 }
@@ -161,9 +161,9 @@ struct DetectedRunView: View {
             .padding(12)
         }
         .frame(height: 186)
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous)
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
                 .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
         )
     }
@@ -219,19 +219,19 @@ struct DetectedRunView: View {
                     .foregroundStyle(AthlyTheme.Color.primary)
                 Text(verbatim: "Garmin")
                     .font(AthlyTheme.Typography.semibold(9))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
             } else {
                 Image(systemName: "heart.fill")
                     .font(.system(size: 9))
                     .foregroundStyle(Color(hex: "#FF4B5C"))
                 Text("Apple Saúde")
                     .font(AthlyTheme.Typography.semibold(9))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
             }
         }
         .padding(.horizontal, 9)
         .padding(.vertical, 4)
-        .background(AthlyTheme.Color.backgroundDark.opacity(0.62))
+        .background(AthlyTheme.Color.bg.opacity(0.62))
         .clipShape(Capsule())
         .overlay(Capsule().stroke(AthlyTheme.Color.borderMid, lineWidth: 1))
     }
@@ -273,13 +273,13 @@ struct DetectedRunView: View {
                 .font(AthlyTheme.Typography.semibold(12))
                 .textCase(.uppercase)
                 .tracking(0.5)
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
             Text("Vincule a um treino planejado ou marque como corrida livre.")
                 .font(AthlyTheme.Typography.body(10))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, AthlyTheme.Spacing.sm)
+        .padding(.horizontal, AthlyTheme.Space.s4)
         .padding(.top, 18)
     }
 
@@ -287,7 +287,7 @@ struct DetectedRunView: View {
         VStack(spacing: 9) {
             DetectedRunOptionCard(
                 systemImage: "heart.fill",
-                iconTint: AthlyTheme.Color.warning,
+                iconTint: AthlyTheme.Color.warn,
                 title: "Corri por conta própria",
                 subtitle: "Fora do plano — mas todo quilômetro conta pra sua evolução.",
                 isSelected: viewModel.choice == .freeRun,
@@ -308,7 +308,7 @@ struct DetectedRunView: View {
                 }
             )
         }
-        .padding(.horizontal, AthlyTheme.Spacing.sm)
+        .padding(.horizontal, AthlyTheme.Space.s4)
         .padding(.top, 12)
     }
 
@@ -335,15 +335,15 @@ struct DetectedRunView: View {
                 Text("Ignorar esta atividade")
                     .font(AthlyTheme.Typography.semibold(11))
                     .underline()
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
             }
             .buttonStyle(.plain)
             .disabled(viewModel.isSubmitting)
         }
-        .padding(.horizontal, AthlyTheme.Spacing.sm)
+        .padding(.horizontal, AthlyTheme.Space.s4)
         .padding(.top, 14)
         .padding(.bottom, 14)
-        .background(AthlyTheme.Color.backgroundDark)
+        .background(AthlyTheme.Color.bg)
     }
 
     // MARK: - Ações

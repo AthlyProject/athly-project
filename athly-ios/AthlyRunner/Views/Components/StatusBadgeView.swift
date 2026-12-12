@@ -16,23 +16,26 @@ struct StatusBadgeView: View {
         switch status {
         case .done: return AthlyTheme.Color.success
         case .scheduled: return AthlyTheme.Color.primary
-        case .partial: return AthlyTheme.Color.warning
-        case .skipped: return AthlyTheme.Color.error
+        case .partial: return AthlyTheme.Color.warn
+        case .skipped: return AthlyTheme.Color.dangerInk
         }
     }
 
+    /// Landing `.badge`: JetBrains Mono 600 12, 28 pt pill, soft tint + 25% border in the status color.
     var body: some View {
         Text(label)
-            .font(AthlyTheme.Typography.label())
+            .font(.custom("JetBrainsMono-SemiBold", size: 12))
             .textCase(.uppercase)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
-            .background(color.opacity(0.15))
+            .tracking(0.6)
+            .lineLimit(1)
+            .padding(.horizontal, AthlyTheme.Space.s3)
+            .frame(minHeight: 28)
+            .background(color.opacity(0.12))
             .foregroundStyle(color)
             .clipShape(Capsule())
             .overlay(
                 Capsule()
-                    .stroke(color.opacity(0.4), lineWidth: 1)
+                    .strokeBorder(color.opacity(0.25), lineWidth: 1)
             )
     }
 }

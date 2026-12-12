@@ -40,7 +40,7 @@ struct RootView: View {
                     .transition(.opacity)
             }
         }
-        .background(AthlyTheme.Color.backgroundDark.ignoresSafeArea())
+        .background(AthlyTheme.Color.bg.ignoresSafeArea())
         .animation(.easeInOut(duration: 0.35), value: authViewModel.isAuthenticated)
         .animation(.easeInOut(duration: 0.35), value: authViewModel.needsProfileCompletion)
         .animation(.easeInOut(duration: 0.35), value: authViewModel.needsLegalConsent)
@@ -81,28 +81,24 @@ private struct LaunchSplashView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
-            RadialGradient(
-                colors: [
-                    AthlyTheme.Color.primary.opacity(0.12),
-                    AthlyTheme.Color.backgroundDark
-                ],
-                center: .top,
-                startRadius: 0,
-                endRadius: 400
-            )
-            .ignoresSafeArea()
+            VStack(spacing: 16) {
+                Image("AthlyLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 112, height: 112)
+                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
 
-            Image("AthlyLogo")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 112, height: 112)
-                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-                .shadow(color: AthlyTheme.Color.primary.opacity(isVisible ? 0.28 : 0), radius: 20, y: 8)
-                .opacity(isVisible ? 1 : 0)
-                .scaleEffect(isVisible ? 1 : 0.88)
+                (Text("Athly ") + Text("Runner").fontWeight(.semibold).foregroundColor(OB.C.primaryInk))
+                    .font(OB.font(30, .heavy))
+                    .tracking(-0.6)
+                    .foregroundStyle(OB.C.text)
+            }
+            .opacity(isVisible ? 1 : 0)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(Text("Athly Runner"))
         }
     }
 }

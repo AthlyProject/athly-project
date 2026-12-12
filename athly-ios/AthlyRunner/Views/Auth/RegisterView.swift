@@ -1,242 +1,97 @@
 import SwiftUI
-import AuthenticationServices
 
+/// Cadastro por email. A conta só é criada depois do aceite dos Termos/Privacidade
+/// (`AuthFlow.Route.registerConsent`); Apple/Google pedem o aceite via `pendingSocialSignIn`.
 struct RegisterView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
+    @EnvironmentObject var flow: AuthFlow
     @Environment(\.dismiss) private var dismiss
 
-    @State private var email         = ""
-    @State private var password      = ""
-    @State private var termsAccepted   = false
-    @State private var privacyAccepted = false
-    @State private var showPassword    = false
+    private enum Field: Hashable, CaseIterable { case name, email, password }
 
-    /// Aceite obrigatório para qualquer forma de criar conta (email ou Apple).
-    private var legalAccepted: Bool { termsAccepted && privacyAccepted }
+    @State private var name = ""
+    @State private var email = ""
+    @State private var password = ""
+    @State private var touched: Set<Field> = []
+    @FocusState private var focused: Field?
 
-    private var isFormValid: Bool {
-        !email.isEmpty && password.count >= 8 && legalAccepted
+    private func error(for field: Field) -> String? {
+        guard touched.contains(field) else { return nil }
+        switch field {
+        case .name:     return OBValidation.name(name)
+        case .email:    return OBValidation.email(email)
+        case .password: return OBValidation.newPassword(password)
+        }
     }
+
+    private var passwordOK: Bool { password.count >= 8 }
 
     var body: some View {
-        ZStack {
-            AthlyTheme.Color.backgroundDark.ignoresSafeArea()
-            RadialGradient(
-                colors: [AthlyTheme.Color.secondary.opacity(0.14), .clear],
-                center: .topLeading, startRadius: 0, endRadius: 280
-            )
-            .ignoresSafeArea()
+        OBScaffold {
+            OBTopBar(onBack: { dismiss() })
+        } content: {
+            OBHeader(title: Text("Criar conta"), subtitle: Text("Comece seu plano de treino com IA"))
 
-            ScrollView {
-                VStack(spacing: 0) {
-                    // Back button + heading
-                    HStack(alignment: .center, spacing: 10) {
-                        Button { dismiss() } label: {
-                            Image(systemName: "chevron.left")
-                                .font(.system(size: 12, weight: .semibold))
-                                .foregroundStyle(AthlyTheme.Color.textSecondary)
-                                .frame(width: 34, height: 34)
-                                .background(AthlyTheme.Color.surfaceCard)
-                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
+            OBSocialButtons(appleLabel: .signUp)
+            OBOrDivider()
 
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text("Criar conta")
-                                .font(AthlyTheme.Typography.heading(20))
-                                .foregroundStyle(AthlyTheme.Color.textPrimary)
-                            Text("Comece seu plano de treino com IA")
-                                .font(AthlyTheme.Typography.body(12))
-                                .foregroundStyle(AthlyTheme.Color.textSecondary)
-                        }
-                        Spacer()
-                    }
-                    .padding(.top, 8)
-                    .padding(.bottom, 12)
-
-                    // Step progress 1/2
-                    HStack(spacing: 4) {
-                        Capsule().fill(AthlyTheme.Color.primary).frame(height: 3)
-                        Capsule().fill(AthlyTheme.Color.borderMid).frame(height: 3)
-                    }
-                    .padding(.bottom, 18)
-
-                    // Email
-                    authField(label: String(localized: "Email")) {
-                        HStack {
-                            TextField("", text: $email)
-                                .font(AthlyTheme.Typography.body(13))
-                                .foregroundStyle(AthlyTheme.Color.textPrimary)
-                                .textContentType(.emailAddress)
-                                .keyboardType(.emailAddress)
-                                .autocapitalization(.none)
-                                .autocorrectionDisabled()
-                            Image(systemName: "envelope")
-                                .font(.system(size: 14))
-                                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                        }
-                    }
-                    .padding(.bottom, 9)
-
-                    // Password + strength
-                    passwordSection
-                        .padding(.bottom, 12)
-
-                    // Termos + Privacidade (dois aceites independentes)
-                    LegalConsentChecklist(termsAccepted: $termsAccepted, privacyAccepted: $privacyAccepted)
-                        .padding(.bottom, 14)
-
-                    // Error
-                    if let error = authViewModel.errorMessage {
-                        Text(error)
-                            .font(AthlyTheme.Typography.body(12))
-                            .foregroundStyle(AthlyTheme.Color.error)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.bottom, 8)
-                    }
-
-                    // Primary CTA
-                    Button {
-                        Task { await authViewModel.register(email: email, password: password) }
-                    } label: {
-                        Group {
-                            if authViewModel.isLoading {
-                                ProgressView().tint(.white).scaleEffect(0.85)
-                            } else {
-                                Text("Criar conta")
-                                    .font(AthlyTheme.Typography.semibold(14))
-                            }
-                        }
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 48)
-                        .background(AthlyTheme.Gradient.brand)
-                        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                        .opacity((!isFormValid || authViewModel.isLoading) ? 0.55 : 1)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(!isFormValid || authViewModel.isLoading)
-                    .padding(.bottom, 14)
-
-                    authDivider
-                        .padding(.bottom, 10)
-
-                    // Apple
-                    SignInWithAppleButton(.signUp) { request in
-                        request.requestedScopes = [.fullName, .email]
-                    } onCompletion: { result in
-                        switch result {
-                        case .success(let auth):
-                            guard let credential = auth.credential as? ASAuthorizationAppleIDCredential else { return }
-                            Task { await authViewModel.signInWithApple(credential: credential, legalConsent: true) }
-                        case .failure(let error):
-                            if (error as? ASAuthorizationError)?.code != .canceled {
-                                Task { @MainActor in authViewModel.errorMessage = error.localizedDescription }
-                            }
-                        }
-                    }
-                    .signInWithAppleButtonStyle(.white)
-                    .frame(height: 44)
-                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                    // Cadastro via Apple também exige o aceite acima.
-                    .disabled(!legalAccepted)
-                    .allowsHitTesting(legalAccepted)
-                    .opacity(legalAccepted ? 1 : 0.55)
-                    .padding(.bottom, 14)
-
-                    // Footer
-                    HStack(spacing: 4) {
-                        Text("Já tem conta?")
-                            .font(AthlyTheme.Typography.body(12))
-                            .foregroundStyle(AthlyTheme.Color.textTertiary)
-                        Button("Entrar") { dismiss() }
-                            .font(AthlyTheme.Typography.semibold(12))
-                            .foregroundStyle(AthlyTheme.Color.primary)
-                            .buttonStyle(.plain)
-                    }
-                    .padding(.bottom, 28)
-                }
-                .padding(.horizontal, 20)
+            if let message = authViewModel.errorMessage {
+                OBBanner(message: message).padding(.bottom, 16)
             }
-            .scrollDismissesKeyboard(.interactively)
+
+            VStack(spacing: 16) {
+                OBTextField(label: Text("Nome"), text: $name, placeholder: String(localized: "Como você quer ser chamado"), kind: .name,
+                            error: error(for: .name), focus: $focused, field: .name)
+                    .submitLabel(.next)
+                    .onSubmit { focused = .email }
+                OBTextField(label: Text("Email"), text: $email, placeholder: "voce@email.com", kind: .email,
+                            error: error(for: .email), focus: $focused, field: .email)
+                    .submitLabel(.next)
+                    .onSubmit { focused = .password }
+                OBTextField(label: Text("Senha"), text: $password, kind: .newPassword,
+                            error: error(for: .password),
+                            hint: passwordOK ? Text("✓ Senha com pelo menos 8 caracteres") : Text("A senha deve ter pelo menos 8 caracteres"),
+                            hintIsOK: passwordOK,
+                            focus: $focused, field: .password)
+                    .submitLabel(.go)
+                    .onSubmit(submit)
+            }
+        } footer: {
+            OBPrimaryButton("Criar conta", action: submit)
+            OBAltLine(prompt: Text("Já tem conta?"), action: Text("Entrar")) {
+                flow.replaceTop(with: .login)
+            }
+        }
+        .onChange(of: focused) { current in
+            touched.formUnion(Field.allCases.filter { $0 != current && !value(of: $0).isEmpty })
+        }
+        .onChange(of: email) { _ in authViewModel.errorMessage = nil }
+        .onDisappear { authViewModel.errorMessage = nil }
+    }
+
+    private func value(of field: Field) -> String {
+        switch field {
+        case .name: return name
+        case .email: return email
+        case .password: return password
         }
     }
 
-    // MARK: - Password section
-
-    private var passwordSection: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text(String(localized: "Senha").uppercased())
-                .font(AthlyTheme.Typography.label())
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                .kerning(0.8)
-
-            HStack {
-                Group {
-                    if showPassword {
-                        TextField("", text: $password)
-                    } else {
-                        SecureField("", text: $password)
-                    }
-                }
-                .font(AthlyTheme.Typography.body(13))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
-                .textContentType(.newPassword)
-
-                Button { showPassword.toggle() } label: {
-                    Image(systemName: showPassword ? "eye.slash" : "eye")
-                        .font(.system(size: 14))
-                        .foregroundStyle(password.isEmpty ? AthlyTheme.Color.textTertiary : AthlyTheme.Color.primary)
-                }
-                .buttonStyle(.plain)
-            }
-            .padding(.vertical, 11)
-            .padding(.horizontal, 13)
-            .background(AthlyTheme.Color.surfaceCard)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                    .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
-            )
-
-            if !password.isEmpty && password.count < 8 {
-                Text("A senha deve ter pelo menos 8 caracteres")
-                    .font(AthlyTheme.Typography.body(10))
-                    .foregroundStyle(AthlyTheme.Color.error)
-            }
+    private func submit() {
+        touched = Set(Field.allCases)
+        if let first = Field.allCases.first(where: { error(for: $0) != nil }) {
+            focused = first
+            OB.haptic(.error)
+            return
         }
-    }
-
-    // MARK: - Helpers
-
-    private func authField<Content: View>(label: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text(label.uppercased())
-                .font(AthlyTheme.Typography.label())
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                .kerning(0.8)
-            content()
-                .padding(.vertical, 11)
-                .padding(.horizontal, 13)
-                .background(AthlyTheme.Color.surfaceCard)
-                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                        .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
-                )
-        }
-    }
-
-    private var authDivider: some View {
-        HStack(spacing: 10) {
-            Rectangle().fill(AthlyTheme.Color.borderMid).frame(height: 1)
-            Text("ou")
-                .font(AthlyTheme.Typography.body(10))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                .fixedSize()
-                .kerning(0.5)
-                .textCase(.uppercase)
-            Rectangle().fill(AthlyTheme.Color.borderMid).frame(height: 1)
-        }
+        focused = nil
+        let trimmedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        flow.lastEmail = trimmedEmail
+        flow.pendingRegistration = .init(
+            name: name.trimmingCharacters(in: .whitespacesAndNewlines),
+            email: trimmedEmail,
+            password: password
+        )
+        flow.push(.registerConsent)
     }
 }

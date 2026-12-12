@@ -32,7 +32,7 @@ struct SettingsView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
             RadialGradient(
@@ -67,7 +67,7 @@ struct SettingsView: View {
                     logoutButton
                         .padding(.top, 14)
                 }
-                .padding(AthlyTheme.Spacing.sm)
+                .padding(AthlyTheme.Space.s4)
             }
             .scrollContentBackground(.hidden)
             .athlyTabBarContentClearance()
@@ -113,14 +113,14 @@ struct SettingsView: View {
             HStack(spacing: 9) {
                 AthlyIconTile(
                     systemImage: "crown.fill",
-                    tint: AthlyTheme.Color.secondary,
+                    tint: AthlyTheme.Color.violet,
                     size: 30
                 )
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(subscriptionTitle)
                         .font(AthlyTheme.Typography.semibold(15))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
 
                     HStack(spacing: 5) {
                         Circle()
@@ -137,7 +137,7 @@ struct SettingsView: View {
 
             Text(subscriptionDescription)
                 .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .fixedSize(horizontal: false, vertical: true)
 
             Button {
@@ -148,15 +148,14 @@ struct SettingsView: View {
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
-                    .background(AthlyTheme.Gradient.brand)
-                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous))
-                    .shadow(color: AthlyTheme.Color.primaryGlow, radius: 10, y: 4)
+                    .background(AthlyTheme.Gradient.grad)
+                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
             }
             .buttonStyle(.plain)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .athlySurface(border: AthlyTheme.Gradient.brand.opacity(0.5))
+        .athlySurface(border: AthlyTheme.Gradient.grad.opacity(0.5))
     }
 
     // MARK: - Integrações
@@ -172,7 +171,7 @@ struct SettingsView: View {
                     AthlyChevron()
                 }
             }
-            Divider().overlay(AthlyTheme.Color.borderDark)
+            Divider().overlay(AthlyTheme.Color.border)
             NavigationLink {
                 HealthKitRunsView(showsPlanTab: false)
             } label: {
@@ -239,7 +238,7 @@ struct SettingsView: View {
             } label: {
                 AthlyListRow(
                     systemImage: "wrench.and.screwdriver.fill",
-                    tint: AthlyTheme.Color.secondary,
+                    tint: AthlyTheme.Color.violet,
                     title: Text("Relatório de dados/IA"),
                     subtitle: Text("Visível apenas para administradores")
                 ) {
@@ -255,7 +254,7 @@ struct SettingsView: View {
     private var aboutGroup: some View {
         AthlyListGroup {
             AthlyListRow(title: Text("Versão")) {
-                AthlyRowValue(text: Bundle.main.appVersionDisplay, color: AthlyTheme.Color.textTertiary)
+                AthlyRowValue(text: Bundle.main.appVersionDisplay, color: AthlyTheme.Color.text3)
             }
 
             AthlyRowDivider()
@@ -282,7 +281,7 @@ struct SettingsView: View {
                 AthlyListRow(title: Text("Termos de Uso")) {
                     Image(systemName: "arrow.up.right")
                         .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                 }
             }
             .buttonStyle(.plain)
@@ -298,8 +297,8 @@ struct SettingsView: View {
             } label: {
                 AthlyListRow(
                     systemImage: "person.crop.circle",
-                    tint: AthlyTheme.Color.textSecondary,
-                    iconBackground: AthlyTheme.Color.backgroundAlt,
+                    tint: AthlyTheme.Color.text2,
+                    iconBackground: AthlyTheme.Color.bgAlt,
                     title: Text("Conta"),
                     subtitle: Text("Sessão e exclusão da conta")
                 ) {
@@ -336,8 +335,8 @@ struct SettingsView: View {
     }
 
     private var subscriptionStatusColor: Color {
-        if entitlementManager.trialDaysRemaining != nil { return AthlyTheme.Color.warning }
-        return entitlementManager.isEntitled ? AthlyTheme.Color.success : AthlyTheme.Color.textTertiary
+        if entitlementManager.trialDaysRemaining != nil { return AthlyTheme.Color.warn }
+        return entitlementManager.isEntitled ? AthlyTheme.Color.success : AthlyTheme.Color.text3
     }
 
     private var subscriptionDescription: String {

@@ -1,93 +1,19 @@
 import SwiftUI
 
-// MARK: - AthlyTheme v2
+// MARK: - AthlyTheme
+//
+// Tokens (Color, Gradient.grad, Radius, Space, Motion, FontFamily) are generated into
+// DesignTokens.swift from design-system/tokens.json, the same source as the landing pages'
+// CSS. Names mirror the CSS custom properties (--text-2 → Color.text2, --r-md → Radius.md).
+// This file holds what CSS expresses as component rules: type roles, layout constants and the
+// card modifiers.
 
 enum AthlyTheme {
-    enum Color {
-        // Brand — sky-blue primary, violet accent
-        static let primary          = SwiftUI.Color(hex: "#0EA5E9")
-        static let primarySoft      = SwiftUI.Color(hex: "#0EA5E9").opacity(0.10)
-        static let primaryBorder    = SwiftUI.Color(hex: "#0EA5E9").opacity(0.22)
-        static let primaryGlow      = SwiftUI.Color(hex: "#0EA5E9").opacity(0.18)
-        static let secondary        = SwiftUI.Color(hex: "#7C3AED")
-        static let secondarySoft    = SwiftUI.Color(hex: "#7C3AED").opacity(0.10)
-        static let secondaryBorder  = SwiftUI.Color(hex: "#7C3AED").opacity(0.20)
-        static let accent           = SwiftUI.Color(hex: "#EC4899")
-
-        // Backgrounds
-        static let backgroundDark       = SwiftUI.Color(hex: "#060810")
-        static let backgroundAlt        = SwiftUI.Color(hex: "#0B0F1C")
-        static let surfaceDark          = SwiftUI.Color(hex: "#0F1624")
-        static let surfaceCard          = SwiftUI.Color(hex: "#141E30")
-        static let surfaceCardElevated  = SwiftUI.Color(hex: "#1A2540")
-
-        // Borders
-        static let borderDark   = SwiftUI.Color.white.opacity(0.06)
-        static let borderMid    = SwiftUI.Color.white.opacity(0.10)
-        // legacy alias used across views
-        static var glassBorder: SwiftUI.Color { borderMid }
-        static var glassBackground: SwiftUI.Color { primarySoft }
-
-        // Text
-        static let textPrimary      = SwiftUI.Color(hex: "#EEF2FF")
-        static let textSecondary    = SwiftUI.Color(hex: "#94A3B8")
-        static let textTertiary     = SwiftUI.Color(hex: "#4B5563")
-
-        // Semantic
-        static let success  = SwiftUI.Color(hex: "#10B981")
-        static let warning  = SwiftUI.Color(hex: "#F59E0B")
-        static let error    = SwiftUI.Color(hex: "#EF4444")
-    }
-
-    enum Gradient {
-        // Brand gradient: sky-blue → violet (135°)
-        static let brand = LinearGradient(
-            colors: [AthlyTheme.Color.primary, AthlyTheme.Color.secondary],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-
-        // Subtle surface overlay used on standard cards
-        static let soft = LinearGradient(
-            colors: [
-                AthlyTheme.Color.primary.opacity(0.07),
-                AthlyTheme.Color.secondary.opacity(0.04)
-            ],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-
-        // Stronger gradient overlay for insight / AI cards
-        static let insightBackground = LinearGradient(
-            colors: [
-                AthlyTheme.Color.primary.opacity(0.09),
-                SwiftUI.Color.black.opacity(0),
-                AthlyTheme.Color.secondary.opacity(0.06)
-            ],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-
-        static let cardBackground = LinearGradient(
-            colors: [AthlyTheme.Color.surfaceCard, AthlyTheme.Color.surfaceDark],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-
-        // Solid-ish border color (used where a ShapeStyle is needed)
-        static let gradientBorder = LinearGradient(
-            colors: [
-                AthlyTheme.Color.primaryBorder,
-                AthlyTheme.Color.secondaryBorder
-            ],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-    }
-
+    /// Space Grotesk for words, JetBrains Mono for every metric, timer and label (landing `.label`).
     enum Typography {
+        /// Titles: weight 600, as the landing's `.title` / h1.
         static func heading(_ size: CGFloat) -> Font {
-            .custom("SpaceGrotesk-Bold", size: size)
+            .custom("SpaceGrotesk-SemiBold", size: size)
         }
 
         static func semibold(_ size: CGFloat) -> Font {
@@ -102,26 +28,14 @@ enum AthlyTheme {
             .custom("SpaceGrotesk-Regular", size: size)
         }
 
+        /// Landing `.label`: JetBrains Mono 700, 12 px. Pair with `.athlyLabelStyle()` for the caps and tracking.
         static func label() -> Font {
-            .custom("SpaceGrotesk-SemiBold", size: 11)
+            .custom("JetBrainsMono-Bold", size: 12)
         }
 
         static func mono(_ size: CGFloat) -> Font {
             .custom("JetBrainsMono-SemiBold", size: size)
         }
-    }
-
-    enum Spacing {
-        static let sm: CGFloat = 16
-        static let md: CGFloat = 24
-        static let lg: CGFloat = 32
-    }
-
-    enum Radius {
-        static let small:  CGFloat = 10
-        static let button: CGFloat = 14
-        static let card:   CGFloat = 20
-        static let xl:     CGFloat = 28
     }
 
     enum Layout {
@@ -156,58 +70,49 @@ extension SwiftUI.Color {
     }
 }
 
-// MARK: - AthlyCard ViewModifier
-// v2: solid 1px border at primary.opacity(0.22); soft gradient overlay; no heavy glow on standard cards.
+// MARK: - Cards
+// Landing v2: flat surfaces. A card is `--surface` with a 1 px `--border-mid` hairline and `--r-lg`
+// corners, no gradient and no shadow. The highlighted variant swaps the hairline for `--primary`
+// (landing selected state); the insight card is the violet callout (`.verdict`).
 
 struct AthlyCardModifier: ViewModifier {
     var glow: Bool = false
 
     func body(content: Content) -> some View {
         content
-            .background(
-                ZStack {
-                    AthlyTheme.Color.surfaceCard
-                    AthlyTheme.Gradient.soft
-                }
-            )
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+            .background(glow ? AthlyTheme.Color.primarySoft : .clear)
+            .background(AthlyTheme.Color.surface)
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous)
-                    .stroke(
-                        glow
-                            ? AnyShapeStyle(AthlyTheme.Color.primary.opacity(0.40))
-                            : AnyShapeStyle(AthlyTheme.Color.primaryBorder),
-                        lineWidth: 1
-                    )
-            )
-            .shadow(
-                color: glow
-                    ? AthlyTheme.Color.primary.opacity(0.28)
-                    : SwiftUI.Color.black.opacity(0.25),
-                radius: glow ? 18 : 8,
-                y: glow ? 6 : 2
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
+                    .stroke(glow ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: 1)
             )
     }
 }
 
-// MARK: - AthlyInsightCard ViewModifier
-// v2: stronger primary border + blue ambient glow — reserved for AI/progress featured cards.
-
 struct AthlyInsightCardModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .background(
-                ZStack {
-                    AthlyTheme.Color.surfaceCard
-                    AthlyTheme.Gradient.insightBackground
-                }
-            )
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+            .background(AthlyTheme.Color.violetSoft)
+            .background(AthlyTheme.Color.surface)
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous)
-                    .stroke(AthlyTheme.Color.primary.opacity(0.30), lineWidth: 1)
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
+                    .stroke(AthlyTheme.Color.violetB, lineWidth: 1)
             )
-            .shadow(color: AthlyTheme.Color.primary.opacity(0.12), radius: 24, y: 4)
+    }
+}
+
+/// Landing `.label`: mono caps, 0.12em tracking, `--primary`.
+struct AthlyLabelStyle: ViewModifier {
+    var color: Color = AthlyTheme.Color.primary
+
+    func body(content: Content) -> some View {
+        content
+            .font(AthlyTheme.Typography.label())
+            .tracking(12 * 0.12)
+            .textCase(.uppercase)
+            .foregroundStyle(color)
     }
 }
 
@@ -228,6 +133,10 @@ extension View {
 
     func athlyInsightCard() -> some View {
         modifier(AthlyInsightCardModifier())
+    }
+
+    func athlyLabelStyle(color: Color = AthlyTheme.Color.primary) -> some View {
+        modifier(AthlyLabelStyle(color: color))
     }
 
     func athlyTabBarContentClearance() -> some View {

@@ -10,12 +10,12 @@ struct GeneralProgressCard: View {
             metricsRow
 
             Rectangle()
-                .fill(AthlyTheme.Color.glassBorder)
+                .fill(AthlyTheme.Color.borderMid)
                 .frame(height: 1)
 
             consistencySection
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
     }
 
@@ -36,7 +36,7 @@ struct GeneralProgressCard: View {
                     .foregroundStyle(AthlyTheme.Color.primary)
                 Text("Sua evolução acumulada")
                     .font(AthlyTheme.Typography.semibold(18))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
             }
 
             Spacer()
@@ -49,18 +49,18 @@ struct GeneralProgressCard: View {
                 icon: "flame.fill",
                 value: "\(streak)",
                 label: streak == 1 ? String(localized: "treino em sequência") : String(localized: "treinos em sequência"),
-                tint: AthlyTheme.Color.warning
+                tint: AthlyTheme.Color.warn
             )
 
             Rectangle()
-                .fill(AthlyTheme.Color.glassBorder)
+                .fill(AthlyTheme.Color.borderMid)
                 .frame(width: 1, height: 44)
 
             metricSummary(
                 icon: "trophy.fill",
                 value: "\(achievements)",
                 label: achievements == 1 ? String(localized: "conquista") : String(localized: "conquistas"),
-                tint: AthlyTheme.Color.secondary
+                tint: AthlyTheme.Color.violet
             )
         }
     }
@@ -75,10 +75,10 @@ struct GeneralProgressCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(value)
                     .font(AthlyTheme.Typography.heading(24).monospacedDigit())
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                 Text(label)
                     .font(AthlyTheme.Typography.body(12))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
                     .lineLimit(2)
                     .minimumScaleFactor(0.85)
             }
@@ -100,13 +100,13 @@ struct GeneralProgressCard: View {
             VStack(alignment: .leading, spacing: 5) {
                 Text("CONSISTÊNCIA")
                     .font(AthlyTheme.Typography.label())
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
                 Text("Progresso sem pressa")
                     .font(AthlyTheme.Typography.semibold(16))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                 Text("Base forte vem de repetir bons treinos, respeitar os dias leves e chegar inteiro nos treinos-chave.")
                     .font(AthlyTheme.Typography.body(13))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
                     .fixedSize(horizontal: false, vertical: true)
             }
 

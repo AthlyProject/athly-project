@@ -35,6 +35,7 @@
 		2909803E90B8EF3BCEC76C55 /* SummaryMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE58923A63892C3FBFCFC1A2 /* SummaryMapView.swift */; };
 		2AA8ED4B4109BA681E9816EC /* AthlyRunnerAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31AC3D9BB758915547F4FF81 /* AthlyRunnerAttributes.swift */; };
 		2B10C2AB31963A90746F1D2A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 947409A7BAC5D8E1DB25EE28 /* Theme.swift */; };
+		A1B2C3D4E5F60718293A4B03 /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B04 /* DesignTokens.swift */; };
 		2F8DBA1E3C193AF27100E10A /* SpaceGrotesk-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 22E861C784C8B0C2F0051DD3 /* SpaceGrotesk-Bold.ttf */; };
 		30AC5D62B0EDBC82EBA09E39 /* WorkoutImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFEF5866D83EEA2BF3BEF16D /* WorkoutImportService.swift */; };
 		34B6C1434A03EF47F69B062D /* JetBrainsMono-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9AB1A34501EA7DDCF005BF5B /* JetBrainsMono-Italic.ttf */; };
@@ -150,6 +151,7 @@
 		D034F7FC0F6EEAD46B295A8A /* JetBrainsMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F96FA1C16865F95B9CD1AF3B /* JetBrainsMono-Regular.ttf */; };
 		D06AA707FFF4A387FED05AFC /* WorkoutDetailFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62A4721EEB697D78DC60C897 /* WorkoutDetailFetcher.swift */; };
 		D28D261CEC4D158217B3B4C5 /* AthlyRunnerAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31AC3D9BB758915547F4FF81 /* AthlyRunnerAttributes.swift */; };
+		A1B2C3D4E5F60718293A4B01 /* OnboardingKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B02 /* OnboardingKit.swift */; };
 		D35D6080083E5FD8C6E7530E /* LegalConsentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FD893EB8C754C23FDD8EE4 /* LegalConsentView.swift */; };
 		D3EE9CBAC776F5FCAC017542 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D27333FD12CBC8C9F1D1533 /* SettingsView.swift */; };
 		D4937756157D74E855FEA7ED /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 78769EADB9710FDBDF6B3498 /* Localizable.xcstrings */; };
@@ -296,6 +298,7 @@
 		73E247B0C8BB0FCEBD8B7763 /* HealthKitRunItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitRunItem.swift; sourceTree = "<group>"; };
 		75C8C266EED9B982F852E4B4 /* ProfileComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileComponents.swift; sourceTree = "<group>"; };
 		76040706569D260F613A6C4A /* SportBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportBadgeView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B02 /* OnboardingKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingKit.swift; sourceTree = "<group>"; };
 		76FD893EB8C754C23FDD8EE4 /* LegalConsentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegalConsentView.swift; sourceTree = "<group>"; };
 		771F104A20AD0B32E98D4010 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		78769EADB9710FDBDF6B3498 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -325,6 +328,7 @@
 		938ED204BDEBF55EA2828BEA /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
 		943240B91A9758F62683AF7C /* RunSessionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunSessionDetailView.swift; sourceTree = "<group>"; };
 		947409A7BAC5D8E1DB25EE28 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B04 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
 		9514B8260A0CF7E805E8B010 /* AchievementStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementStore.swift; sourceTree = "<group>"; };
 		951FFE16A18A06CFA9C0F3B9 /* PurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseManager.swift; sourceTree = "<group>"; };
 		95B0FA61ED4D12139AEDC976 /* AdminView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminView.swift; sourceTree = "<group>"; };
@@ -457,6 +461,7 @@
 				2C4E36E26B0934C42F267557 /* ButtonStyles.swift */,
 				38013E2B497C816D1CCDA6FE /* LocalizedFormatting.swift */,
 				ECBE3A9D2964D2510C343AF4 /* TextFieldStyles.swift */,
+				A1B2C3D4E5F60718293A4B04 /* DesignTokens.swift */,
 				947409A7BAC5D8E1DB25EE28 /* Theme.swift */,
 			);
 			path = Utils;
@@ -738,6 +743,7 @@
 				595733A6BC55525583C38860 /* AuthWelcomeView.swift */,
 				7CFDBFDADA1193574C928223 /* ForgotPasswordView.swift */,
 				76FD893EB8C754C23FDD8EE4 /* LegalConsentView.swift */,
+				A1B2C3D4E5F60718293A4B02 /* OnboardingKit.swift */,
 				6FDDFE35FC18F83F6B46C710 /* LoginView.swift */,
 				2EFC59D86D826C74824DDC8B /* ProfileCompletionView.swift */,
 				21885B168F66B38BD6D0490A /* RegisterView.swift */,
@@ -1049,6 +1055,7 @@
 				AD7AA3EF382D5FFCDE3E2C4C /* ImportedWorkoutExecutionBuilder.swift in Sources */,
 				FDAE57AEF7CCDD0521A02DBD /* KeychainHelper.swift in Sources */,
 				D35D6080083E5FD8C6E7530E /* LegalConsentView.swift in Sources */,
+				A1B2C3D4E5F60718293A4B01 /* OnboardingKit.swift in Sources */,
 				F4A33774BACF9C3F459DC6B0 /* LiveActivityManager.swift in Sources */,
 				20318EBAD92FF5B611C28691 /* LocalizedFormatting.swift in Sources */,
 				CDA5F332B67001C3012D371F /* LocationManager.swift in Sources */,
@@ -1095,6 +1102,7 @@
 				9E7715CDFBB507A047B8063D /* SupportView.swift in Sources */,
 				CF0A75EC9DFE71921931EADE /* TextFieldStyles.swift in Sources */,
 				2B10C2AB31963A90746F1D2A /* Theme.swift in Sources */,
+				A1B2C3D4E5F60718293A4B03 /* DesignTokens.swift in Sources */,
 				9FAEEF1D1C5D91A447F65204 /* TrainingPlanCache.swift in Sources */,
 				F816D70FFCB66C07644B8E71 /* TrainingPlanDetailView.swift in Sources */,
 				44D4C6DC63D15FECA7227252 /* TrainingPlanViewModel.swift in Sources */,

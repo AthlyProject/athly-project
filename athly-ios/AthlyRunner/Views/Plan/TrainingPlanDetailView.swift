@@ -9,10 +9,10 @@ struct TrainingPlanDetailView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark.ignoresSafeArea()
+            AthlyTheme.Color.bg.ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: AthlyTheme.Spacing.sm) {
+                VStack(spacing: AthlyTheme.Space.s4) {
                     if let plan = planVM.trainingPlanResponse {
                         summaryCard(plan)
 
@@ -27,7 +27,7 @@ struct TrainingPlanDetailView: View {
                         emptyState
                     }
                 }
-                .padding(AthlyTheme.Spacing.sm)
+                .padding(AthlyTheme.Space.s4)
             }
             .athlyTabBarContentClearance()
             .scrollContentBackground(.hidden)
@@ -55,7 +55,7 @@ struct TrainingPlanDetailView: View {
             HStack(alignment: .top) {
                 Text(plan.objective)
                     .font(AthlyTheme.Typography.semibold(18))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer()
                 if let status = plan.status {
@@ -75,7 +75,7 @@ struct TrainingPlanDetailView: View {
                 infoRow(label: "Esportes", value: plan.sports.map { $0.label }.joined(separator: ", "))
             }
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyInsightCard()
     }
 
@@ -101,7 +101,7 @@ struct TrainingPlanDetailView: View {
                     .foregroundStyle(color)
                 Text("Viabilidade vs. objetivo")
                     .font(AthlyTheme.Typography.semibold(15))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                 Spacer()
                 Text(label)
                     .font(AthlyTheme.Typography.semibold(11))
@@ -122,7 +122,7 @@ struct TrainingPlanDetailView: View {
             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(AthlyTheme.Color.glassBorder, lineWidth: 1)
+                    .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
             )
 
             if let suggestion = f.suggestion,
@@ -131,12 +131,12 @@ struct TrainingPlanDetailView: View {
                     if let realistic = suggestion.realisticTimeSec {
                         Text("Tempo realista até a data: \(formatTime(realistic))")
                             .font(AthlyTheme.Typography.body(13))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
                     if let date = suggestion.suggestedDate, let friendly = friendlyDate(date) {
                         Text("Ou mire a data: \(friendly)")
                             .font(AthlyTheme.Typography.body(13))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
                 }
             }
@@ -144,20 +144,20 @@ struct TrainingPlanDetailView: View {
             if f.lowConfidence {
                 Text("Estimativa preliminar — fica mais precisa conforme você registra corridas.")
                     .font(AthlyTheme.Typography.body(12))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
                     .italic()
             }
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .background(
             ZStack {
-                AthlyTheme.Color.surfaceCard
-                AthlyTheme.Gradient.insightBackground
+                AthlyTheme.Color.surface
+                color.opacity(0.10)
             }
         )
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous)
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
                 .stroke(color.opacity(0.25), lineWidth: 1)
         )
     }
@@ -172,11 +172,11 @@ struct TrainingPlanDetailView: View {
 
         return Group {
             if !analyzed.isEmpty {
-                VStack(alignment: .leading, spacing: AthlyTheme.Spacing.sm) {
+                VStack(alignment: .leading, spacing: AthlyTheme.Space.s4) {
                     Text("ANÁLISE SEMANAL DA IA")
                         .font(AthlyTheme.Typography.body(11))
                         .fontWeight(.bold)
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                         .tracking(2)
                         .padding(.top, 4)
 
@@ -195,13 +195,13 @@ struct TrainingPlanDetailView: View {
         VStack(spacing: 12) {
             Image(systemName: "calendar")
                 .font(.system(size: 44, weight: .light))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
             Text("Nenhum plano ativo")
                 .font(AthlyTheme.Typography.semibold(15))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
             Text("Crie um plano na aba Plano para começar a treinar com objetivo.")
                 .font(AthlyTheme.Typography.body(13))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 200)
         }
@@ -217,19 +217,19 @@ struct TrainingPlanDetailView: View {
         } label: {
             HStack {
                 if planVM.isDeleting {
-                    ProgressView().tint(AthlyTheme.Color.error).scaleEffect(0.8)
+                    ProgressView().tint(AthlyTheme.Color.danger).scaleEffect(0.8)
                 } else {
                     Image(systemName: "trash")
                 }
                 Text(planVM.isDeleting ? String(localized: "Excluindo...") : String(localized: "Excluir plano"))
             }
             .font(AthlyTheme.Typography.semibold(15))
-            .foregroundStyle(AthlyTheme.Color.error)
+            .foregroundStyle(AthlyTheme.Color.dangerInk)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
             .background(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous)
-                    .stroke(AthlyTheme.Color.error.opacity(0.5), lineWidth: 1)
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
+                    .stroke(AthlyTheme.Color.danger.opacity(0.5), lineWidth: 1)
             )
         }
         .buttonStyle(.plain)
@@ -240,22 +240,22 @@ struct TrainingPlanDetailView: View {
     // MARK: - Bits
 
     private var divider: some View {
-        Rectangle().fill(AthlyTheme.Color.glassBorder).frame(height: 1).padding(.vertical, 8)
+        Rectangle().fill(AthlyTheme.Color.borderMid).frame(height: 1).padding(.vertical, 8)
     }
 
     private var divider1: some View {
-        Rectangle().fill(AthlyTheme.Color.glassBorder).frame(width: 1, height: 28)
+        Rectangle().fill(AthlyTheme.Color.borderMid).frame(width: 1, height: 28)
     }
 
     private func infoRow(label: LocalizedStringKey, value: String) -> some View {
         HStack {
             Text(label)
                 .font(AthlyTheme.Typography.body(14))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
             Spacer()
             Text(value)
                 .font(AthlyTheme.Typography.semibold(14))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .multilineTextAlignment(.trailing)
         }
     }
@@ -264,12 +264,12 @@ struct TrainingPlanDetailView: View {
         VStack(spacing: 2) {
             Text(value)
                 .font(AthlyTheme.Typography.semibold(14))
-                .foregroundStyle(accentColor ?? AthlyTheme.Color.textPrimary)
+                .foregroundStyle(accentColor ?? AthlyTheme.Color.text1)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(label)
                 .font(AthlyTheme.Typography.body(10))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
@@ -297,20 +297,20 @@ struct TrainingPlanDetailView: View {
         switch verdict {
         case "ready": return (String(localized: "Pronto"), AthlyTheme.Color.success, "checkmark.seal.fill")
         case "feasible": return (String(localized: "Viável"), AthlyTheme.Color.success, "checkmark.circle.fill")
-        case "ambitious": return (String(localized: "Ambicioso"), AthlyTheme.Color.warning, "flame.fill")
-        case "unrealistic": return (String(localized: "Inviável no prazo"), AthlyTheme.Color.error, "exclamationmark.triangle.fill")
-        default: return (verdict, AthlyTheme.Color.textSecondary, "questionmark.circle")
+        case "ambitious": return (String(localized: "Ambicioso"), AthlyTheme.Color.warn, "flame.fill")
+        case "unrealistic": return (String(localized: "Inviável no prazo"), AthlyTheme.Color.dangerInk, "exclamationmark.triangle.fill")
+        default: return (verdict, AthlyTheme.Color.text2, "questionmark.circle")
         }
     }
 
     private func statusInfo(_ status: String) -> (String, Color) {
         switch status.uppercased() {
         case "ACTIVE": return (String(localized: "Ativo"), AthlyTheme.Color.success)
-        case "DRAFT": return (String(localized: "Rascunho"), AthlyTheme.Color.textSecondary)
+        case "DRAFT": return (String(localized: "Rascunho"), AthlyTheme.Color.text2)
         case "COMPLETED": return (String(localized: "Concluído"), AthlyTheme.Color.primary)
-        case "CANCELLED": return (String(localized: "Cancelado"), AthlyTheme.Color.warning)
-        case "LOCKED": return (String(localized: "Bloqueado"), AthlyTheme.Color.warning)
-        default: return (status.capitalized, AthlyTheme.Color.textSecondary)
+        case "CANCELLED": return (String(localized: "Cancelado"), AthlyTheme.Color.warn)
+        case "LOCKED": return (String(localized: "Bloqueado"), AthlyTheme.Color.warn)
+        default: return (status.capitalized, AthlyTheme.Color.text2)
         }
     }
 }

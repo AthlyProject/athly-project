@@ -6,7 +6,9 @@
   "scripts": {
     "prepare": "husky",
     "release": "semantic-release",
-    "release:dry": "semantic-release --dry-run --no-ci"
+    "release:dry": "semantic-release --dry-run --no-ci",
+    "tokens": "node design-system/build-tokens.mjs",
+    "tokens:check": "node design-system/build-tokens.mjs --check"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.1",

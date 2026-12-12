@@ -6,7 +6,7 @@ struct RunTrackingView: View {
     var body: some View {
         ZStack {
             // Background
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
             // Ambient glow
@@ -19,7 +19,7 @@ struct RunTrackingView: View {
             .ignoresSafeArea()
 
             RadialGradient(
-                colors: [AthlyTheme.Color.secondary.opacity(0.08), Color.clear],
+                colors: [AthlyTheme.Color.violet.opacity(0.08), Color.clear],
                 center: .init(x: 0.85, y: 0.85),
                 startRadius: 0,
                 endRadius: 250
@@ -66,12 +66,12 @@ struct RunTrackingView: View {
         VStack(spacing: 6) {
             Text(viewModel.tracker.formattedDuration)
                 .font(.custom("SpaceGrotesk-Bold", size: 72).monospacedDigit())
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .minimumScaleFactor(0.6)
 
             Text("TEMPO")
                 .font(AthlyTheme.Typography.label())
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
     }
 
@@ -111,12 +111,12 @@ struct RunTrackingView: View {
                 )
             }
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .background(
             ZStack {
-                AthlyTheme.Color.surfaceCard
+                AthlyTheme.Color.card
                 LinearGradient(
-                    colors: [AthlyTheme.Color.primary.opacity(0.08), AthlyTheme.Color.secondary.opacity(0.04)],
+                    colors: [AthlyTheme.Color.primary.opacity(0.08), AthlyTheme.Color.violet.opacity(0.04)],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )
@@ -125,9 +125,8 @@ struct RunTrackingView: View {
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(AthlyTheme.Gradient.gradientBorder, lineWidth: 1)
+                .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
         )
-        .shadow(color: AthlyTheme.Color.primary.opacity(0.2), radius: 14, y: 4)
         .padding(.horizontal, 16)
     }
 
@@ -139,12 +138,12 @@ struct RunTrackingView: View {
 
             Text(value)
                 .font(.custom("SpaceGrotesk-Bold", size: 32).monospacedDigit())
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .minimumScaleFactor(0.7)
 
             Text(label)
                 .font(AthlyTheme.Typography.label())
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
@@ -152,7 +151,7 @@ struct RunTrackingView: View {
 
     private var metricDivider: some View {
         Rectangle()
-            .fill(AthlyTheme.Color.borderDark)
+            .fill(AthlyTheme.Color.border)
             .frame(width: 1, height: 60)
     }
 
@@ -167,7 +166,7 @@ struct RunTrackingView: View {
                 } label: {
                     ZStack {
                         Circle()
-                            .fill(AthlyTheme.Color.error)
+                            .fill(AthlyTheme.Color.danger)
                             .frame(width: 64, height: 64)
 
                         Image(systemName: "stop.fill")
@@ -182,9 +181,8 @@ struct RunTrackingView: View {
                 } label: {
                     ZStack {
                         Circle()
-                            .fill(AthlyTheme.Gradient.brand)
+                            .fill(AthlyTheme.Gradient.grad)
                             .frame(width: 80, height: 80)
-                            .shadow(color: AthlyTheme.Color.primary.opacity(0.4), radius: 12, y: 6)
 
                         Image(systemName: "play.fill")
                             .font(.title)
@@ -198,9 +196,9 @@ struct RunTrackingView: View {
                 } label: {
                     ZStack {
                         Circle()
-                            .fill(AthlyTheme.Color.warning)
+                            .fill(AthlyTheme.Color.warn)
                             .frame(width: 80, height: 80)
-                            .shadow(color: AthlyTheme.Color.warning.opacity(0.4), radius: 12, y: 6)
+                            .shadow(color: AthlyTheme.Color.warn.opacity(0.4), radius: 12, y: 6)
 
                         Image(systemName: "pause.fill")
                             .font(.title)
@@ -231,7 +229,7 @@ private struct CurrentSegmentBanner: View {
                 skipButton
             }
             .padding(12)
-            .background(AthlyTheme.Color.surfaceCard)
+            .background(AthlyTheme.Color.card)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
@@ -243,19 +241,19 @@ private struct CurrentSegmentBanner: View {
                 HStack(spacing: 4) {
                     Text("A seguir:")
                         .font(AthlyTheme.Typography.label())
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                     Text(next.label)
                         .font(AthlyTheme.Typography.label())
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                     Text("·")
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                     Text(endSummary(next.end))
                         .font(AthlyTheme.Typography.label())
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 5)
-                .background(AthlyTheme.Color.surfaceCard.opacity(0.6))
+                .background(AthlyTheme.Color.card.opacity(0.6))
                 .clipShape(Capsule())
             }
         }
@@ -264,7 +262,7 @@ private struct CurrentSegmentBanner: View {
     private var progressRing: some View {
         ZStack {
             Circle()
-                .stroke(AthlyTheme.Color.borderDark, lineWidth: 4)
+                .stroke(AthlyTheme.Color.border, lineWidth: 4)
             Circle()
                 .trim(from: 0, to: max(0, min(1, progress)))
                 .stroke(kindColor, style: StrokeStyle(lineWidth: 4, lineCap: .round))
@@ -279,7 +277,7 @@ private struct CurrentSegmentBanner: View {
             HStack(spacing: 6) {
                 Text(segment.label)
                     .font(AthlyTheme.Typography.semibold(15))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                 if let idx = segment.setIndex, let total = segment.setTotal {
                     Text("\(idx)/\(total)")
                         .font(AthlyTheme.Typography.label())
@@ -292,7 +290,7 @@ private struct CurrentSegmentBanner: View {
             }
             Text(remainingText)
                 .font(.custom("SpaceGrotesk-Bold", size: 22).monospacedDigit())
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
         }
     }
 
@@ -300,9 +298,9 @@ private struct CurrentSegmentBanner: View {
         Button(action: onSkip) {
             Image(systemName: "chevron.right.2")
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
                 .padding(10)
-                .background(AthlyTheme.Color.backgroundDark)
+                .background(AthlyTheme.Color.bg)
                 .clipShape(Circle())
         }
     }

@@ -17,6 +17,15 @@
         "value": "space grotesk",
         "createdAt": "2026-12-08T11:52:22.829Z",
         "reason": "User asked both landing pages to use design-system/athly-design-system.html, which specifies Space Grotesk as the UI font"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "design-system/athly-design-system.html"
+        ],
+        "createdAt": "2026-12-11T22:32:57.374Z",
+        "reason": "agent decided: the nesting is the documentation itself (surface-layer diagram bg>surface>card>card-2 and card specimens shown on a specimen stage)"
       }
     ]
   }

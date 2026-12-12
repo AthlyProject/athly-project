@@ -7,7 +7,7 @@ struct AthlySectionLabel: View {
     private let key: LocalizedStringKey
     private let color: Color
 
-    init(_ key: LocalizedStringKey, color: Color = AthlyTheme.Color.textTertiary) {
+    init(_ key: LocalizedStringKey, color: Color = AthlyTheme.Color.text3) {
         self.key = key
         self.color = color
     }
@@ -43,9 +43,9 @@ struct AthlySurface: ViewModifier {
 extension View {
     /// Cartão sólido das telas de perfil/ajustes (mais discreto que `athlyCard()`).
     func athlySurface(
-        cornerRadius: CGFloat = AthlyTheme.Radius.button,
-        background: Color = AthlyTheme.Color.surfaceCard,
-        border: some ShapeStyle = AthlyTheme.Color.borderDark
+        cornerRadius: CGFloat = AthlyTheme.Radius.md,
+        background: Color = AthlyTheme.Color.card,
+        border: some ShapeStyle = AthlyTheme.Color.border
     ) -> some View {
         modifier(
             AthlySurface(
@@ -77,8 +77,8 @@ struct AthlyIconTile: View {
 /// Chip de metadado (nível, meta) exibido sob o nome do atleta.
 struct AthlyChip: View {
     let text: String
-    var tint: Color = AthlyTheme.Color.textSecondary
-    var background: Color = AthlyTheme.Color.surfaceCard
+    var tint: Color = AthlyTheme.Color.text2
+    var background: Color = AthlyTheme.Color.card
     var border: Color = AthlyTheme.Color.borderMid
 
     var body: some View {
@@ -98,7 +98,7 @@ struct AthlyChip: View {
 /// Grupo de linhas no estilo do design: um cartão único com divisórias internas.
 /// As divisórias são explícitas (`AthlyRowDivider`) para espelhar o `.row + .row` do HTML.
 struct AthlyListGroup<Content: View>: View {
-    var border: Color = AthlyTheme.Color.borderDark
+    var border: Color = AthlyTheme.Color.border
     @ViewBuilder var content: () -> Content
 
     var body: some View {
@@ -113,7 +113,7 @@ struct AthlyListGroup<Content: View>: View {
 struct AthlyRowDivider: View {
     var body: some View {
         Rectangle()
-            .fill(AthlyTheme.Color.borderDark)
+            .fill(AthlyTheme.Color.border)
             .frame(height: 1)
     }
 }
@@ -124,9 +124,9 @@ struct AthlyListRow<Accessory: View>: View {
     var tint: Color = AthlyTheme.Color.primary
     var iconBackground: Color?
     let title: Text
-    var titleColor: Color = AthlyTheme.Color.textPrimary
+    var titleColor: Color = AthlyTheme.Color.text1
     var subtitle: Text?
-    var subtitleColor: Color = AthlyTheme.Color.textSecondary
+    var subtitleColor: Color = AthlyTheme.Color.text2
     @ViewBuilder var accessory: () -> Accessory
 
     var body: some View {
@@ -162,9 +162,9 @@ extension AthlyListRow where Accessory == EmptyView {
         tint: Color = AthlyTheme.Color.primary,
         iconBackground: Color? = nil,
         title: Text,
-        titleColor: Color = AthlyTheme.Color.textPrimary,
+        titleColor: Color = AthlyTheme.Color.text1,
         subtitle: Text? = nil,
-        subtitleColor: Color = AthlyTheme.Color.textSecondary
+        subtitleColor: Color = AthlyTheme.Color.text2
     ) {
         self.init(
             systemImage: systemImage,
@@ -184,14 +184,14 @@ struct AthlyChevron: View {
     var body: some View {
         Image(systemName: "chevron.right")
             .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(AthlyTheme.Color.textTertiary)
+            .foregroundStyle(AthlyTheme.Color.text3)
     }
 }
 
 /// Valor monoespaçado à direita da linha (versão do app, status de integração…).
 struct AthlyRowValue: View {
     let text: String
-    var color: Color = AthlyTheme.Color.textSecondary
+    var color: Color = AthlyTheme.Color.text2
 
     var body: some View {
         Text(text)
@@ -220,11 +220,11 @@ struct AthlyToggleTrackStyle: ToggleStyle {
     private func track(isOn: Bool) -> some View {
         ZStack {
             Capsule()
-                .fill(isOn ? AnyShapeStyle(AthlyTheme.Gradient.brand) : AnyShapeStyle(AthlyTheme.Color.backgroundAlt))
+                .fill(isOn ? AnyShapeStyle(AthlyTheme.Gradient.grad) : AnyShapeStyle(AthlyTheme.Color.bgAlt))
             Capsule()
                 .stroke(isOn ? Color.clear : AthlyTheme.Color.borderMid, lineWidth: 1)
             Circle()
-                .fill(isOn ? Color.white : AthlyTheme.Color.textSecondary)
+                .fill(isOn ? Color.white : AthlyTheme.Color.text2)
                 .frame(width: 18, height: 18)
                 .frame(maxWidth: .infinity, alignment: isOn ? .trailing : .leading)
                 .padding(.horizontal, 3)
@@ -235,9 +235,9 @@ struct AthlyToggleTrackStyle: ToggleStyle {
 
 /// Botão de largura total usado no rodapé das listas (sair da conta, vincular provedor).
 struct AthlyWideButton<Label: View>: View {
-    var background: AnyShapeStyle = AnyShapeStyle(AthlyTheme.Color.surfaceCard)
+    var background: AnyShapeStyle = AnyShapeStyle(AthlyTheme.Color.card)
     var border: Color = AthlyTheme.Color.borderMid
-    var foreground: Color = AthlyTheme.Color.textPrimary
+    var foreground: Color = AthlyTheme.Color.text1
     let action: () -> Void
     @ViewBuilder var label: () -> Label
 
@@ -251,9 +251,9 @@ struct AthlyWideButton<Label: View>: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 12)
             .background(background)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous)
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
                     .stroke(border, lineWidth: 1)
             )
         }

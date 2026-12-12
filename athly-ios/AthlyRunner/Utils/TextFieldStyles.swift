@@ -11,11 +11,11 @@ struct AthlyTextFieldStyle: TextFieldStyle {
             .font(AthlyTheme.Typography.body())
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
-            .background(AthlyTheme.Color.surfaceDark)
-            .foregroundStyle(AthlyTheme.Color.textPrimary)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous))
+            .background(AthlyTheme.Color.surface)
+            .foregroundStyle(AthlyTheme.Color.text1)
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous)
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
                     .stroke(
                         isFocused ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid,
                         lineWidth: isFocused ? 1.5 : 1

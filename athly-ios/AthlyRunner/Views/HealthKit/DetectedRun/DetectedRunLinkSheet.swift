@@ -27,7 +27,7 @@ struct DetectedRunLinkSheet: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.surfaceDark
+            AthlyTheme.Color.surface
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
@@ -35,7 +35,7 @@ struct DetectedRunLinkSheet: View {
                 weekNav
                 weekStrip
                 Divider()
-                    .background(AthlyTheme.Color.borderDark)
+                    .background(AthlyTheme.Color.border)
                     .padding(.top, 8)
                 workoutList
                 footer
@@ -51,16 +51,16 @@ struct DetectedRunLinkSheet: View {
         HStack {
             Text("Calendário")
                 .font(AthlyTheme.Typography.heading(18))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
             Spacer()
             Button {
                 dismiss()
             } label: {
                 Image(systemName: "xmark")
                     .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
                     .frame(width: 28, height: 28)
-                    .background(AthlyTheme.Color.backgroundAlt)
+                    .background(AthlyTheme.Color.bgAlt)
                     .clipShape(Circle())
                     .overlay(Circle().stroke(AthlyTheme.Color.borderMid, lineWidth: 1))
             }
@@ -79,7 +79,7 @@ struct DetectedRunLinkSheet: View {
             Spacer()
             Text(weekLabel)
                 .font(AthlyTheme.Typography.semibold(13))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
             Spacer()
             navButton(icon: "chevron.right") { shiftWeek(by: 1) }
                 .accessibilityLabel(Text("Próxima semana"))
@@ -92,9 +92,9 @@ struct DetectedRunLinkSheet: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .frame(width: 28, height: 28)
-                .background(AthlyTheme.Color.backgroundAlt)
+                .background(AthlyTheme.Color.bgAlt)
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -122,10 +122,10 @@ struct DetectedRunLinkSheet: View {
                         Text(weekdayLabel(day))
                             .font(AthlyTheme.Typography.semibold(8))
                             .textCase(.uppercase)
-                            .foregroundStyle(isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.textTertiary)
+                            .foregroundStyle(isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.text3)
                         Text("\(cal.component(.day, from: day))")
                             .font(AthlyTheme.Typography.mono(14))
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
+                            .foregroundStyle(AthlyTheme.Color.text1)
                         Circle()
                             .fill(marked.contains(cal.startOfDay(for: day))
                                   ? AthlyTheme.Color.primary
@@ -158,17 +158,17 @@ struct DetectedRunLinkSheet: View {
                     .font(AthlyTheme.Typography.semibold(9))
                     .textCase(.uppercase)
                     .tracking(1)
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
                     .padding(.top, 12)
 
                 if candidates.isEmpty {
                     Text("Sem treino planejado neste dia")
                         .font(AthlyTheme.Typography.semibold(13))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                         .padding(.top, 4)
                     Text("Escolha outro dia na faixa acima para ver os treinos planejados.")
                         .font(AthlyTheme.Typography.body(11))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
                     ForEach(candidates) { workout in
@@ -179,13 +179,13 @@ struct DetectedRunLinkSheet: View {
                 if let errorMessage = viewModel.errorMessage {
                     Text(errorMessage)
                         .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.error)
+                        .foregroundStyle(AthlyTheme.Color.dangerInk)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 4)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, AthlyTheme.Spacing.sm)
+            .padding(.horizontal, AthlyTheme.Space.s4)
         }
         .scrollContentBackground(.hidden)
     }
@@ -204,13 +204,13 @@ struct DetectedRunLinkSheet: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(workout.title)
                         .font(AthlyTheme.Typography.semibold(12))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
                     if let meta = workoutMeta(workout) {
                         Text(meta)
                             .font(AthlyTheme.Typography.mono(9))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -218,12 +218,12 @@ struct DetectedRunLinkSheet: View {
                 DetectedRunCheckCircle(isSelected: isSelected, size: 18)
             }
             .padding(11)
-            .background(isSelected ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.surfaceCard)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
+            .background(isSelected ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.card)
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
                     .stroke(
-                        isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.borderDark,
+                        isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.border,
                         lineWidth: 1.5
                     )
             )
@@ -248,7 +248,7 @@ struct DetectedRunLinkSheet: View {
         }
         .buttonStyle(AthlyGradientButtonStyle())
         .disabled(viewModel.selectedWorkout == nil || viewModel.isSubmitting)
-        .padding(.horizontal, AthlyTheme.Spacing.sm)
+        .padding(.horizontal, AthlyTheme.Space.s4)
         .padding(.vertical, 12)
     }
 

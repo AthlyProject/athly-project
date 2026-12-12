@@ -7,7 +7,7 @@ struct AdminView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark.ignoresSafeArea()
+            AthlyTheme.Color.bg.ignoresSafeArea()
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
@@ -27,14 +27,14 @@ struct AdminView: View {
                                 Text("Gerado em: \(log.createdAt)")
                             } else {
                                 Text("Sem prompt log para esta semana")
-                                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                                    .foregroundStyle(AthlyTheme.Color.text2)
                             }
                         }
 
                         section(title: "Corridas concluídas (\(report.workouts.count))") {
                             if report.workouts.isEmpty {
                                 Text("Nenhuma corrida registrada.")
-                                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                                    .foregroundStyle(AthlyTheme.Color.text2)
                             } else {
                                 ForEach(report.workouts) { w in
                                     workoutRow(w)
@@ -55,10 +55,10 @@ struct AdminView: View {
                         }
                     } else if let err = vm.errorMessage {
                         Text(err)
-                            .foregroundStyle(AthlyTheme.Color.error)
+                            .foregroundStyle(AthlyTheme.Color.dangerInk)
                     } else if !vm.isLoadingWeeks {
                         Text("Selecione uma semana acima")
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
                 }
                 .padding(16)
@@ -79,12 +79,12 @@ struct AdminView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Semana")
                 .font(AthlyTheme.Typography.semibold(13))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
             if vm.isLoadingWeeks {
                 ProgressView().tint(AthlyTheme.Color.primary)
             } else if vm.weeks.isEmpty {
                 Text("Nenhuma semana disponível")
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
             } else {
                 Picker("Semana", selection: Binding(
                     get: { vm.selectedWeekId ?? vm.weeks.first?.id ?? "" },
@@ -115,8 +115,8 @@ struct AdminView: View {
                 .font(AthlyTheme.Typography.semibold(14))
                 .padding(.vertical, 8)
                 .padding(.horizontal, 14)
-                .background(AthlyTheme.Color.surfaceDark)
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .background(AthlyTheme.Color.surface)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .clipShape(Capsule())
             }
 
@@ -129,8 +129,8 @@ struct AdminView: View {
                     .font(AthlyTheme.Typography.semibold(14))
                     .padding(.vertical, 8)
                     .padding(.horizontal, 14)
-                    .background(AthlyTheme.Color.surfaceDark)
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .background(AthlyTheme.Color.surface)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                     .clipShape(Capsule())
                 }
             }
@@ -149,10 +149,10 @@ struct AdminView: View {
                     Text(formatDuration(s))
                 }
                 Text("• \(w.status)")
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
             }
             .font(AthlyTheme.Typography.body(12))
-            .foregroundStyle(AthlyTheme.Color.textSecondary)
+            .foregroundStyle(AthlyTheme.Color.text2)
         }
         .padding(.vertical, 4)
     }
@@ -162,14 +162,14 @@ struct AdminView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(AthlyTheme.Typography.semibold(15))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
             content()
                 .font(AthlyTheme.Typography.body(13))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(12)
-        .background(AthlyTheme.Color.surfaceDark)
+        .background(AthlyTheme.Color.surface)
         .cornerRadius(12)
     }
 

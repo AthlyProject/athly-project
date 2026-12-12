@@ -28,7 +28,7 @@ struct CalendarDayCellView: View {
                             ? AthlyTheme.Color.primary
                             : (isToday
                                 ? AthlyTheme.Color.primary
-                                : (isInMonth ? AthlyTheme.Color.textPrimary : AthlyTheme.Color.textTertiary))
+                                : (isInMonth ? AthlyTheme.Color.text1 : AthlyTheme.Color.text3))
                     )
             }
             .frame(width: 30, height: 30)
@@ -57,8 +57,8 @@ struct CalendarDayCellView: View {
     private func dotColor(for workout: WorkoutModel) -> Color {
         switch workout.status {
         case .done: return AthlyTheme.Color.success
-        case .skipped: return AthlyTheme.Color.error
-        case .partial: return AthlyTheme.Color.warning
+        case .skipped: return AthlyTheme.Color.dangerInk
+        case .partial: return AthlyTheme.Color.warn
         case .scheduled: return AthlyTheme.Color.primary
         }
     }

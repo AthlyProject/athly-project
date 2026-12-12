@@ -97,13 +97,13 @@ struct CameraWatermarkView: View {
         VStack(spacing: 18) {
             Image(systemName: "camera.fill")
                 .font(.system(size: 44))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
             Text("Câmera sem permissão")
                 .font(AthlyTheme.Typography.heading(20))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
             Text("Libere o acesso à câmera nos Ajustes para tirar a foto com a marca d'água — ou escolha uma foto da galeria.")
                 .font(AthlyTheme.Typography.body(14))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
 
@@ -143,11 +143,11 @@ struct CameraWatermarkView: View {
                             .font(.custom("SpaceGrotesk-SemiBold", size: 11))
                     }
                     .frame(width: 66, height: 52)
-                    .foregroundStyle(selectedStyle == style ? .white : AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(selectedStyle == style ? .white : AthlyTheme.Color.text2)
                     .background(
                         RoundedRectangle(cornerRadius: 14, style: .continuous)
                             .fill(selectedStyle == style
-                                  ? AnyShapeStyle(AthlyTheme.Gradient.brand)
+                                  ? AnyShapeStyle(AthlyTheme.Gradient.grad)
                                   : AnyShapeStyle(Color.black.opacity(0.35)))
                     )
                     .overlay(
@@ -201,7 +201,7 @@ struct CameraWatermarkView: View {
             if saveState == .saved {
                 statusPill(icon: "checkmark.circle.fill", text: "Salvo na galeria!", color: AthlyTheme.Color.success)
             } else if saveState == .error {
-                statusPill(icon: "exclamationmark.triangle.fill", text: "Não consegui salvar", color: AthlyTheme.Color.warning)
+                statusPill(icon: "exclamationmark.triangle.fill", text: "Não consegui salvar", color: AthlyTheme.Color.warn)
             }
 
             HStack(spacing: 12) {

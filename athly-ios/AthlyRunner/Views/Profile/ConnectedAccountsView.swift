@@ -26,7 +26,7 @@ struct ConnectedAccountsView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
             RadialGradient(
@@ -40,7 +40,7 @@ struct ConnectedAccountsView: View {
                 VStack(spacing: 6) {
                     Text("Vincule provedores para entrar de mais de uma forma. Você só pode desvincular se sobrar outra credencial ativa.")
                         .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 2)
@@ -67,7 +67,7 @@ struct ConnectedAccountsView: View {
                                 linkedRow(
                                     systemImage: "g.circle.fill",
                                     tint: AthlyTheme.Color.primary,
-                                    background: AthlyTheme.Color.backgroundAlt,
+                                    background: AthlyTheme.Color.bgAlt,
                                     name: Text("Google"),
                                     isWorking: isLinkingGoogle,
                                     canUnlink: canUnlinkGoogle,
@@ -114,7 +114,7 @@ struct ConnectedAccountsView: View {
                                 AthlyListRow(
                                     systemImage: "g.circle.fill",
                                     tint: AthlyTheme.Color.primary,
-                                    iconBackground: AthlyTheme.Color.backgroundAlt,
+                                    iconBackground: AthlyTheme.Color.bgAlt,
                                     title: Text("Google"),
                                     subtitle: Text("Não vinculada")
                                 ) {
@@ -126,7 +126,7 @@ struct ConnectedAccountsView: View {
                                 }
 
                                 AthlyWideButton(
-                                    background: AnyShapeStyle(AthlyTheme.Color.backgroundAlt),
+                                    background: AnyShapeStyle(AthlyTheme.Color.bgAlt),
                                     action: { Task { await linkGoogle() } }
                                 ) {
                                     Image(systemName: "g.circle.fill")
@@ -141,7 +141,7 @@ struct ConnectedAccountsView: View {
                         }
                     }
                 }
-                .padding(AthlyTheme.Spacing.sm)
+                .padding(AthlyTheme.Space.s4)
             }
             .scrollContentBackground(.hidden)
             .athlyTabBarContentClearance()
@@ -178,11 +178,11 @@ struct ConnectedAccountsView: View {
                 Button(action: unlink) {
                     Text("Desvincular")
                         .font(AthlyTheme.Typography.semibold(11))
-                        .foregroundStyle(AthlyTheme.Color.error)
+                        .foregroundStyle(AthlyTheme.Color.dangerInk)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
                         .overlay(
-                            Capsule().stroke(AthlyTheme.Color.error.opacity(0.35), lineWidth: 1)
+                            Capsule().stroke(AthlyTheme.Color.danger.opacity(0.35), lineWidth: 1)
                         )
                 }
                 .buttonStyle(.plain)
@@ -206,14 +206,14 @@ struct ConnectedAccountsView: View {
         }
         .signInWithAppleButtonStyle(.white)
         .frame(height: 44)
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
         .disabled(isLinkingApple)
     }
 
     private func errorText(_ message: String) -> some View {
         Text(message)
             .font(AthlyTheme.Typography.body(11))
-            .foregroundStyle(AthlyTheme.Color.error)
+            .foregroundStyle(AthlyTheme.Color.dangerInk)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 2)
     }

@@ -1,12 +1,22 @@
 import SwiftUI
 
 struct AssessmentView: View {
+    /// Nome exibido na tela final ("Plano pronto, Ana!"). Opcional.
+    var userName: String = ""
     let onCompleted: () -> Void
 
+    private enum Phase { case questions, building, done }
+    private enum InputField: Hashable { case distance }
+
     // MARK: - Navigation state
+    @State private var phase: Phase = .questions
     @State private var step = 0
+    @State private var movingForward = true
     @State private var isSubmitting = false
     @State private var errorMessage: String?
+    @State private var buildProgress = 0
+    @FocusState private var focusedInput: InputField?
+    @State private var touchedInputs: Set<InputField> = []
 
     // MARK: - P3: Nível
     @State private var fitnessLevel = ""
@@ -51,50 +61,18 @@ struct AssessmentView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark.ignoresSafeArea()
-            VStack(spacing: 0) {
-                topBar
-                progressBar
-                screenHead
-                    .padding(.horizontal, 16)
-                    .padding(.top, 18)
-                    .padding(.bottom, 10)
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 0) {
-                        stepContent
-                            .padding(.horizontal, 16)
-                            .padding(.bottom, 24)
-                        if let errorMessage {
-                            Text(errorMessage)
-                                .font(AthlyTheme.Typography.body(13))
-                                .foregroundStyle(AthlyTheme.Color.error)
-                                .frame(maxWidth: .infinity)
-                                .padding(12)
-                                .background(AthlyTheme.Color.error.opacity(0.10))
-                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                .padding(.horizontal, 16)
-                                .padding(.bottom, 8)
-                        }
-                    }
-                }
-                .scrollDismissesKeyboard(.interactively)
-                Button(useCustomGoal ? String(localized: "Editar meu objetivo") : String(localized: "Escrever meu objetivo")) {
-                    showGoalEditor = true
-                }
-                .font(AthlyTheme.Typography.semibold(13))
-                .padding(.top, 8)
-                .disabled(isSubmitting)
-                if useCustomGoal {
-                    Button("Voltar ao guiado") {
-                        returnToGuided()
-                    }
-                    .font(AthlyTheme.Typography.body(12))
-                    .padding(.top, 6)
-                    .disabled(isSubmitting)
-                }
-                footer
+            OB.C.bg.ignoresSafeArea()
+            switch phase {
+            case .questions:
+                questions.transition(.opacity)
+            case .building:
+                building.transition(.opacity)
+            case .done:
+                done.transition(.opacity)
             }
         }
+        .foregroundStyle(OB.C.text)
+        .animation(.easeOut(duration: 0.24), value: phase)
         .sheet(isPresented: $showGoalEditor) {
             CustomGoalEditor(draft: $editorDraft, interpretedText: $interpretedText, warnings: $interpretationWarnings, onGuided: returnToGuided) {
                 let previousStep = currentStep
@@ -107,66 +85,57 @@ struct AssessmentView: View {
         }
     }
 
-    // MARK: - Top bar
+    // MARK: - Perguntas
 
-    private var topBar: some View {
-        HStack {
-            Button {
-                withAnimation(.easeOut(duration: 0.2)) { step -= 1 }
-            } label: {
-                Text("‹")
-                    .font(.system(size: 20, weight: .semibold))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
-                    .frame(width: 30, height: 30)
-                    .background(AthlyTheme.Color.surfaceCard)
-                    .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+    private var questions: some View {
+        OBScaffold {
+            VStack(spacing: 0) {
+                OBTopBar(onBack: step == 0 ? nil : { goBack() }) {
+                    Text("\(step + 1)/\(totalSteps)")
+                        .font(OB.font(14, .semibold).monospacedDigit())
+                        .foregroundStyle(OB.C.text2)
+                        .frame(minWidth: 44, alignment: .trailing)
+                        .padding(.trailing, 8)
+                        .accessibilityLabel(Text("Passo \(step + 1) de \(totalSteps)"))
+                }
+                OBProgressSegments(count: totalSteps, current: step)
+                    .padding(.horizontal, OB.hPad)
+                    .padding(.bottom, 16)
             }
-            .buttonStyle(.plain)
-            .opacity(step == 0 ? 0 : 1)
-            .disabled(step == 0 || isSubmitting)
-
-            Spacer()
-
-            Text(String(localized: "\(step + 1) de \(totalSteps)"))
-                .font(AthlyTheme.Typography.semibold(11))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                .kerning(0.5)
-
-            Spacer()
-
-            if isLastStep {
-                Text("Final")
-                    .font(AthlyTheme.Typography.semibold(12))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
-            } else {
-                // Placeholder para manter o contador "X de Y" centralizado (balanceia o botão voltar).
-                Color.clear.frame(width: 30, height: 30)
+        } content: {
+            Group {
+                OBHeader(title: Text(currentMeta.title), subtitle: Text(currentMeta.subtitle))
+                stepContent
             }
+            .id(currentStep)
+            .transition(.asymmetric(
+                insertion: .offset(x: movingForward ? 24 : -24).combined(with: .opacity),
+                removal: .opacity
+            ))
+
+            if let errorMessage {
+                OBBanner(message: errorMessage).padding(.top, 16)
+            }
+        } footer: {
+            HStack(spacing: 4) {
+                OBLinkButton(text: useCustomGoal ? Text("Editar meu objetivo") : Text("Escrever meu objetivo")) {
+                    showGoalEditor = true
+                }
+                if useCustomGoal {
+                    Text("·").foregroundStyle(OB.C.text3)
+                    OBLinkButton("Voltar ao guiado") { returnToGuided() }
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .disabled(isSubmitting)
+
+            OBPrimaryButton(text: isLastStep ? Text("Gerar meu plano") : Text("Continuar"), action: advance)
+                .disabled(isSubmitting || !canContinue)
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 8)
-    }
-
-    // MARK: - Progress segments
-
-    private var progressBar: some View {
-        HStack(spacing: 4) {
-            ForEach(0..<totalSteps, id: \.self) { i in
-                Capsule()
-                    .fill(
-                        i < step  ? AthlyTheme.Color.primary.opacity(0.45) :
-                        i == step ? AthlyTheme.Color.primary :
-                                    AthlyTheme.Color.borderMid
-                    )
-                    .frame(height: 3)
-                    .animation(.easeOut(duration: 0.25), value: step)
-            }
+        .onChange(of: focusedInput) { current in
+            if current != .distance, !customDistance.isEmpty { touchedInputs.insert(.distance) }
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 10)
     }
-
-    // MARK: - Screen head
 
     // O passo de dias é sempre o último e seu índice varia por caminho (3 fitness / 5 pessoal),
     // então não pode ser indexado direto em `screenMeta` (índice trocado/fora de faixa).
@@ -176,20 +145,6 @@ struct AssessmentView: View {
         }
         if currentStep == 6 { return (String(localized: "Revise seu objetivo"), String(localized: "Confira os detalhes antes de criar seus treinos")) }
         return screenMeta[currentStep]
-    }
-
-    private var screenHead: some View {
-        let meta = currentMeta
-        return VStack(alignment: .leading, spacing: 4) {
-            Text(meta.title)
-                .font(AthlyTheme.Typography.heading(19))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(meta.subtitle)
-                .font(AthlyTheme.Typography.body(12))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: - Step router
@@ -207,44 +162,33 @@ struct AssessmentView: View {
         }
     }
 
-    // MARK: - Footer
+    // MARK: - Navegação
 
-    private var footer: some View {
-        Button {
-            if isLastStep { Task { await submit() } }
-            else {
-                if steps[step + 1] == 6 {
-                    let signature = [objective, objectiveDistance, customDistance, objectiveType, targetTimeText].joined(separator: "|")
-                    if !useCustomGoal && signature != lastGuidedSignature {
-                        lastGuidedSignature = signature
-                        reviewedGoal.summary = objective == "personal" ? String(localized: "Completar a distância e evoluir na corrida") : String(localized: "Melhorar fitness e endurance")
-                        let distances = ["5k": "5km", "10k": "10km", "half": "21.0975km", "42k": "42.195km"]
-                        reviewedGoal.targetDistance = objective == "personal" ? (distances[objectiveDistance] ?? customDistance.replacingOccurrences(of: ",", with: ".") + "km") : nil
-                        reviewedGoal.targetTime = objective == "personal" && objectiveType == "target_time" ? targetTimeText : nil
-                    }
-                }
-                withAnimation(.easeOut(duration: 0.2)) { step += 1 }
-            }
-        } label: {
-            HStack(spacing: 8) {
-                if isSubmitting { ProgressView().tint(.white).scaleEffect(0.85) }
-                Text(isLastStep
-                     ? (isSubmitting ? String(localized: "Enviando...") : String(localized: "Começar com a Athly ✦"))
-                     : String(localized: "Continuar →"))
-                    .font(AthlyTheme.Typography.semibold(14))
-            }
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity)
-            .frame(height: 46)
-            .background(AthlyTheme.Gradient.brand)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
+    private func goBack() {
+        guard step > 0, !isSubmitting else { return }
+        movingForward = false
+        withAnimation(.easeOut(duration: 0.24)) { step -= 1 }
+    }
+
+    private func advance() {
+        guard canContinue, !isSubmitting else { return }
+        focusedInput = nil
+        if isLastStep {
+            Task { await submit() }
+            return
         }
-        .buttonStyle(.plain)
-        .disabled(isSubmitting || !canContinue)
-        .opacity(canContinue ? 1 : 0.5)
-        .padding(.horizontal, 16)
-        .padding(.bottom, 16)
-        .padding(.top, 10)
+        if steps[step + 1] == 6 {
+            let signature = [objective, objectiveDistance, customDistance, objectiveType, targetTimeText].joined(separator: "|")
+            if !useCustomGoal && signature != lastGuidedSignature {
+                lastGuidedSignature = signature
+                reviewedGoal.summary = objective == "personal" ? String(localized: "Completar a distância e evoluir na corrida") : String(localized: "Melhorar fitness e endurance")
+                let distances = ["5k": "5km", "10k": "10km", "half": "21.0975km", "42k": "42.195km"]
+                reviewedGoal.targetDistance = objective == "personal" ? (distances[objectiveDistance] ?? customDistance.replacingOccurrences(of: ",", with: ".") + "km") : nil
+                reviewedGoal.targetTime = objective == "personal" && objectiveType == "target_time" ? targetTimeText : nil
+            }
+        }
+        movingForward = true
+        withAnimation(.easeOut(duration: 0.24)) { step += 1 }
     }
 
     private func returnToGuided() {
@@ -255,18 +199,24 @@ struct AssessmentView: View {
         step = previousStep < 2 ? previousStep : 2
     }
 
+    private var customDistanceIsValid: Bool {
+        guard let value = Double(customDistance.replacingOccurrences(of: ",", with: ".")) else { return false }
+        return value.isFinite && value > 0
+    }
+
+    private var targetTimeIsValid: Bool {
+        AssessmentGoalDraft(summary: "goal", targetTime: targetTimeText.isEmpty ? "invalid" : targetTimeText).isValid
+    }
+
     private var canContinue: Bool {
         switch currentStep {
         case 0: return !fitnessLevel.isEmpty
         case 2: return !objective.isEmpty
         case 3:
-            if objectiveDistance == "custom" || objectiveDistance == "ultra" {
-                guard let value = Double(customDistance.replacingOccurrences(of: ",", with: ".")) else { return false }
-                return value.isFinite && value > 0
-            }
+            if objectiveDistance == "custom" || objectiveDistance == "ultra" { return customDistanceIsValid }
             return !objectiveDistance.isEmpty
         case 4:
-            return !objectiveType.isEmpty && (objectiveType != "target_time" || AssessmentGoalDraft(summary: "goal", targetTime: targetTimeText.isEmpty ? "invalid" : targetTimeText).isValid)
+            return !objectiveType.isEmpty && (objectiveType != "target_time" || targetTimeIsValid)
         case 5: return !availableDays.isEmpty
         case 6: return reviewedGoal.isValid
         default: return true
@@ -277,8 +227,11 @@ struct AssessmentView: View {
 
     @MainActor
     private func submit() async {
+        guard !isSubmitting else { return }
         isSubmitting = true
         errorMessage = nil
+        buildProgress = 0
+        phase = .building
 
         let request = AssessmentSubmissionRequest(
             goal: reviewedGoal,
@@ -299,60 +252,171 @@ struct AssessmentView: View {
             termsAccepted: true
         )
 
+        // A checklist de "Montando seu plano" anda em paralelo ao envio (duração mínima ~3 s).
+        let checklist = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 600_000_000)
+            for item in 1...Self.buildSteps.count {
+                guard !Task.isCancelled else { return }
+                withAnimation(.easeOut(duration: 0.16)) { buildProgress = item }
+                try? await Task.sleep(nanoseconds: 700_000_000)
+            }
+        }
+
         do {
             try await APIClient.shared.submitAssessment(request)
-            onCompleted()
+            await checklist.value
+            OB.haptic(.success)
+            phase = .done
         } catch {
+            checklist.cancel()
+            OB.haptic(.error)
             errorMessage = error.localizedDescription
+            phase = .questions
         }
         isSubmitting = false
     }
 }
 
-// MARK: - Shared building blocks
+// MARK: - Montando o plano / Plano pronto
 
 private extension AssessmentView {
-    func obSectionLabel(_ text: String, optional: Bool = false) -> some View {
-        HStack(spacing: 4) {
-            Text(text.uppercased())
-                .font(AthlyTheme.Typography.label())
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                .kerning(1.2)
-            if optional {
-                Text("(opcional)")
-                    .font(AthlyTheme.Typography.body(8))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary.opacity(0.7))
+    static let buildSteps: [String] = [
+        String(localized: "Analisando seu nível e ritmo"),
+        String(localized: "Calculando zonas de ritmo"),
+        String(localized: "Distribuindo os treinos na semana"),
+    ]
+
+    var building: some View {
+        VStack(spacing: 0) {
+            BuildingRing()
+                .padding(.bottom, 24)
+            Text("Montando seu plano…")
+                .font(OB.font(24, .bold))
+                .padding(.bottom, 20)
+                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 12) {
+                ForEach(Array(Self.buildSteps.enumerated()), id: \.offset) { index, label in
+                    let isDone = index < buildProgress
+                    HStack(spacing: 12) {
+                        Image(systemName: "checkmark.circle")
+                            .font(.system(size: 19))
+                            .foregroundStyle(isDone ? OB.C.success : OB.C.text3)
+                        Text(label)
+                            .font(OB.font(16))
+                            .foregroundStyle(isDone ? OB.C.text : OB.C.text3)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityValue(isDone ? Text("Concluído") : Text(""))
+                }
             }
         }
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    var obDivider: some View {
-        Rectangle()
-            .fill(AthlyTheme.Color.borderDark)
-            .frame(height: 1)
-            .padding(.vertical, 10)
+    var doneTitle: Text {
+        let first = userName.split(separator: " ").first.map(String.init) ?? ""
+        return first.isEmpty ? Text("Plano pronto!") : Text("Plano pronto, \(first)!")
     }
 
-    func obInfoNotice(_ text: String) -> some View {
-        HStack(alignment: .top, spacing: 6) {
-            Text("ℹ")
-                .font(.system(size: 11))
-                .foregroundStyle(AthlyTheme.Color.primary)
-                .padding(.top, 1)
-            Text(text)
-                .font(AthlyTheme.Typography.body(10))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                .fixedSize(horizontal: false, vertical: true)
-                .lineSpacing(2)
+    var done: some View {
+        OBScaffold {
+            Color.clear.frame(height: 52)
+        } content: {
+            OBSuccessHeader(
+                title: doneTitle,
+                message: Text("Sua primeira semana está sendo gerada agora. Você pode mudar tudo depois no Perfil.")
+            )
+            .padding(.top, 32)
+
+            summary.padding(.top, 24)
+        } footer: {
+            OBPrimaryButton("Ver meu plano", action: onCompleted)
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 8)
-        .background(AthlyTheme.Color.surfaceDark)
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: AthlyTheme.Radius.small, style: .continuous)
-                .stroke(AthlyTheme.Color.borderDark, lineWidth: 1)
-        )
+    }
+
+    var summaryRows: [(String, String)] {
+        var rows: [(String, String)] = []
+        if let level = Self.levelItems.first(where: { $0.value == fitnessLevel }) {
+            rows.append((String(localized: "Nível"), level.name))
+        }
+        rows.append((String(localized: "Pace confortável"), "\(paceSeconds / 60):\(String(format: "%02d", paceSeconds % 60)) /km"))
+
+        let objectiveLabel: String
+        if useCustomGoal {
+            objectiveLabel = reviewedGoal.summary
+        } else {
+            objectiveLabel = objective == "fitness" ? String(localized: "Fitness e endurance") : String(localized: "Objetivo pessoal")
+        }
+        rows.append((String(localized: "Objetivo"), objectiveLabel))
+
+        if let distance = reviewedGoal.targetDistance, !distance.isEmpty {
+            rows.append((String(localized: "Distância"), Self.distanceLabel(distance)))
+        }
+        if useCustomGoal || objective == "personal" {
+            if let time = reviewedGoal.targetTime, !time.isEmpty {
+                rows.append((String(localized: "Tipo"), String(localized: "Tempo alvo · \(time)")))
+            } else {
+                rows.append((String(localized: "Tipo"), String(localized: "Workload pela IA")))
+            }
+        }
+        let days = Self.weekdays.filter { availableDays.contains($0.key) }.map(\.label).joined(separator: ", ")
+        rows.append((String(localized: "Dias"), days))
+        return rows
+    }
+
+    static func distanceLabel(_ raw: String) -> String {
+        let known = ["5km": "5K", "10km": "10K", "21.0975km": String(localized: "Meia maratona"), "42.195km": String(localized: "Maratona")]
+        if let label = known[raw.lowercased()] { return label }
+        let numeric = raw.lowercased().replacingOccurrences(of: "km", with: "").trimmingCharacters(in: .whitespaces)
+        guard let km = Double(numeric.replacingOccurrences(of: ",", with: ".")) else { return raw }
+        return km.formatted(.number.precision(.fractionLength(0...2))) + " km"
+    }
+
+    var summary: some View {
+        let rows = summaryRows
+        return VStack(spacing: 0) {
+            ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    Text(row.0)
+                        .font(OB.font(14))
+                        .foregroundStyle(OB.C.text2)
+                        .fixedSize()
+                    Text(row.1)
+                        .font(OB.font(14, .semibold))
+                        .multilineTextAlignment(.trailing)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+                .padding(.vertical, 12)
+                .accessibilityElement(children: .combine)
+                if index < rows.count - 1 {
+                    Rectangle().fill(OB.C.border).frame(height: 1)
+                }
+            }
+        }
+        .padding(.horizontal, 16)
+        .athlyCard()
+    }
+}
+
+private struct BuildingRing: View {
+    @State private var spinning = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack {
+            Circle().stroke(Color.white.opacity(0.08), lineWidth: 4)
+            Circle()
+                .trim(from: 0, to: 0.25)
+                .stroke(OB.C.primary, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                .rotationEffect(.degrees(spinning ? 360 : 0))
+        }
+        .frame(width: 72, height: 72)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.linear(duration: 0.9).repeatForever(autoreverses: false)) { spinning = true }
+        }
+        .accessibilityHidden(true)
     }
 }
 
@@ -373,32 +437,13 @@ private extension AssessmentView {
     ]
 
     var step4: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 8) {
             ForEach(Self.levelItems, id: \.value) { item in
-                let sel = fitnessLevel == item.value
-                Button { fitnessLevel = item.value } label: {
-                    HStack(spacing: 10) {
-                        Circle().fill(item.color).frame(width: 8, height: 8)
-                        Text(item.name)
-                            .font(AthlyTheme.Typography.semibold(13))
-                            .foregroundStyle(sel ? AthlyTheme.Color.primary : AthlyTheme.Color.textPrimary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        Text(item.desc)
-                            .font(AthlyTheme.Typography.body(10))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                    }
-                    .padding(.vertical, 9)
-                    .padding(.horizontal, 12)
-                    .background(sel ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.surfaceCard)
-                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                            .stroke(sel ? AthlyTheme.Color.primaryBorder : AthlyTheme.Color.borderMid, lineWidth: 1)
-                    )
+                OBOptionRow(title: item.name, detail: item.desc, selected: fitnessLevel == item.value) {
+                    Circle().fill(item.color).frame(width: 12, height: 12)
+                } action: {
+                    fitnessLevel = item.value
                 }
-                .buttonStyle(.plain)
             }
         }
     }
@@ -407,10 +452,6 @@ private extension AssessmentView {
 // MARK: - P5: Pace Confortável
 
 private extension AssessmentView {
-    var paceKmhLabel: String {
-        String(format: "≈ %.1f km/h", 3600.0 / Double(paceSeconds))
-    }
-
     // Faixa de minutos exibida no drum picker (3:00 a 15:59 /km cobre do elite ao caminhando).
     private static let paceMinuteRange = 3...15
 
@@ -429,69 +470,59 @@ private extension AssessmentView {
         )
     }
 
+    var paceLabel: String {
+        "\(paceSeconds / 60):\(String(format: "%02d", paceSeconds % 60))"
+    }
+
     var step5: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            // Drum picker card
-            VStack(spacing: 6) {
-                Text("PACE CONFORTÁVEL")
-                    .font(AthlyTheme.Typography.label())
-                    .foregroundStyle(AthlyTheme.Color.primary)
-                    .kerning(1.2)
-
-                HStack(spacing: 0) {
-                    Picker("Minutos", selection: paceMinutesBinding) {
-                        ForEach(Self.paceMinuteRange, id: \.self) { m in
-                            Text("\(m)")
-                                .font(AthlyTheme.Typography.mono(24))
-                                .foregroundStyle(AthlyTheme.Color.textPrimary)
-                                .tag(m)
-                        }
-                    }
-                    .pickerStyle(.wheel)
-                    .frame(width: 72)
-
-                    Text(":")
-                        .font(AthlyTheme.Typography.mono(24))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
-
-                    Picker("Segundos", selection: paceSecondsBinding) {
-                        ForEach(0..<60, id: \.self) { s in
-                            Text(String(format: "%02d", s))
-                                .font(AthlyTheme.Typography.mono(24))
-                                .foregroundStyle(AthlyTheme.Color.textPrimary)
-                                .tag(s)
-                        }
-                    }
-                    .pickerStyle(.wheel)
-                    .frame(width: 72)
-
-                    Text("min / km")
-                        .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
-                        .padding(.leading, 10)
-                }
-                .frame(height: 150)
-
-                Text(paceKmhLabel)
-                    .font(AthlyTheme.Typography.mono(14))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+        VStack(spacing: 0) {
+            VStack(spacing: 2) {
+                (Text(paceLabel)
+                    .font(OB.mono(44, .bold))
+                 + Text(" min / km")
+                    .font(OB.font(16, .semibold))
+                    .foregroundColor(OB.C.text2))
+                    .tracking(-0.5)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 20)
-            .padding(.horizontal, 16)
-            .background(AthlyTheme.Color.surfaceCard)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.xl, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.xl, style: .continuous)
-                    .stroke(AthlyTheme.Color.primaryBorder, lineWidth: 1)
-            )
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(Text("Pace confortável"))
+            .accessibilityValue(Text(verbatim: "\(paceLabel) min/km"))
+            .padding(.bottom, 12)
+
+            HStack(spacing: 8) {
+                paceWheel(selection: paceMinutesBinding, values: Array(Self.paceMinuteRange), label: Text("Minutos por quilômetro")) { "\($0)" }
+                Text(":")
+                    .font(OB.font(28, .bold))
+                    .foregroundStyle(OB.C.text2)
+                    .accessibilityHidden(true)
+                paceWheel(selection: paceSecondsBinding, values: Array(0..<60), label: Text("Segundos por quilômetro")) { String(format: "%02d", $0) }
+            }
 
             Text("Gire os cilindros para ajustar seu ritmo")
-                .font(AthlyTheme.Typography.body(10))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                .frame(maxWidth: .infinity, alignment: .center)
-                .padding(.top, 8)
+                .font(OB.font(12))
+                .foregroundStyle(OB.C.text2)
+                .padding(.top, 16)
         }
+        .frame(maxWidth: .infinity)
+    }
+
+    func paceWheel(selection: Binding<Int>, values: [Int], label: Text, width: CGFloat = 96, height: CGFloat = 176,
+                   format: @escaping (Int) -> String) -> some View {
+        Picker(selection: selection) {
+            ForEach(values, id: \.self) { value in
+                Text(format(value))
+                    .font(OB.mono(24))
+                    .foregroundStyle(OB.C.text)
+                    .tag(value)
+            }
+        } label: {
+            label
+        }
+        .pickerStyle(.wheel)
+        .frame(width: width, height: height)
+        .clipped()
     }
 }
 
@@ -504,21 +535,22 @@ private extension AssessmentView {
     }
 
     static let objectiveCards: [ObjectiveCard] = [
-        .init(icon: "target", iconColor: Color(hex: "#0EA5E9"),
+        .init(icon: "target", iconColor: Color(hex: "#38BDF8"),
               title: String(localized: "Objetivo pessoal"),
               subtitle: String(localized: "Definido por mim mesmo"),
-              value: "personal", iconBg: Color(hex: "#0EA5E9").opacity(0.10)),
-        .init(icon: "chart.line.uptrend.xyaxis", iconColor: Color(hex: "#10B981"),
+              value: "personal", iconBg: Color(hex: "#0EA5E9").opacity(0.12)),
+        .init(icon: "chart.line.uptrend.xyaxis", iconColor: Color(hex: "#34D399"),
               title: String(localized: "Melhorar fitness e endurance"),
               subtitle: String(localized: "Evoluir sem meta específica"),
-              value: "fitness",  iconBg: Color(hex: "#10B981").opacity(0.10)),
+              value: "fitness",  iconBg: Color(hex: "#10B981").opacity(0.12)),
     ]
 
     var step6: some View {
         VStack(spacing: 8) {
             ForEach(Self.objectiveCards, id: \.value) { card in
-                let isSel = objective == card.value
-                Button {
+                OBOptionRow(title: card.title, detail: card.subtitle, selected: objective == card.value) {
+                    OBIconTile(systemName: card.icon, color: card.iconColor, background: card.iconBg)
+                } action: {
                     withAnimation(.easeOut(duration: 0.2)) {
                         objective = card.value
                         if card.value == "fitness" {
@@ -527,41 +559,7 @@ private extension AssessmentView {
                             targetTimeText = ""
                         }
                     }
-                } label: {
-                    HStack(spacing: 12) {
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                .fill(card.iconBg)
-                                .frame(width: 44, height: 44)
-                            Image(systemName: card.icon)
-                                .font(.system(size: 19, weight: .semibold))
-                                .foregroundStyle(card.iconColor)
-                        }
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(card.title)
-                                .font(AthlyTheme.Typography.semibold(14))
-                                .foregroundStyle(isSel ? AthlyTheme.Color.primary : AthlyTheme.Color.textPrimary)
-                            Text(card.subtitle)
-                                .font(AthlyTheme.Typography.body(11))
-                                .foregroundStyle(AthlyTheme.Color.textSecondary)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        ZStack {
-                            Circle()
-                                .stroke(isSel ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: 2)
-                                .frame(width: 20, height: 20)
-                            if isSel { Circle().fill(AthlyTheme.Color.primary).frame(width: 20, height: 20) }
-                        }
-                    }
-                    .padding(14)
-                    .background(isSel ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.surfaceCard)
-                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                            .stroke(isSel ? AthlyTheme.Color.primaryBorder : AthlyTheme.Color.borderMid, lineWidth: 1)
-                    )
                 }
-                .buttonStyle(.plain)
             }
         }
     }
@@ -571,57 +569,59 @@ private extension AssessmentView {
 
 private extension AssessmentView {
     struct DistanceItem {
-        let icon: String; let label: String; let description: String; let value: String
+        let label: String; let description: String; let value: String
     }
 
     static let distanceItems: [DistanceItem] = [
-        .init(icon: "flag",       label: "5K",       description: String(localized: "5 quilômetros"),       value: "5k"),
-        .init(icon: "figure.run", label: "10K",      description: String(localized: "10 quilômetros"),      value: "10k"),
-        .init(icon: "rosette",    label: String(localized: "Meia"),     description: String(localized: "21 quilômetros"),      value: "half"),
-        .init(icon: "trophy",     label: String(localized: "Maratona"), description: String(localized: "42 quilômetros"),      value: "42k"),
-        .init(icon: "bolt.fill",  label: String(localized: "Ultra"),    description: String(localized: "Mais de 42 km"),       value: "ultra"),
-        .init(icon: "pencil", label: String(localized: "Outra distância"), description: String(localized: "Escolha quantos quilômetros"), value: "custom"),
+        .init(label: "5K",                              description: String(localized: "5 quilômetros"),  value: "5k"),
+        .init(label: "10K",                             description: String(localized: "10 quilômetros"), value: "10k"),
+        .init(label: String(localized: "Meia"),         description: String(localized: "21 quilômetros"), value: "half"),
+        .init(label: String(localized: "Maratona"),     description: String(localized: "42 quilômetros"), value: "42k"),
+        .init(label: String(localized: "Ultra"),        description: String(localized: "Mais de 42 km"),  value: "ultra"),
+        .init(label: String(localized: "Outra"),        description: String(localized: "Escolha quantos km"), value: "custom"),
     ]
 
     var stepDistancia: some View {
-        VStack(spacing: 12) {
-        LazyVGrid(
-            columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 2),
-            spacing: 10
-        ) {
-            ForEach(Self.distanceItems, id: \.value) { item in
-                let sel = objectiveDistance == item.value
-                Button { objectiveDistance = item.value } label: {
-                    VStack(spacing: 6) {
-                        Image(systemName: item.icon)
-                            .font(.system(size: 24, weight: .regular))
-                            .foregroundStyle(sel ? AthlyTheme.Color.primary : AthlyTheme.Color.textSecondary)
-                            .frame(height: 30)
-                        Text(item.label)
-                            .font(AthlyTheme.Typography.semibold(16))
-                            .foregroundStyle(sel ? AthlyTheme.Color.primary : AthlyTheme.Color.textPrimary)
-                        Text(item.description)
-                            .font(AthlyTheme.Typography.body(10))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
-                            .multilineTextAlignment(.center)
+        VStack(alignment: .leading, spacing: 16) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), spacing: 8) {
+                ForEach(Self.distanceItems, id: \.value) { item in
+                    let selected = objectiveDistance == item.value
+                    Button {
+                        withAnimation(.easeOut(duration: 0.2)) { objectiveDistance = item.value }
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item.label)
+                                .font(OB.font(22, .heavy))
+                                .tracking(-0.4)
+                                .foregroundStyle(OB.C.text)
+                            Text(item.description)
+                                .font(OB.font(14))
+                                .foregroundStyle(OB.C.text2)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                        .obChoice(selected: selected, minHeight: 84)
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 18)
-                    .background(sel ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.surfaceCard)
-                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                            .stroke(sel ? AthlyTheme.Color.primaryBorder : AthlyTheme.Color.borderMid, lineWidth: 1)
-                    )
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(selected ? .isSelected : [])
                 }
-                .buttonStyle(.plain)
             }
-        }
-        if objectiveDistance == "custom" || objectiveDistance == "ultra" {
-            TextField("Distância em km", text: $customDistance)
-                .keyboardType(.decimalPad)
-                .textFieldStyle(.roundedBorder)
-        }
+
+            if objectiveDistance == "custom" || objectiveDistance == "ultra" {
+                OBTextField(
+                    label: Text("Distância em km"),
+                    text: $customDistance,
+                    placeholder: String(localized: "Ex.: 15"),
+                    kind: .decimal,
+                    error: touchedInputs.contains(.distance) && !customDistanceIsValid
+                        ? String(localized: "Informe uma distância maior que 0 km.") : nil,
+                    suffix: Text("km"),
+                    focus: $focusedInput,
+                    field: .distance
+                )
+                .transition(.opacity)
+            }
         }
     }
 }
@@ -634,82 +634,130 @@ private extension AssessmentView {
     }
 
     static let objectiveTypeItems: [ObjectiveTypeItem] = [
-        .init(icon: "cpu", iconColor: Color(hex: "#7C3AED"),
+        .init(icon: "sparkles", iconColor: Color(hex: "#A78BFA"),
               title: String(localized: "Workload adaptado pela IA"),
               description: String(localized: "A IA define a carga com base na sua evolução"),
-              value: "workload", iconBg: Color(hex: "#7C3AED").opacity(0.10)),
-        .init(icon: "stopwatch", iconColor: Color(hex: "#F59E0B"),
+              value: "workload", iconBg: Color(hex: "#7C3AED").opacity(0.16)),
+        .init(icon: "stopwatch", iconColor: Color(hex: "#FBBF24"),
               title: String(localized: "Tempo alvo"),
               description: String(localized: "Defina um tempo e a IA cria um plano para você bater"),
-              value: "target_time", iconBg: Color(hex: "#F59E0B").opacity(0.10)),
+              value: "target_time", iconBg: Color(hex: "#F59E0B").opacity(0.14)),
     ]
 
     var stepTipo: some View {
-        VStack(spacing: 8) {
-            ForEach(Self.objectiveTypeItems, id: \.value) { item in
-                let isSel = objectiveType == item.value
-                VStack(spacing: 0) {
-                    Button { withAnimation(.easeOut(duration: 0.2)) { objectiveType = item.value } } label: {
-                        HStack(spacing: 12) {
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                    .fill(item.iconBg)
-                                    .frame(width: 44, height: 44)
-                                Image(systemName: item.icon)
-                                    .font(.system(size: 19, weight: .semibold))
-                                    .foregroundStyle(item.iconColor)
-                            }
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(item.title)
-                                    .font(AthlyTheme.Typography.semibold(13))
-                                    .foregroundStyle(isSel ? AthlyTheme.Color.primary : AthlyTheme.Color.textPrimary)
-                                Text(item.description)
-                                    .font(AthlyTheme.Typography.body(10))
-                                    .foregroundStyle(AthlyTheme.Color.textSecondary)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            ZStack {
-                                Circle()
-                                    .stroke(isSel ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: 2)
-                                    .frame(width: 20, height: 20)
-                                if isSel { Circle().fill(AthlyTheme.Color.primary).frame(width: 20, height: 20) }
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(spacing: 8) {
+                ForEach(Self.objectiveTypeItems, id: \.value) { item in
+                    OBOptionRow(title: item.title, detail: item.description, selected: objectiveType == item.value) {
+                        OBIconTile(systemName: item.icon, color: item.iconColor, background: item.iconBg)
+                    } action: {
+                        withAnimation(.easeOut(duration: 0.2)) {
+                            objectiveType = item.value
+                            if item.value == "target_time" {
+                                if targetTimeText.isEmpty { setTargetTime(seconds: suggestedTargetSeconds) }
+                            } else {
+                                targetTimeText = ""
                             }
                         }
-                        .padding(14)
-                    }
-                    .buttonStyle(.plain)
-
-                    if isSel && item.value == "target_time" {
-                        Rectangle()
-                            .fill(AthlyTheme.Color.borderDark)
-                            .frame(height: 1)
-                            .padding(.horizontal, 14)
-
-                        HStack(spacing: 8) {
-                            Text("Meta")
-                                .font(AthlyTheme.Typography.body(11))
-                                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                            TextField("47:30", text: $targetTimeText)
-                                .keyboardType(.numbersAndPunctuation)
-                                .font(AthlyTheme.Typography.mono(20))
-                                .foregroundStyle(AthlyTheme.Color.primary)
-                                .frame(maxWidth: .infinity)
-                            Text("min:seg")
-                                .font(AthlyTheme.Typography.body(11))
-                                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                        }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 12)
                     }
                 }
-                .background(isSel ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.surfaceCard)
-                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                        .stroke(isSel ? AthlyTheme.Color.primaryBorder : AthlyTheme.Color.borderMid, lineWidth: 1)
-                )
             }
+
+            if objectiveType == "target_time" {
+                targetTimePicker
+                    .transition(.opacity)
+            }
+        }
+    }
+
+    // MARK: Tempo alvo (cilindros h : mm : ss)
+
+    /// Sugestão inicial: distância escolhida × pace confortável, arredondada ao minuto.
+    var suggestedTargetSeconds: Int {
+        let km: Double
+        switch objectiveDistance {
+        case "5k": km = 5
+        case "10k": km = 10
+        case "half": km = 21.0975
+        case "42k": km = 42.195
+        default: km = Double(customDistance.replacingOccurrences(of: ",", with: ".")) ?? 10
+        }
+        let raw = Int((Double(paceSeconds) * km / 60).rounded()) * 60
+        return min(max(raw, 60), Self.maxTargetSeconds)
+    }
+
+    static let maxTargetSeconds = 23 * 3600 + 59 * 60 + 59
+
+    var targetTimeSeconds: Int {
+        let parts = targetTimeText.split(separator: ":").compactMap { Int($0) }
+        switch parts.count {
+        case 3: return parts[0] * 3600 + parts[1] * 60 + parts[2]
+        case 2: return parts[0] * 60 + parts[1]
+        default: return 0
+        }
+    }
+
+    func setTargetTime(seconds: Int) {
+        let h = seconds / 3600, m = seconds % 3600 / 60, s = seconds % 60
+        targetTimeText = h > 0 ? String(format: "%d:%02d:%02d", h, m, s) : String(format: "%d:%02d", m, s)
+    }
+
+    func targetComponent(_ unit: Int, modulo: Int) -> Binding<Int> {
+        Binding(
+            get: { targetTimeSeconds / unit % modulo },
+            set: { newValue in
+                let current = targetTimeSeconds / unit % modulo
+                setTargetTime(seconds: targetTimeSeconds + (newValue - current) * unit)
+            }
+        )
+    }
+
+    var targetTimePicker: some View {
+        VStack(spacing: 0) {
+            Text(verbatim: targetTimeText)
+                .font(OB.mono(40, .bold))
+                .foregroundStyle(OB.C.text)
+                .tracking(-0.5)
+                .accessibilityLabel(Text("Tempo alvo"))
+                .accessibilityValue(Text(verbatim: targetTimeText))
+                .padding(.bottom, 4)
+
+            HStack(spacing: 4) {
+                targetWheel(targetComponent(3600, modulo: 24), values: Array(0..<24), unit: "h",
+                            label: Text("Horas")) { "\($0)" }
+                colon
+                targetWheel(targetComponent(60, modulo: 60), values: Array(0..<60), unit: "min",
+                            label: Text("Minutos")) { String(format: "%02d", $0) }
+                colon
+                targetWheel(targetComponent(1, modulo: 60), values: Array(0..<60), unit: "s",
+                            label: Text("Segundos")) { String(format: "%02d", $0) }
+            }
+
+            if !targetTimeIsValid {
+                OBFieldError(message: String(localized: "Escolha um tempo maior que zero."))
+                    .padding(.top, 8)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 8)
+    }
+
+    private var colon: some View {
+        Text(":")
+            .font(OB.font(24, .bold))
+            .foregroundStyle(OB.C.text2)
+            .padding(.bottom, 22)
+            .accessibilityHidden(true)
+    }
+
+    private func targetWheel(_ selection: Binding<Int>, values: [Int], unit: String, label: Text,
+                             format: @escaping (Int) -> String) -> some View {
+        VStack(spacing: 4) {
+            paceWheel(selection: selection, values: values, label: label, width: 84, height: 140, format: format)
+            Text(verbatim: unit)
+                .font(OB.font(13, .semibold))
+                .foregroundStyle(OB.C.text2)
+                .accessibilityHidden(true)
         }
     }
 }
@@ -729,7 +777,7 @@ private extension AssessmentView {
     ]
 
     var stepDays: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
                 ForEach(Self.weekdays, id: \.key) { day in
                     dayToggle(key: day.key, label: day.label)
@@ -737,38 +785,49 @@ private extension AssessmentView {
             }
 
             Text("Selecione ao menos um dia — você pode ajustar depois no perfil.")
-                .font(AthlyTheme.Typography.body(10))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                .frame(maxWidth: .infinity, alignment: .center)
+                .font(OB.font(12))
+                .foregroundStyle(OB.C.text2)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 16)
+
+            if !availableDays.isEmpty {
+                Text(availableDays.count == 1
+                     ? String(localized: "1 dia por semana")
+                     : String(localized: "\(availableDays.count) dias por semana"))
+                    .font(OB.font(12))
+                    .foregroundStyle(OB.C.success)
+                    .padding(.top, 6)
+            }
         }
     }
 
     func dayToggle(key: String, label: String) -> some View {
-        let sel = availableDays.contains(key)
+        let selected = availableDays.contains(key)
         return Button {
             withAnimation(.easeInOut(duration: 0.15)) {
-                if sel { availableDays.remove(key) } else { availableDays.insert(key) }
+                if selected { availableDays.remove(key) } else { availableDays.insert(key) }
             }
         } label: {
             Text(label)
-                .font(AthlyTheme.Typography.semibold(13))
-                .foregroundStyle(sel ? .white : AthlyTheme.Color.textSecondary)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 12)
-                .background(sel ? AnyShapeStyle(AthlyTheme.Gradient.brand) : AnyShapeStyle(AthlyTheme.Color.surfaceCard))
-                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                        .stroke(sel ? Color.clear : AthlyTheme.Color.borderMid, lineWidth: 1)
-                )
+                .font(OB.font(14, .bold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .foregroundStyle(OB.C.text)
+                .obChoice(selected: selected, minHeight: 64)
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 
+// MARK: - Revisão do objetivo
 
 private struct GoalDraftFields: View {
     @Binding var draft: AssessmentGoalDraft
+    @FocusState private var focused: Field?
+
+    private enum Field: Hashable { case summary, distance, time, eventName }
+
     private func optional(_ key: WritableKeyPath<AssessmentGoalDraft, String?>) -> Binding<String> {
         Binding(get: { draft[keyPath: key] ?? "" }, set: { draft[keyPath: key] = $0.isEmpty ? nil : $0 })
     }
@@ -777,19 +836,44 @@ private struct GoalDraftFields: View {
         f.locale = Locale(identifier: "en_US_POSIX"); f.timeZone = TimeZone(secondsFromGMT: 0)
         f.dateFormat = "yyyy-MM-dd"; return f
     }()
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("Descrição do objetivo")
-            TextField("Seu objetivo", text: $draft.summary, axis: .vertical)
-                .onChange(of: draft.summary) { value in draft.summary = String(value.prefix(500)) }
-            Text("Distância em km (opcional)")
-            TextField("Ex.: 4 ou 30", text: Binding(
-                get: { (draft.targetDistance ?? "").replacingOccurrences(of: "km", with: "") },
-                set: { draft.targetDistance = $0.isEmpty ? nil : $0.replacingOccurrences(of: ",", with: ".") + "km" }
-            )).keyboardType(.decimalPad)
-            Text("Tempo alvo (opcional)")
-            TextField("MM:SS ou HH:MM:SS", text: optional(\.targetTime)).keyboardType(.numbersAndPunctuation)
-            Toggle("Tenho uma prova marcada", isOn: Binding(
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 6) {
+                label(Text("Descrição do objetivo"))
+                TextField("", text: $draft.summary, prompt: Text("Seu objetivo").foregroundColor(OB.C.text3), axis: .vertical)
+                    .lineLimit(3...6)
+                    .font(OB.font(16))
+                    .focused($focused, equals: .summary)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 14)
+                    .obControl(focused: focused == .summary)
+                    .onChange(of: draft.summary) { value in draft.summary = String(value.prefix(500)) }
+            }
+
+            OBTextField(
+                label: Text("Distância em km ") + Text("(opcional)").foregroundColor(OB.C.text2).fontWeight(.medium),
+                text: Binding(
+                    get: { (draft.targetDistance ?? "").replacingOccurrences(of: "km", with: "") },
+                    set: { draft.targetDistance = $0.isEmpty ? nil : $0.replacingOccurrences(of: ",", with: ".") + "km" }
+                ),
+                placeholder: String(localized: "Ex.: 4 ou 30"),
+                kind: .decimal,
+                suffix: Text("km"),
+                focus: $focused,
+                field: .distance
+            )
+
+            OBTextField(
+                label: Text("Tempo alvo ") + Text("(opcional)").foregroundColor(OB.C.text2).fontWeight(.medium),
+                text: optional(\.targetTime),
+                placeholder: String(localized: "MM:SS ou HH:MM:SS"),
+                kind: .numbersAndPunctuation,
+                focus: $focused,
+                field: .time
+            )
+
+            Toggle(isOn: Binding(
                 get: { draft.eventDate != nil },
                 set: { enabled in
                     if enabled {
@@ -799,22 +883,52 @@ private struct GoalDraftFields: View {
                         draft.eventDate = Self.dateFormatter.string(from: utc.date(from: parts)!)
                     } else { draft.eventDate = nil; draft.eventName = nil }
                 }
-            ))
-            if draft.eventDate != nil {
-                DatePicker("Data da prova", selection: Binding(
-                    get: { Self.dateFormatter.date(from: draft.eventDate ?? "") ?? Date() },
-                    set: { draft.eventDate = Self.dateFormatter.string(from: $0) }
-                ), displayedComponents: .date)
-                .environment(\.timeZone, TimeZone(secondsFromGMT: 0)!)
-                TextField("Nome da prova (opcional)", text: optional(\.eventName))
-                    .onChange(of: draft.eventName) { value in draft.eventName = value.map { String($0.prefix(200)) } }
+            )) {
+                Text("Tenho uma prova marcada").font(OB.font(16, .semibold))
             }
-            if !draft.isValid { Text("Confira a descrição, a distância e o formato do tempo.").foregroundStyle(.red) }
+            .tint(OB.C.primary)
+            .padding(.horizontal, 16)
+            .frame(minHeight: 52)
+            .obControl()
+
+            if draft.eventDate != nil {
+                HStack {
+                    Text("Data da prova").font(OB.font(16))
+                    Spacer()
+                    DatePicker("", selection: Binding(
+                        get: { Self.dateFormatter.date(from: draft.eventDate ?? "") ?? Date() },
+                        set: { draft.eventDate = Self.dateFormatter.string(from: $0) }
+                    ), displayedComponents: .date)
+                    .labelsHidden()
+                    .tint(OB.C.primary)
+                    .environment(\.timeZone, TimeZone(secondsFromGMT: 0)!)
+                }
+                .padding(.horizontal, 16)
+                .frame(minHeight: 52)
+                .obControl()
+
+                OBTextField(
+                    label: Text("Nome da prova ") + Text("(opcional)").foregroundColor(OB.C.text2).fontWeight(.medium),
+                    text: optional(\.eventName),
+                    focus: $focused,
+                    field: .eventName
+                )
+                .onChange(of: draft.eventName) { value in draft.eventName = value.map { String($0.prefix(200)) } }
+            }
+
+            if !draft.isValid {
+                OBFieldError(message: String(localized: "Confira a descrição, a distância e o formato do tempo."))
+            }
         }
-        .textFieldStyle(.roundedBorder)
-        .foregroundStyle(AthlyTheme.Color.textPrimary)
+        .foregroundStyle(OB.C.text)
+    }
+
+    private func label(_ text: Text) -> some View {
+        text.font(OB.font(14, .semibold)).foregroundStyle(OB.C.text)
     }
 }
+
+// MARK: - Objetivo escrito (interpretado pela IA)
 
 private struct CustomGoalEditor: View {
     @Binding var draft: AssessmentGoalDraft
@@ -827,36 +941,87 @@ private struct CustomGoalEditor: View {
     @State private var interpreted = false
     @State private var loading = false
     @State private var errorMessage: String?
+    @FocusState private var editorFocused: Bool
+
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("Escreva o que você quer alcançar correndo")
-                    Text("Ex.: Quero correr 4 km sem parar ou completar uma prova de 30 km.")
-                        .font(.footnote)
-                    TextEditor(text: $text).frame(minHeight: 110).disabled(loading)
-                        .onChange(of: text) { value in
-                            text = String(value.prefix(500))
-                            if draft.rawText != text { draft.rawText = text; interpreted = false }
+            OBScaffold {
+                HStack {
+                    Spacer()
+                    Button("Fechar") { dismiss() }
+                        .font(OB.font(16, .medium))
+                        .foregroundStyle(OB.C.primaryInk)
+                        .frame(minHeight: 44)
+                }
+                .padding(.horizontal, 16)
+                .frame(minHeight: 52)
+            } content: {
+                OBHeader(
+                    title: Text("Meu objetivo"),
+                    subtitle: Text("Escreva o que você quer alcançar correndo")
+                )
+
+                VStack(alignment: .leading, spacing: 6) {
+                    ZStack(alignment: .topLeading) {
+                        if text.isEmpty {
+                            Text("Ex.: Quero correr 4 km sem parar ou completar uma prova de 30 km.")
+                                .font(OB.font(16))
+                                .foregroundStyle(OB.C.text3)
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 12)
+                                .allowsHitTesting(false)
                         }
-                    Text("\(text.count)/500").font(.caption)
-                    Button("Interpretar objetivo") { Task { await interpret() } }
-                        .disabled(loading || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    if loading { ProgressView() }
-                    if let errorMessage { Text(errorMessage).foregroundStyle(.red) }
-                    ForEach(Array(warnings.enumerated()), id: \.offset) { _, warning in Text(warning).font(.footnote) }
-                    if interpreted {
-                        GoalDraftFields(draft: $draft)
-                        Button("Usar este objetivo", action: onUse).disabled(!draft.isValid || loading)
+                        TextEditor(text: $text)
+                            .font(OB.font(16))
+                            .scrollContentBackground(.hidden)
+                            .focused($editorFocused)
+                            .padding(.horizontal, 11)
+                            .padding(.vertical, 4)
+                            .disabled(loading)
+                            .onChange(of: text) { value in
+                                text = String(value.prefix(500))
+                                if draft.rawText != text { draft.rawText = text; interpreted = false }
+                            }
                     }
-                    Button("Continuar pelo guiado") { onGuided(); dismiss() }
-                }.padding()
+                    .frame(minHeight: 112)
+                    .obControl(focused: editorFocused)
+
+                    Text("\(text.count)/500")
+                        .font(OB.font(12).monospacedDigit())
+                        .foregroundStyle(OB.C.text2)
+                }
+
+                OBPrimaryButton("Interpretar objetivo", isLoading: loading, kind: interpreted ? .secondary : .primary) {
+                    editorFocused = false
+                    Task { await interpret() }
+                }
+                .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .padding(.top, 16)
+
+                if let errorMessage {
+                    OBBanner(message: errorMessage).padding(.top, 16)
+                }
+                ForEach(Array(warnings.enumerated()), id: \.offset) { _, warning in
+                    Label(warning, systemImage: "info.circle")
+                        .font(OB.font(12))
+                        .foregroundStyle(OB.C.text2)
+                        .padding(.top, 8)
+                }
+                if interpreted {
+                    GoalDraftFields(draft: $draft).padding(.top, 24)
+                }
+            } footer: {
+                if interpreted {
+                    OBPrimaryButton("Usar este objetivo", action: onUse)
+                        .disabled(!draft.isValid || loading)
+                }
+                OBLinkButton("Continuar pelo guiado") { onGuided(); dismiss() }
+                    .frame(maxWidth: .infinity)
             }
-            .navigationTitle("Meu objetivo")
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Fechar") { dismiss() } } }
             .onAppear { text = draft.rawText ?? ""; interpreted = draft.isValid && interpretedText == text }
         }
     }
+
     @MainActor private func interpret() async {
         loading = true; errorMessage = nil
         defer { loading = false }

@@ -34,7 +34,7 @@ struct HeartRateZonesCard: View {
                         Text("A FC máxima usada nas zonas foi estimada pela sua idade.")
                             .font(.footnote)
                     }
-                    .foregroundStyle(AthlyTheme.Color.warning)
+                    .foregroundStyle(AthlyTheme.Color.warn)
                     .fixedSize(horizontal: false, vertical: true)
                 }
                 if result.status == "available" {
@@ -79,10 +79,10 @@ struct HeartRateZonesCard: View {
             ObservedHeartRatePeakView(savedMaximum: model.zones?.maxHeartRate?.source == "manual" ? model.zones?.maxHeartRate?.bpm : nil) { editProfile($0) }.id(peakRefreshID)
 
             if let message = model.syncMessage {
-                Text(message).font(.footnote).foregroundStyle(AthlyTheme.Color.textSecondary)
+                Text(message).font(.footnote).foregroundStyle(AthlyTheme.Color.text2)
             }
             if let message = model.errorMessage {
-                Text(message).font(.footnote).foregroundStyle(AthlyTheme.Color.error)
+                Text(message).font(.footnote).foregroundStyle(AthlyTheme.Color.dangerInk)
                 Button { Task { await model.refresh() } } label: {
                     Label("Tentar novamente", systemImage: "arrow.clockwise")
                         .fixedSize(horizontal: false, vertical: true)
@@ -119,7 +119,7 @@ struct HeartRateZonesCard: View {
             }
             .multilineTextAlignment(.center)
         }
-        .foregroundStyle(AthlyTheme.Color.textPrimary)
+        .foregroundStyle(AthlyTheme.Color.text1)
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .athlySurface()
@@ -149,7 +149,7 @@ struct HeartRateZonesCard: View {
             }
         }
         .font(.footnote)
-        .foregroundStyle(AthlyTheme.Color.textSecondary)
+        .foregroundStyle(AthlyTheme.Color.text2)
         .accessibilityElement(children: .combine)
     }
 }
@@ -167,7 +167,7 @@ struct HeartRateSettingsView: View {
             HeartRateZonesCard(model: model) { suggestedMaximum = $0; showEditProfile = true }
                 .padding()
         }
-        .background(AthlyTheme.Color.backgroundDark)
+        .background(AthlyTheme.Color.bg)
         .navigationTitle("Frequência cardíaca")
         .navigationBarTitleDisplayMode(.inline)
         .task {
@@ -211,11 +211,11 @@ struct ObservedHeartRatePeakView: View {
         VStack(alignment: .leading, spacing: 14) {
             Label("Maior FC observada nos últimos 90 dias", systemImage: "waveform.path.ecg")
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
             if let peak = model.peak {
                 Text("\(peak.bpm) bpm")
                     .font(.title2.weight(.bold).monospacedDigit())
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(peak.measuredAt, format: .dateTime.day().month().year())
                     Text(peak.sourceName)
@@ -246,7 +246,7 @@ struct ObservedHeartRatePeakView: View {
             Button { requestAuthorization = true; refreshID = UUID() } label: {
                 HStack(spacing: 10) {
                     if model.isLoading {
-                        ProgressView().tint(AthlyTheme.Color.textSecondary)
+                        ProgressView().tint(AthlyTheme.Color.text2)
                             .accessibilityHidden(true)
                     } else {
                         Image(systemName: "arrow.clockwise")
@@ -261,13 +261,13 @@ struct ObservedHeartRatePeakView: View {
             .multilineTextAlignment(.center)
         }
         .font(.footnote)
-        .foregroundStyle(AthlyTheme.Color.textSecondary)
+        .foregroundStyle(AthlyTheme.Color.text2)
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(AthlyTheme.Color.backgroundAlt)
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
+        .background(AthlyTheme.Color.bgAlt)
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
                 .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
         }
         .task(id: refreshID) {
@@ -333,7 +333,7 @@ struct WorkoutHeartRateSuggestionCard: View {
                 .disabled(isLoading)
             }
             if isLoading { ProgressView() }
-            if let message { Text(message).foregroundStyle(AthlyTheme.Color.error) }
+            if let message { Text(message).foregroundStyle(AthlyTheme.Color.dangerInk) }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)

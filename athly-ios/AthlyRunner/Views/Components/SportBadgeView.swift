@@ -16,7 +16,7 @@ struct SportBadgeView: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 4)
-        .background(AthlyTheme.Color.glassBackground)
+        .background(AthlyTheme.Color.primarySoft)
         .foregroundStyle(AthlyTheme.Color.primary)
         .clipShape(Capsule())
         .overlay(

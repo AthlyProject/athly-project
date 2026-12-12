@@ -14,7 +14,7 @@ struct GarminConnectView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
             RadialGradient(
@@ -28,7 +28,7 @@ struct GarminConnectView: View {
                 VStack(spacing: 6) {
                     Text("Leve os treinos da Athly para o seu Garmin. Corra com o app Athly no relógio: ele mostra o pace de cada tiro, grava a corrida e envia a rota e o resultado de cada passo de volta para a Athly.")
                         .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 2)
@@ -55,14 +55,14 @@ struct GarminConnectView: View {
                     if let error = viewModel.errorMessage {
                         Text(error)
                             .font(AthlyTheme.Typography.body(11))
-                            .foregroundStyle(AthlyTheme.Color.error)
+                            .foregroundStyle(AthlyTheme.Color.dangerInk)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.horizontal, 2)
                     }
 
                     Text("Os treinos dos próximos 7 dias sincronizam sempre que você abre o app Athly no relógio. No iPhone, mantenha o Garmin Connect aberto durante a sincronização.")
                         .font(AthlyTheme.Typography.body(11))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 2)
@@ -70,12 +70,12 @@ struct GarminConnectView: View {
 
                     Text("Depois de salvar a corrida no app Athly do relógio (com o celular por perto), ela aparece aqui para você confirmar o treino.")
                         .font(AthlyTheme.Typography.body(11))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 2)
                 }
-                .padding(AthlyTheme.Spacing.sm)
+                .padding(AthlyTheme.Space.s4)
             }
             .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.interactively)
@@ -137,11 +137,11 @@ struct GarminConnectView: View {
                 } label: {
                     Text("Desconectar")
                         .font(AthlyTheme.Typography.semibold(11))
-                        .foregroundStyle(AthlyTheme.Color.error)
+                        .foregroundStyle(AthlyTheme.Color.dangerInk)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
                         .overlay(
-                            Capsule().stroke(AthlyTheme.Color.error.opacity(0.35), lineWidth: 1)
+                            Capsule().stroke(AthlyTheme.Color.danger.opacity(0.35), lineWidth: 1)
                         )
                 }
                 .buttonStyle(.plain)
@@ -160,7 +160,7 @@ struct GarminConnectView: View {
                     Link(destination: storeURL) {
                         Image(systemName: "arrow.up.right")
                             .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(AthlyTheme.Color.textTertiary)
+                            .foregroundStyle(AthlyTheme.Color.text3)
                     }
                     .accessibilityLabel(Text("Abrir na Connect IQ Store"))
                 }
@@ -210,12 +210,12 @@ struct GarminConnectView: View {
             TextField(
                 "",
                 text: Binding(get: { viewModel.code }, set: { viewModel.updateCode($0) }),
-                prompt: Text(verbatim: "00000000").foregroundColor(AthlyTheme.Color.textTertiary)
+                prompt: Text(verbatim: "00000000").foregroundColor(AthlyTheme.Color.text3)
             )
             .font(AthlyTheme.Typography.mono(22))
             .kerning(4)
             .multilineTextAlignment(.center)
-            .foregroundStyle(AthlyTheme.Color.textPrimary)
+            .foregroundStyle(AthlyTheme.Color.text1)
             .keyboardType(.numberPad)
             .textContentType(.oneTimeCode)
             .focused($codeFocused)
@@ -224,7 +224,7 @@ struct GarminConnectView: View {
             .accessibilityLabel(Text("Código do relógio"))
 
             AthlyWideButton(
-                background: AnyShapeStyle(AthlyTheme.Gradient.brand),
+                background: AnyShapeStyle(AthlyTheme.Gradient.grad),
                 border: .clear,
                 foreground: .white,
                 action: {
@@ -251,7 +251,7 @@ struct GarminConnectView: View {
 
     private func statusLine(for device: ConnectIqDevice) -> (text: String, color: Color) {
         guard device.isActive else {
-            return (String(localized: "Aguardando o relógio…"), AthlyTheme.Color.warning)
+            return (String(localized: "Aguardando o relógio…"), AthlyTheme.Color.warn)
         }
         if device.isDataField {
             guard let lastSeen = device.lastSeenDate else {
@@ -263,10 +263,10 @@ struct GarminConnectView: View {
             return ("● " + String(localized: "Conectado · último contato \(relative)"), AthlyTheme.Color.success)
         }
         if device.lastSync?.storageFull == true {
-            return (String(localized: "Memória de treinos cheia no relógio"), AthlyTheme.Color.warning)
+            return (String(localized: "Memória de treinos cheia no relógio"), AthlyTheme.Color.warn)
         }
         if let failed = device.lastSync?.failed, failed > 0 {
-            return (String(localized: "Alguns treinos não baixaram na última sincronização"), AthlyTheme.Color.warning)
+            return (String(localized: "Alguns treinos não baixaram na última sincronização"), AthlyTheme.Color.warn)
         }
         guard let lastSync = device.lastSyncDate else {
             return ("● " + String(localized: "Conectado · ainda não sincronizou"), AthlyTheme.Color.success)

@@ -13,48 +13,8 @@
   font-display: swap;
 }
 
-/* Athly Design System v2 tokens (design-system/athly-design-system.html), verbatim. */
-:root {
-  --bg:           #060810;
-  --bg-alt:       #0B0F1C;
-  --surface:      #0F1624;
-  --card:         #141E30;
-  --card-2:       #1A2540;
-
-  --primary:      #0EA5E9;
-  --primary-soft: rgba(14,165,233,0.10);
-  --primary-b:    rgba(14,165,233,0.22);
-  --primary-glow: rgba(14,165,233,0.18);
-
-  --violet:       #7C3AED;
-  --violet-soft:  rgba(124,58,237,0.10);
-  --violet-b:     rgba(124,58,237,0.20);
-
-  --pink:         #EC4899;
-
-  --text-1:  #EEF2FF;
-  --text-2:  #94A3B8;
-  --text-3:  #4B5563;
-
-  --border:     rgba(255,255,255,0.06);
-  --border-mid: rgba(255,255,255,0.10);
-
-  --success: #10B981;
-  --warn:    #F59E0B;
-  --danger:  #EF4444;
-
-  --grad: linear-gradient(135deg,#0EA5E9,#7C3AED);
-  --grad-soft: linear-gradient(135deg,rgba(14,165,233,0.07),rgba(124,58,237,0.04));
-
-  --font: 'Space Grotesk', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, monospace;
-
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 20px;
-  --r-xl: 28px;
-  --r-pill: 9999px;
-}
+/* Design-system tokens (--bg, --primary, --r-md, ...) come from ds-tokens.css, generated from
+   design-system/tokens.json. This file only maps them onto the engine contract. */
 
 /* Engine contract names, mapped onto the design system. */
 :root {

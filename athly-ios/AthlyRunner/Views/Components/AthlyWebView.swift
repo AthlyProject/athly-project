@@ -13,7 +13,7 @@ struct AthlyWebView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
             if !loadFailed {
@@ -38,19 +38,19 @@ struct AthlyWebView: View {
     }
 
     private var errorView: some View {
-        VStack(spacing: AthlyTheme.Spacing.sm) {
+        VStack(spacing: AthlyTheme.Space.s4) {
             Image(systemName: "wifi.slash")
                 .font(.system(size: 40))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
 
             Text("Não foi possível carregar o conteúdo")
                 .font(AthlyTheme.Typography.semibold(17))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .multilineTextAlignment(.center)
 
             Text("Verifique sua conexão com a internet e tente novamente.")
                 .font(AthlyTheme.Typography.body(14))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .multilineTextAlignment(.center)
 
             Button("Tentar novamente") {
@@ -62,7 +62,7 @@ struct AthlyWebView: View {
             .frame(maxWidth: 240)
             .padding(.top, 4)
         }
-        .padding(AthlyTheme.Spacing.lg)
+        .padding(AthlyTheme.Space.s6)
     }
 }
 

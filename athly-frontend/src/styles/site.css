@@ -33,11 +33,10 @@ html.is-scrolled .header { border-bottom-color: var(--border-mid); background-co
 
 /* ---------- buttons (DS: primary = gradient + glow; secondary = soft fill + border) ---------- */
 .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: var(--r-md); font-family: var(--font); font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; border: 0; cursor: pointer; transition: box-shadow 140ms ease, translate 140ms ease; }
-/* The DS gradient under a 22% --bg veil: white label reaches 4.7:1 (AA) at the gradient's lightest point. */
-.btn--primary { background: linear-gradient(rgba(6,8,16,.22), rgba(6,8,16,.22)), var(--grad); color: #fff; box-shadow: 0 0 16px var(--primary-glow); }
-@media (hover: hover) { .btn--primary:hover { box-shadow: 0 0 28px rgba(14,165,233,.35); translate: 0 -1px; } }
-.btn--primary:focus-visible { box-shadow: 0 0 28px rgba(14,165,233,.35); }
-.btn--primary:active { translate: 0 0; box-shadow: 0 0 10px var(--primary-glow); }
+/* The DS gradient under the --grad-veil (28% --bg): white label reaches 4.8:1 (AA) at the gradient's lightest point. */
+.btn--primary { background: linear-gradient(var(--grad-veil), var(--grad-veil)), var(--grad); color: #fff; }
+@media (hover: hover) { .btn--primary:hover { background: linear-gradient(var(--grad-veil), var(--grad-veil)), var(--grad); translate: 0 -1px; } }
+.btn--primary:active { translate: 0 0; scale: .98; }
 .btn--secondary { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-b); }
 @media (hover: hover) { .btn--secondary:hover { background: rgba(14,165,233,.16); translate: 0 -1px; } }
 .btn--lg { min-height: 52px; padding: 14px 28px; font-size: 16px; border-radius: var(--r-lg); }
@@ -50,7 +49,7 @@ html.is-scrolled .header { border-bottom-color: var(--border-mid); background-co
 @media (hover: hover) { .link:hover { background-size: 100% 2px; color: #38bdf8; } }
 
 /* ---------- cards & badges (DS) ---------- */
-.card { background-color: var(--card); background-image: var(--grad-soft); border: 1px solid var(--primary-b); border-radius: var(--r-lg); padding: 22px; }
+.card { background-color: var(--surface); border: 1px solid var(--border-mid); border-radius: var(--r-lg); padding: 22px; }
 .card--insight { border-color: rgba(14,165,233,.30); background-image: linear-gradient(135deg,rgba(14,165,233,.09),rgba(0,0,0,0),rgba(124,58,237,.06)); box-shadow: 0 0 28px rgba(14,165,233,.12); }
 .card--plain { background-image: none; border-color: var(--border); }
 .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: var(--r-pill); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; }
@@ -132,7 +131,7 @@ html.is-scrolled .header { border-bottom-color: var(--border-mid); background-co
 
 /* week as DS workout cards */
 .wk { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.wk-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background-color: var(--card); background-image: var(--grad-soft); border: 1px solid var(--primary-b); border-radius: 13px; }
+.wk-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background-color: var(--surface); border: 1px solid var(--border-mid); border-radius: var(--r-md); }
 .wk-card.is-rest { background-image: none; border-color: var(--border); }
 .wk-day { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center; background: var(--primary-soft); border: 1px solid var(--primary-b); font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--primary); }
 .wk-card.is-rest .wk-day { background: rgba(255,255,255,.03); border-color: var(--border); color: var(--text-2); }

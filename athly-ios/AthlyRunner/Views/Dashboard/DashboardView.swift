@@ -18,7 +18,7 @@ struct DashboardView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                AthlyTheme.Color.backgroundDark
+                AthlyTheme.Color.bg
                     .ignoresSafeArea()
 
                 // Ambient glows (tokens v2)
@@ -30,7 +30,7 @@ struct DashboardView: View {
                 .ignoresSafeArea()
 
                 RadialGradient(
-                    colors: [AthlyTheme.Color.secondary.opacity(0.09), .clear],
+                    colors: [AthlyTheme.Color.violet.opacity(0.09), .clear],
                     center: .init(x: 1.0, y: 1.0),
                     startRadius: 0, endRadius: 200
                 )
@@ -69,7 +69,7 @@ struct DashboardView: View {
                                 achievements: planVM.achievementCount
                             )
                         }
-                        .padding(AthlyTheme.Spacing.sm)
+                        .padding(AthlyTheme.Space.s4)
                     }
                     .athlyTabBarContentClearance()
                     .scrollContentBackground(.hidden)
@@ -107,19 +107,18 @@ struct DashboardView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(todayLongDate)
                     .font(AthlyTheme.Typography.body(11))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
                 Text("\(greetingPrefix), \(firstName)")
                     .font(AthlyTheme.Typography.heading(21))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
             }
             Spacer()
             Text(initials)
                 .font(AthlyTheme.Typography.semibold(13))
                 .foregroundStyle(.white)
                 .frame(width: 38, height: 38)
-                .background(AthlyTheme.Gradient.brand)
+                .background(AthlyTheme.Gradient.grad)
                 .clipShape(Circle())
-                .shadow(color: AthlyTheme.Color.primaryGlow, radius: 8)
         }
         .padding(.vertical, 4)
     }
@@ -170,7 +169,7 @@ struct DashboardView: View {
             .padding(.horizontal, 9)
             .padding(.vertical, 3)
             .background(AthlyTheme.Color.primarySoft)
-            .overlay(Capsule().stroke(AthlyTheme.Color.primaryBorder, lineWidth: 1))
+            .overlay(Capsule().stroke(AthlyTheme.Color.primaryB, lineWidth: 1))
             .clipShape(Capsule())
             .padding(.bottom, 10)
 
@@ -186,7 +185,7 @@ struct DashboardView: View {
             } label: {
                 Text(workout.title)
                     .font(AthlyTheme.Typography.heading(16))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -208,7 +207,7 @@ struct DashboardView: View {
                 todayStat(
                     value: workout.intensity.map { String(Int($0)) } ?? "—",
                     label: "intensidade",
-                    color: workout.intensity.map(intensityColor) ?? AthlyTheme.Color.textPrimary
+                    color: workout.intensity.map(intensityColor) ?? AthlyTheme.Color.text1
                 )
             }
             .padding(.bottom, 12)
@@ -225,10 +224,10 @@ struct DashboardView: View {
                 .frame(height: 40)
                 .background(AthlyTheme.Color.success.opacity(0.10))
                 .overlay(
-                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
+                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
                         .stroke(AthlyTheme.Color.success.opacity(0.22), lineWidth: 1)
                 )
-                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
             } else {
                 Button {
                     startWorkout(workout)
@@ -242,29 +241,17 @@ struct DashboardView: View {
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                     .frame(height: 40)
-                    .background(AthlyTheme.Gradient.brand)
-                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                    .shadow(color: AthlyTheme.Color.primaryGlow, radius: 10)
+                    .background(AthlyTheme.Gradient.grad)
+                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
                 }
                 .buttonStyle(.plain)
             }
         }
         .padding(14)
-        .background(
-            ZStack {
-                AthlyTheme.Color.surfaceCard
-                AthlyTheme.Gradient.soft
-            }
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(AthlyTheme.Color.primaryBorder, lineWidth: 1)
-        )
-        .shadow(color: AthlyTheme.Color.primary.opacity(0.10), radius: 16, y: 4)
+        .athlyCard()
     }
 
-    private func todayStat(value: String, label: LocalizedStringKey, color: Color = AthlyTheme.Color.textPrimary) -> some View {
+    private func todayStat(value: String, label: LocalizedStringKey, color: Color = AthlyTheme.Color.text1) -> some View {
         VStack(spacing: 1) {
             Text(value)
                 .font(AthlyTheme.Typography.mono(16))
@@ -273,7 +260,7 @@ struct DashboardView: View {
                 .font(AthlyTheme.Typography.label())
                 .textCase(.uppercase)
                 .kerning(0.5)
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)
     }
@@ -293,14 +280,14 @@ struct DashboardView: View {
             HStack(spacing: 12) {
                 Image(systemName: "moon.zzz.fill")
                     .font(.system(size: 26))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Dia de descanso")
                         .font(AthlyTheme.Typography.semibold(16))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                     Text("Aproveite para recuperar. Toque para ver seu plano.")
                         .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                         .multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 0)
@@ -337,17 +324,17 @@ struct DashboardView: View {
         HStack(spacing: 10) {
             Image(systemName: "heart.fill")
                 .font(.system(size: 13))
-                .foregroundStyle(AthlyTheme.Color.warning)
+                .foregroundStyle(AthlyTheme.Color.warn)
                 .frame(width: 32, height: 32)
-                .background(AthlyTheme.Color.warning.opacity(0.14))
+                .background(AthlyTheme.Color.warn.opacity(0.14))
                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text("Corrida livre")
                     .font(AthlyTheme.Typography.semibold(13))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                 Text(session.startDate.formatted(date: .omitted, time: .shortened))
                     .font(AthlyTheme.Typography.body(11))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
             }
             Spacer(minLength: 0)
             VStack(alignment: .trailing, spacing: 2) {
@@ -356,11 +343,11 @@ struct DashboardView: View {
                     .foregroundStyle(AthlyTheme.Color.primary)
                 Text(verbatim: session.formattedDuration)
                     .font(AthlyTheme.Typography.mono(11))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
             }
             Image(systemName: "chevron.right")
                 .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .contentShape(Rectangle())
     }
@@ -375,7 +362,7 @@ struct DashboardView: View {
                 HStack {
                     Text("Esta semana")
                         .font(AthlyTheme.Typography.heading(12))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                     Spacer()
                     Text("\(LocalizedFormatting.formattedDistanceKm(weekKm)) km")
                         .font(AthlyTheme.Typography.mono(11))
@@ -389,7 +376,7 @@ struct DashboardView: View {
                             Text(Self.weekdayLabels[idx])
                                 .font(AthlyTheme.Typography.label())
                                 .foregroundStyle(Calendar.current.isDateInToday(weekDays[idx])
-                                    ? AthlyTheme.Color.primary : AthlyTheme.Color.textTertiary)
+                                    ? AthlyTheme.Color.primary : AthlyTheme.Color.text3)
                         }
                         .frame(maxWidth: .infinity)
                     }
@@ -458,11 +445,11 @@ struct DashboardView: View {
             .frame(width: 24, height: 24)
         case .freeRun:
             ZStack {
-                Circle().fill(AthlyTheme.Color.warning.opacity(0.18))
-                Circle().stroke(AthlyTheme.Color.warning, lineWidth: 1.5)
+                Circle().fill(AthlyTheme.Color.warn.opacity(0.18))
+                Circle().stroke(AthlyTheme.Color.warn, lineWidth: 1.5)
                 Image(systemName: "heart.fill")
                     .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(AthlyTheme.Color.warning)
+                    .foregroundStyle(AthlyTheme.Color.warn)
             }
             .frame(width: 24, height: 24)
         case .today:
@@ -482,7 +469,7 @@ struct DashboardView: View {
         }
     }
 
-    private func weekChip(value: String, label: LocalizedStringKey, color: Color = AthlyTheme.Color.textPrimary) -> some View {
+    private func weekChip(value: String, label: LocalizedStringKey, color: Color = AthlyTheme.Color.text1) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(value)
                 .font(AthlyTheme.Typography.mono(13))
@@ -491,15 +478,15 @@ struct DashboardView: View {
                 .font(AthlyTheme.Typography.label())
                 .textCase(.uppercase)
                 .kerning(0.4)
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 9)
         .padding(.vertical, 7)
-        .background(AthlyTheme.Color.surfaceDark)
+        .background(AthlyTheme.Color.surface)
         .overlay(
             RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .stroke(AthlyTheme.Color.borderDark, lineWidth: 1)
+                .stroke(AthlyTheme.Color.border, lineWidth: 1)
         )
         .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
     }
@@ -524,8 +511,8 @@ struct DashboardView: View {
     private var evolutionColor: Color {
         switch planVM.lastAnalysis?.trend {
         case "improving": return AthlyTheme.Color.success
-        case "declining": return AthlyTheme.Color.error
-        default: return AthlyTheme.Color.textSecondary
+        case "declining": return AthlyTheme.Color.dangerInk
+        default: return AthlyTheme.Color.text2
         }
     }
 
@@ -545,7 +532,7 @@ struct DashboardView: View {
                 .background(AthlyTheme.Color.primarySoft)
                 .overlay(
                     RoundedRectangle(cornerRadius: 9, style: .continuous)
-                        .stroke(AthlyTheme.Color.primaryBorder, lineWidth: 1)
+                        .stroke(AthlyTheme.Color.primaryB, lineWidth: 1)
                 )
                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
 
@@ -557,7 +544,7 @@ struct DashboardView: View {
                     .foregroundStyle(AthlyTheme.Color.primary)
                 Text(text)
                     .font(AthlyTheme.Typography.medium(11))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
@@ -591,7 +578,7 @@ struct DashboardView: View {
 
                 Text(plan.objective)
                     .font(AthlyTheme.Typography.semibold(16))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                     .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: 8) {
@@ -607,10 +594,10 @@ struct DashboardView: View {
                     }
                     Text(String(localized: "\(planVM.weeks.count) semanas"))
                         .font(AthlyTheme.Typography.mono(11))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                     Text("· desde \(shortDate(plan.startDate))")
                         .font(AthlyTheme.Typography.body(11))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                 }
             }
             .padding(14)
@@ -622,11 +609,11 @@ struct DashboardView: View {
     private func planStatusInfo(_ status: String) -> (String, Color) {
         switch status.uppercased() {
         case "ACTIVE":    return (String(localized: "Ativo"), AthlyTheme.Color.success)
-        case "DRAFT":     return (String(localized: "Rascunho"), AthlyTheme.Color.textSecondary)
+        case "DRAFT":     return (String(localized: "Rascunho"), AthlyTheme.Color.text2)
         case "COMPLETED": return (String(localized: "Concluído"), AthlyTheme.Color.primary)
-        case "CANCELLED": return (String(localized: "Cancelado"), AthlyTheme.Color.warning)
-        case "LOCKED":    return (String(localized: "Bloqueado"), AthlyTheme.Color.warning)
-        default:          return (status.capitalized, AthlyTheme.Color.textSecondary)
+        case "CANCELLED": return (String(localized: "Cancelado"), AthlyTheme.Color.warn)
+        case "LOCKED":    return (String(localized: "Bloqueado"), AthlyTheme.Color.warn)
+        default:          return (status.capitalized, AthlyTheme.Color.text2)
         }
     }
 
@@ -652,8 +639,8 @@ struct DashboardView: View {
     private func intensityColor(_ value: Double) -> Color {
         switch Int(value) {
         case 1...3: return AthlyTheme.Color.success
-        case 4...6: return AthlyTheme.Color.warning
-        default: return AthlyTheme.Color.error
+        case 4...6: return AthlyTheme.Color.warn
+        default: return AthlyTheme.Color.dangerInk
         }
     }
 }

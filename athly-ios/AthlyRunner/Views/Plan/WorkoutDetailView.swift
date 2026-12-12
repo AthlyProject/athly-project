@@ -21,7 +21,7 @@ struct WorkoutDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: AthlyTheme.Spacing.md) {
+            VStack(alignment: .leading, spacing: AthlyTheme.Space.s5) {
                 headerSection
                 if let desc = currentWorkout.description, !desc.isEmpty {
                     descriptionSection(desc)
@@ -114,10 +114,10 @@ struct WorkoutDetailView: View {
                     .padding(.top, 8)
                 }
             }
-            .padding(AthlyTheme.Spacing.sm)
+            .padding(AthlyTheme.Space.s4)
         }
         .athlyTabBarContentClearance()
-        .background(AthlyTheme.Color.backgroundDark)
+        .background(AthlyTheme.Color.bg)
         .navigationTitle(currentWorkout.title)
         .navigationBarTitleDisplayMode(.inline)
         .alert("Desvincular corrida?", isPresented: $showUnlinkConfirmation) {
@@ -140,7 +140,7 @@ struct WorkoutDetailView: View {
                     Text("Treino-alvo")
                         .font(AthlyTheme.Typography.label())
                         .textCase(.uppercase)
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                 }
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
@@ -155,29 +155,29 @@ struct WorkoutDetailView: View {
             }
             Text(currentWorkout.parsedDate.formatted(date: .long, time: .omitted))
                 .font(AthlyTheme.Typography.body(15))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
             if let intensity = currentWorkout.intensity {
                 HStack(spacing: 8) {
                     Image(systemName: "star.fill")
                         .font(.system(size: 8))
-                        .foregroundStyle(AthlyTheme.Color.warning)
+                        .foregroundStyle(AthlyTheme.Color.warn)
                     Text("Intensidade")
                         .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                     HStack(spacing: 3) {
                         ForEach(1...10, id: \.self) { i in
                             RoundedRectangle(cornerRadius: 2)
-                                .fill(i <= Int(intensity) ? AthlyTheme.Color.warning : Color.white.opacity(0.08))
+                                .fill(i <= Int(intensity) ? AthlyTheme.Color.warn : Color.white.opacity(0.08))
                                 .frame(width: 16, height: 5)
                         }
                     }
                     Text("\(Int(intensity))/10")
                         .font(AthlyTheme.Typography.mono(9))
-                        .foregroundStyle(AthlyTheme.Color.warning)
+                        .foregroundStyle(AthlyTheme.Color.warn)
                 }
             }
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
     }
 
@@ -186,13 +186,13 @@ struct WorkoutDetailView: View {
             Text("Descrição")
                 .font(AthlyTheme.Typography.label())
                 .textCase(.uppercase)
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
             Text(text)
                 .font(AthlyTheme.Typography.body(14))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
     }
 
@@ -211,16 +211,16 @@ struct WorkoutDetailView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .background(AthlyTheme.Color.success.opacity(0.06))
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous)
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
                 .stroke(AthlyTheme.Color.success.opacity(0.22), lineWidth: 1)
         )
     }
 
-    private func runStatCell(value: String, key: LocalizedStringKey, valueColor: Color = AthlyTheme.Color.textPrimary) -> some View {
+    private func runStatCell(value: String, key: LocalizedStringKey, valueColor: Color = AthlyTheme.Color.text1) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(value)
                 .font(AthlyTheme.Typography.mono(15))
@@ -228,7 +228,7 @@ struct WorkoutDetailView: View {
             Text(key)
                 .font(AthlyTheme.Typography.label())
                 .textCase(.uppercase)
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 12)
@@ -237,7 +237,7 @@ struct WorkoutDetailView: View {
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(AthlyTheme.Color.borderDark, lineWidth: 1)
+                .stroke(AthlyTheme.Color.border, lineWidth: 1)
         )
     }
 
@@ -260,7 +260,7 @@ struct WorkoutDetailView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Estrutura do treino")
                 .font(AthlyTheme.Typography.semibold(15))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .padding(.horizontal, 4)
 
             ForEach(ws.segments) { seg in
@@ -273,7 +273,7 @@ struct WorkoutDetailView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Blocos do treino")
                 .font(AthlyTheme.Typography.semibold(15))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .padding(.horizontal, 4)
 
             ForEach(Array(currentWorkout.blocks.enumerated()), id: \.offset) { index, block in
@@ -286,10 +286,10 @@ struct WorkoutDetailView: View {
         VStack(spacing: 12) {
             Image(systemName: "list.bullet.rectangle")
                 .font(.system(size: 36))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
             Text("Nenhum bloco definido para este treino")
                 .font(AthlyTheme.Typography.body(15))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
@@ -323,14 +323,14 @@ private struct SegmentNodeView: View {
                         .foregroundStyle(AthlyTheme.Color.primary)
                     Text(segment.label ?? String(localized: "Série"))
                         .font(AthlyTheme.Typography.semibold(15))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                     Spacer()
                     Image(systemName: expanded ? "chevron.up" : "chevron.down")
                         .font(.caption)
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                 }
-                .padding(AthlyTheme.Spacing.sm)
-                .background(AthlyTheme.Color.surfaceCard)
+                .padding(AthlyTheme.Space.s4)
+                .background(AthlyTheme.Color.card)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -374,14 +374,14 @@ private struct SegmentNodeView: View {
                 if let text = segment.cue ?? segment.notes, !text.isEmpty {
                     Text(text)
                         .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
 
                 targetRow
             }
-            .padding(AthlyTheme.Spacing.sm)
+            .padding(AthlyTheme.Space.s4)
         }
-        .background(AthlyTheme.Color.surfaceCard)
+        .background(AthlyTheme.Color.card)
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 
@@ -391,21 +391,21 @@ private struct SegmentNodeView: View {
             if let min = t.paceSecPerKmMin, let max = t.paceSecPerKmMax {
                 Label("Ritmo \(formatPace(min))–\(formatPace(max))/km", systemImage: "speedometer")
                     .font(AthlyTheme.Typography.body(12))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
             } else if let min = t.paceSecPerKmMin {
                 Label("Ritmo ≥ \(formatPace(min))/km", systemImage: "speedometer")
                     .font(AthlyTheme.Typography.body(12))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
             }
             if let effort = t.effortTargetText {
                 Label(effort, systemImage: t.hrZone == nil ? "gauge.with.dots.needle.50percent" : "heart.fill")
                     .font(AthlyTheme.Typography.body(12))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
             }
             if let exercise = t.exercise {
                 Label(exercise, systemImage: "dumbbell")
                     .font(AthlyTheme.Typography.body(12))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
             }
         }
     }
@@ -413,11 +413,11 @@ private struct SegmentNodeView: View {
     private var kindColor: Color {
         switch segment.kind {
         case .warmup:   return AthlyTheme.Color.success
-        case .work:     return AthlyTheme.Color.error
+        case .work:     return AthlyTheme.Color.danger
         case .recovery: return AthlyTheme.Color.primary
-        case .cooldown: return AthlyTheme.Color.secondary
-        case .rest:     return AthlyTheme.Color.textTertiary
-        default:        return AthlyTheme.Color.secondary
+        case .cooldown: return AthlyTheme.Color.violet
+        case .rest:     return AthlyTheme.Color.text3
+        default:        return AthlyTheme.Color.violet
         }
     }
 
@@ -485,35 +485,35 @@ private struct BlockCardView: View {
                     .foregroundStyle(AthlyTheme.Color.primary)
                 Text("\(index). \(blockTitle)")
                     .font(AthlyTheme.Typography.semibold(15))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
             }
 
             HStack(spacing: 16) {
                 if let d = block.duration {
                     Label(formatDuration(d), systemImage: "clock")
                         .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
                 if let dist = block.distance {
                     Label(formatDistance(dist), systemImage: "location")
                         .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
                 if let pace = block.targetPace, !pace.isEmpty {
                     Label("Ritmo \(pace)/km", systemImage: "speedometer")
                         .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
             }
 
             if let instructions = block.instructions, !instructions.isEmpty {
                 Text(instructions)
                     .font(AthlyTheme.Typography.body(14))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
     }
 

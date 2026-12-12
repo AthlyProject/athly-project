@@ -1,178 +1,135 @@
 import SwiftUI
 
+/// Raiz do fluxo deslogado: boas-vindas com foto + pilha de navegação (entrar, criar conta,
+/// aceite dos termos, esqueci a senha → código → nova senha).
 struct AuthWelcomeView: View {
-    @State private var showLogin    = false
-    @State private var showRegister = false
+    @EnvironmentObject var authViewModel: AuthViewModel
+    @StateObject private var flow = AuthFlow()
 
     var body: some View {
-        ZStack {
-            AthlyTheme.Color.backgroundDark.ignoresSafeArea()
-
-            RadialGradient(
-                colors: [AthlyTheme.Color.primary.opacity(0.16), .clear],
-                center: .top, startRadius: 0, endRadius: 280
-            )
-            .ignoresSafeArea()
-
-            RadialGradient(
-                colors: [AthlyTheme.Color.secondary.opacity(0.09), .clear],
-                center: .bottom, startRadius: 0, endRadius: 240
-            )
-            .ignoresSafeArea()
-
-            VStack(spacing: 0) {
-                Spacer()
-                logoSection
-                Spacer()
-                featureList
-                    .padding(.horizontal, 20)
-                Spacer()
-                ctaSection
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 36)
-            }
+        NavigationStack(path: $flow.path) {
+            welcome
+                .toolbar(.hidden, for: .navigationBar)
+                .navigationDestination(for: AuthFlow.Route.self, destination: destination)
         }
-        .fullScreenCover(isPresented: $showRegister) { RegisterView() }
-        .fullScreenCover(isPresented: $showLogin)    { LoginView() }
+        .tint(OB.C.primaryInk)
+        .environmentObject(flow)
+        .obToast($flow.toast)
+        // Login social de alguém sem conta: pede o aceite antes de criar a conta.
+        .fullScreenCover(item: $authViewModel.pendingSocialSignIn) { _ in
+            LegalConsentView(
+                subtitle: "Para criar sua conta, leia e aceite os Termos de Uso e a Política de Privacidade.",
+                cancelTitle: "Fechar",
+                onAccept: { await authViewModel.confirmPendingSocialSignIn() },
+                onCancel: {
+                    authViewModel.cancelPendingSocialSignIn()
+                    flow.showToast(String(localized: "Cadastro pausado. Aceite os termos para continuar quando voltar."), icon: "info.circle")
+                }
+            )
+        }
     }
 
-    // MARK: - Logo
-
-    private var logoSection: some View {
-        VStack(spacing: 16) {
-            Image("AthlyLogo")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 72, height: 72)
-                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                .shadow(color: AthlyTheme.Color.primary.opacity(0.45), radius: 20, y: 8)
-
-            VStack(spacing: 6) {
-                HStack(spacing: 6) {
-                    Text("Athly")
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
-                    Text("Runner")
-                        .foregroundStyle(AthlyTheme.Gradient.brand)
+    @ViewBuilder
+    private func destination(_ route: AuthFlow.Route) -> some View {
+        switch route {
+        case .login:
+            LoginView()
+        case .register:
+            RegisterView()
+        case .registerConsent:
+            LegalConsentView(
+                subtitle: "Para criar sua conta, leia e aceite os Termos de Uso e a Política de Privacidade.",
+                cancelTitle: "Fechar",
+                onAccept: {
+                    guard let pending = flow.pendingRegistration else { return }
+                    await authViewModel.register(email: pending.email, password: pending.password, name: pending.name)
+                    // Falhou (ex.: email já cadastrado): volta ao formulário, onde o erro aparece.
+                    if !authViewModel.isAuthenticated, authViewModel.errorMessage != nil, !flow.path.isEmpty {
+                        let message = authViewModel.errorMessage
+                        flow.path.removeLast()
+                        authViewModel.errorMessage = message
+                    }
+                },
+                onCancel: {
+                    // Volta ao formulário (dados preservados) — a conta só é criada após o aceite.
+                    if !flow.path.isEmpty { flow.path.removeLast() }
+                    flow.showToast(String(localized: "Cadastro pausado. Aceite os termos para continuar quando voltar."), icon: "info.circle")
                 }
-                .font(AthlyTheme.Typography.heading(28))
+            )
+            .toolbar(.hidden, for: .navigationBar)
+        case .forgot:
+            ForgotPasswordView()
+        case .verify(let email):
+            VerifyResetCodeView(email: email)
+        case .reset(let email, let code):
+            ResetPasswordView(email: email, code: code)
+        }
+    }
+
+    // MARK: - Boas-vindas
+
+    private var welcome: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+
+            GeometryReader { proxy in
+                Image("OnboardingWelcome")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+                    .clipped()
+            }
+            .ignoresSafeArea()
+            .accessibilityHidden(true)
+
+            LinearGradient(
+                stops: [
+                    .init(color: OB.C.bg.opacity(0.78), location: 0),
+                    .init(color: OB.C.bg.opacity(0.28), location: 0.22),
+                    .init(color: OB.C.bg.opacity(0.12), location: 0.40),
+                    .init(color: OB.C.bg.opacity(0.86), location: 0.64),
+                    .init(color: OB.C.bg, location: 0.86)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .ignoresSafeArea()
+
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 8) {
+                    OBLogo(size: 36)
+                    Text("Athly")
+                        .font(OB.font(20, .heavy))
+                        .tracking(-0.2)
+                        .foregroundStyle(.white)
+                }
+                .accessibilityElement(children: .combine)
+
+                Spacer(minLength: 24)
+
+                (Text("Athly ") + Text("Runner").foregroundColor(OB.C.primaryInk))
+                    .font(OB.font(44, .heavy))
+                    .tracking(-1.5)
+                    .foregroundStyle(.white)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("Treinos com IA que evoluem com você")
-                    .font(AthlyTheme.Typography.body(12))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 32)
+                    .font(OB.font(18))
+                    .lineSpacing(4)
+                    .foregroundStyle(OB.C.textOnPhoto)
+                    .frame(maxWidth: 300, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 12)
+                    .padding(.bottom, 24)
+
+                VStack(spacing: 12) {
+                    OBPrimaryButton("Criar conta grátis") { flow.push(.register) }
+                    OBPrimaryButton("Já tenho uma conta", kind: .secondary) { flow.push(.login) }
+                }
             }
-        }
-    }
-
-    // MARK: - Features
-
-    private var featureList: some View {
-        VStack(spacing: 8) {
-            featureItem(
-                icon: "sparkles",
-                iconColor: AthlyTheme.Color.primary,
-                iconBg: AthlyTheme.Color.primarySoft,
-                iconBorder: AthlyTheme.Color.primaryBorder,
-                title: "Plano gerado por IA",
-                subtitle: "Adaptado ao seu ritmo e objetivo"
-            )
-            featureItem(
-                icon: "bolt.fill",
-                iconColor: AthlyTheme.Color.secondary,
-                iconBg: AthlyTheme.Color.secondarySoft,
-                iconBorder: AthlyTheme.Color.secondaryBorder,
-                title: "Treinos periodizados",
-                subtitle: "Sprint, intervalado, longo e regenerativo"
-            )
-            featureItem(
-                icon: "chart.line.uptrend.xyaxis",
-                iconColor: AthlyTheme.Color.success,
-                iconBg: AthlyTheme.Color.success.opacity(0.10),
-                iconBorder: AthlyTheme.Color.success.opacity(0.22),
-                title: "Evolução em tempo real",
-                subtitle: "Pace, FC e progresso visual"
-            )
-        }
-    }
-
-    private func featureItem(
-        icon: String,
-        iconColor: Color,
-        iconBg: Color,
-        iconBorder: Color,
-        title: LocalizedStringKey,
-        subtitle: LocalizedStringKey
-    ) -> some View {
-        HStack(spacing: 11) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(iconBg)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .stroke(iconBorder, lineWidth: 1)
-                    )
-                    .frame(width: 34, height: 34)
-                Image(systemName: icon)
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(iconColor)
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(AthlyTheme.Typography.semibold(12))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
-                Text(subtitle)
-                    .font(AthlyTheme.Typography.body(10))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
-            }
-            Spacer()
-        }
-        .padding(.vertical, 10)
-        .padding(.horizontal, 13)
-        .background(AthlyTheme.Color.surfaceCard)
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                .stroke(AthlyTheme.Color.borderDark, lineWidth: 1)
-        )
-    }
-
-    // MARK: - CTAs
-
-    private var ctaSection: some View {
-        VStack(spacing: 8) {
-            Button { showRegister = true } label: {
-                Text("Criar conta grátis")
-                    .font(AthlyTheme.Typography.semibold(14))
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 48)
-                    .background(AthlyTheme.Gradient.brand)
-                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-            }
-            .buttonStyle(.plain)
-
-            Button { showLogin = true } label: {
-                Text("Já tenho uma conta")
-                    .font(AthlyTheme.Typography.semibold(14))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 46)
-                    .background(AthlyTheme.Color.surfaceCard)
-                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: AthlyTheme.Radius.button, style: .continuous)
-                            .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
-                    )
-            }
-            .buttonStyle(.plain)
-
-            Text("Leia nossos [Termos de Uso](https://athlyproject.app/terms) e nossa [Política de Privacidade](https://athlyproject.app/privacy)")
-                .font(AthlyTheme.Typography.body(9))
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
-                .multilineTextAlignment(.center)
-                .padding(.top, 4)
-                .legalDocumentLinks()
+            .padding(.horizontal, OB.hPad)
+            .padding(.top, 16)
+            .padding(.bottom, 16)
         }
     }
 }

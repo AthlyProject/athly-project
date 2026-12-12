@@ -93,7 +93,7 @@ struct RunStartView: View {
                 LocationSnapshotMap(coordinate: location.coordinate)
                     .ignoresSafeArea()
             } else {
-                AthlyTheme.Color.backgroundDark
+                AthlyTheme.Color.bg
                     .ignoresSafeArea()
             }
 
@@ -109,7 +109,7 @@ struct RunStartView: View {
             )
             .ignoresSafeArea()
 
-            VStack(spacing: AthlyTheme.Spacing.lg) {
+            VStack(spacing: AthlyTheme.Space.s6) {
                 Spacer()
 
                 if !locationManager.hasPermission {
@@ -144,18 +144,18 @@ struct RunStartView: View {
         VStack(spacing: 20) {
             Image(systemName: "location.slash.circle.fill")
                 .font(.system(size: 64))
-                .foregroundStyle(AthlyTheme.Color.warning)
+                .foregroundStyle(AthlyTheme.Color.warn)
 
             Text("Permissao de localizacao necessaria")
                 .font(AthlyTheme.Typography.semibold(20))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .multilineTextAlignment(.center)
 
             Text(locationIsDenied
                 ? String(localized: "Acesso a localizacao foi negado. Habilite em Ajustes > Privacidade > Localizacao > Athly.")
                 : String(localized: "Para rastrear sua corrida, precisamos acessar sua localizacao."))
                 .font(AthlyTheme.Typography.body(15))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
 
@@ -194,10 +194,10 @@ struct RunStartView: View {
                     HStack(spacing: 6) {
                         ProgressView()
                             .scaleEffect(0.7)
-                            .tint(AthlyTheme.Color.warning)
+                            .tint(AthlyTheme.Color.warn)
                         Text("Buscando GPS...")
                             .font(AthlyTheme.Typography.body(14))
-                            .foregroundStyle(AthlyTheme.Color.warning)
+                            .foregroundStyle(AthlyTheme.Color.warn)
                     }
                 }
 
@@ -219,9 +219,8 @@ struct RunStartView: View {
                 } label: {
                     ZStack {
                         Circle()
-                            .fill(AthlyTheme.Gradient.brand)
+                            .fill(AthlyTheme.Gradient.grad)
                             .frame(width: 130, height: 130)
-                            .shadow(color: AthlyTheme.Color.primary.opacity(0.6), radius: 24, y: 8)
 
                         Circle()
                             .stroke(AthlyTheme.Color.primary.opacity(0.3), lineWidth: 2)
@@ -253,17 +252,17 @@ struct RunStartView: View {
                     if let alert = viewModel.targetAlert {
                         Text("Em \(alert.displayValue)")
                             .font(AthlyTheme.Typography.body(12))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
                 }
                 Image(systemName: "chevron.right")
                     .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
             }
-            .foregroundStyle(AthlyTheme.Color.textPrimary)
+            .foregroundStyle(AthlyTheme.Color.text1)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
-            .background(AthlyTheme.Color.surfaceCard.opacity(0.85))
+            .background(AthlyTheme.Color.card.opacity(0.85))
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
@@ -311,26 +310,26 @@ private struct TargetAlertSetupSheet: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(selectedKind == .distance ? String(localized: "Distância") : String(localized: "Tempo"))
                         .font(AthlyTheme.Typography.semibold(15))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
 
                     HStack(spacing: 10) {
                         TextField(selectedKind == .distance ? "2,5" : "20", text: $valueText)
                             .keyboardType(.decimalPad)
                             .font(.custom("SpaceGrotesk-Bold", size: 30).monospacedDigit())
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
+                            .foregroundStyle(AthlyTheme.Color.text1)
 
                         Text(selectedKind == .distance ? "km" : "min")
                             .font(AthlyTheme.Typography.semibold(16))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
                     .padding(.horizontal, 14)
                     .padding(.vertical, 12)
-                    .background(AthlyTheme.Color.surfaceCard)
+                    .background(AthlyTheme.Color.card)
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                     Text("A voz vai avisar uma única vez quando esse ponto for alcançado.")
                         .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
 
                 if let alert {
@@ -347,7 +346,7 @@ private struct TargetAlertSetupSheet: View {
                 Spacer()
             }
             .padding(20)
-            .background(AthlyTheme.Color.backgroundDark.ignoresSafeArea())
+            .background(AthlyTheme.Color.bg.ignoresSafeArea())
             .navigationTitle("Aviso de retorno")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

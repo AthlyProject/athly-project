@@ -51,7 +51,7 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                AthlyTheme.Color.backgroundDark
+                AthlyTheme.Color.bg
                     .ignoresSafeArea()
 
                 RadialGradient(
@@ -62,7 +62,7 @@ struct ProfileView: View {
                 .ignoresSafeArea()
 
                 RadialGradient(
-                    colors: [AthlyTheme.Color.secondary.opacity(0.10), .clear],
+                    colors: [AthlyTheme.Color.violet.opacity(0.10), .clear],
                     center: .init(x: 1.0, y: 0.0),
                     startRadius: 0, endRadius: 200
                 )
@@ -95,7 +95,7 @@ struct ProfileView: View {
                             }
                         }
                     }
-                    .padding(AthlyTheme.Spacing.sm)
+                    .padding(AthlyTheme.Space.s4)
                 }
                 .scrollContentBackground(.hidden)
                 .athlyTabBarContentClearance()
@@ -109,7 +109,7 @@ struct ProfileView: View {
                     } label: {
                         Image(systemName: "gearshape")
                             .font(.system(size: 15, weight: .medium))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
                     .accessibilityLabel(Text("Ajustes"))
                 }
@@ -180,17 +180,16 @@ struct ProfileView: View {
                         .font(AthlyTheme.Typography.heading(27))
                         .foregroundStyle(.white)
                         .frame(width: 74, height: 74)
-                        .background(AthlyTheme.Gradient.brand)
+                        .background(AthlyTheme.Gradient.grad)
                         .clipShape(Circle())
-                        .shadow(color: AthlyTheme.Color.primaryGlow, radius: 16)
 
                     Image(systemName: "pencil")
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(AthlyTheme.Color.primary)
                         .frame(width: 24, height: 24)
-                        .background(AthlyTheme.Color.surfaceCardElevated)
+                        .background(AthlyTheme.Color.card2)
                         .clipShape(Circle())
-                        .overlay(Circle().stroke(AthlyTheme.Color.backgroundDark, lineWidth: 2))
+                        .overlay(Circle().stroke(AthlyTheme.Color.bg, lineWidth: 2))
                         .offset(x: 2, y: 2)
                 }
             }
@@ -199,13 +198,13 @@ struct ProfileView: View {
 
             Text(displayName)
                 .font(AthlyTheme.Typography.heading(19))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .padding(.top, 11)
 
             if let email = userProfile?.email {
                 Text(email)
                     .font(AthlyTheme.Typography.mono(11))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
                     .padding(.top, 2)
             }
 
@@ -215,15 +214,15 @@ struct ProfileView: View {
                         text: String(localized: "Nível · \(level)"),
                         tint: AthlyTheme.Color.primary,
                         background: AthlyTheme.Color.primarySoft,
-                        border: AthlyTheme.Color.primaryBorder
+                        border: AthlyTheme.Color.primaryB
                     )
                 }
                 if let goal = goalChipLabel {
                     AthlyChip(
                         text: String(localized: "Meta · \(goal)"),
-                        tint: AthlyTheme.Color.secondary,
-                        background: AthlyTheme.Color.secondarySoft,
-                        border: AthlyTheme.Color.secondaryBorder
+                        tint: AthlyTheme.Color.violet,
+                        background: AthlyTheme.Color.violetSoft,
+                        border: AthlyTheme.Color.violetB
                     )
                 }
             }
@@ -241,24 +240,24 @@ struct ProfileView: View {
                 .font(AthlyTheme.Typography.semibold(10))
                 .kerning(1.0)
                 .textCase(.uppercase)
-                .foregroundStyle(AthlyTheme.Color.textTertiary)
+                .foregroundStyle(AthlyTheme.Color.text3)
 
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(LocalizedFormatting.formattedDistanceKm(totalDistance))
                     .font(AthlyTheme.Typography.mono(30))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                 Text("km")
                     .font(AthlyTheme.Typography.medium(15))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
             }
 
             Text(lastFourWeeksSummary)
                 .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .athlySurface(border: AthlyTheme.Gradient.brand.opacity(0.5))
+        .athlySurface(border: AthlyTheme.Gradient.grad.opacity(0.5))
     }
 
     private var statsGrid: some View {
@@ -279,12 +278,12 @@ struct ProfileView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(value)
                     .font(AthlyTheme.Typography.mono(14))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                 Text(caption)
                     .font(AthlyTheme.Typography.body(9))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
@@ -292,7 +291,7 @@ struct ProfileView: View {
         }
         .padding(.horizontal, 11)
         .padding(.vertical, 10)
-        .athlySurface(cornerRadius: AthlyTheme.Radius.small)
+        .athlySurface(cornerRadius: AthlyTheme.Radius.sm)
     }
 
     // MARK: - Meta ativa
@@ -348,15 +347,15 @@ struct ProfileView: View {
     private func goalCard(_ goal: GoalSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 11) {
             HStack(spacing: 8) {
-                AthlyIconTile(systemImage: "target", tint: AthlyTheme.Color.secondary, size: 30)
+                AthlyIconTile(systemImage: "target", tint: AthlyTheme.Color.violet, size: 30)
 
                 VStack(alignment: .leading, spacing: 1) {
                     Text(goal.title)
                         .font(AthlyTheme.Typography.semibold(13))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                     Text(goal.subtitle)
                         .font(AthlyTheme.Typography.body(9))
-                        .foregroundStyle(AthlyTheme.Color.textSecondary)
+                        .foregroundStyle(AthlyTheme.Color.text2)
                 }
 
                 Spacer(minLength: 4)
@@ -377,9 +376,9 @@ struct ProfileView: View {
                 GeometryReader { proxy in
                     ZStack(alignment: .leading) {
                         Capsule()
-                            .fill(AthlyTheme.Color.backgroundAlt)
+                            .fill(AthlyTheme.Color.bgAlt)
                         Capsule()
-                            .fill(AthlyTheme.Gradient.brand)
+                            .fill(AthlyTheme.Gradient.grad)
                             .frame(width: max(0, min(1, progress)) * proxy.size.width)
                     }
                 }
@@ -389,12 +388,12 @@ struct ProfileView: View {
                     if let weekText = goal.weekText {
                         Text(weekText)
                             .font(AthlyTheme.Typography.mono(9))
-                            .foregroundStyle(AthlyTheme.Color.textTertiary)
+                            .foregroundStyle(AthlyTheme.Color.text3)
                     }
                     Spacer()
                     Text(verbatim: "\(Int((progress * 100).rounded()))%")
                         .font(AthlyTheme.Typography.mono(9))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                 }
             }
         }
@@ -416,7 +415,7 @@ struct ProfileView: View {
             HStack {
                 Text(String(localized: "\(selectedDays.count) dia selecionado"))
                     .font(AthlyTheme.Typography.body(11))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
 
                 Spacer()
 
@@ -447,14 +446,14 @@ struct ProfileView: View {
                 } else {
                     Text(selectedDaysSummary)
                         .font(AthlyTheme.Typography.mono(10))
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                 }
             }
 
             if let daysError {
                 Text(daysError)
                     .font(AthlyTheme.Typography.body(11))
-                    .foregroundStyle(AthlyTheme.Color.error)
+                    .foregroundStyle(AthlyTheme.Color.dangerInk)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
@@ -475,15 +474,15 @@ struct ProfileView: View {
         } label: {
             Text(day.initial)
                 .font(AthlyTheme.Typography.semibold(13))
-                .foregroundStyle(isSelected ? .white : AthlyTheme.Color.textTertiary)
+                .foregroundStyle(isSelected ? .white : AthlyTheme.Color.text3)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 9)
                 .background(
                     Group {
                         if isSelected {
-                            AthlyTheme.Gradient.brand
+                            AthlyTheme.Gradient.grad
                         } else {
-                            AthlyTheme.Color.backgroundAlt
+                            AthlyTheme.Color.bgAlt
                         }
                     }
                 )
@@ -508,17 +507,17 @@ struct ProfileView: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(record.label)
                     .font(AthlyTheme.Typography.semibold(11))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                 Text(record.date.formatted(Date.FormatStyle().day().month(.abbreviated).year()).uppercased())
                     .font(AthlyTheme.Typography.mono(8))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
             }
 
             Spacer(minLength: 0)
 
             Text(record.isEstimated ? "≈ " + record.formattedTime : record.formattedTime)
                 .font(AthlyTheme.Typography.mono(13))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .accessibilityLabel(
                     record.isEstimated
                         ? Text("Tempo estimado: \(record.formattedTime)")
@@ -527,7 +526,7 @@ struct ProfileView: View {
         }
         .padding(.horizontal, 11)
         .padding(.vertical, 9)
-        .athlySurface(cornerRadius: AthlyTheme.Radius.small)
+        .athlySurface(cornerRadius: AthlyTheme.Radius.sm)
     }
 
     // MARK: - Ações
@@ -680,8 +679,8 @@ struct ProfileView: View {
         switch recordId {
         case "5k":  return AthlyTheme.Color.success
         case "10k": return AthlyTheme.Color.primary
-        case "21k": return AthlyTheme.Color.secondary
-        default:    return AthlyTheme.Color.warning
+        case "21k": return AthlyTheme.Color.violet
+        default:    return AthlyTheme.Color.warn
         }
     }
 
@@ -689,8 +688,8 @@ struct ProfileView: View {
         switch verdict {
         case "ready":       return (String(localized: "Pronto"), AthlyTheme.Color.success)
         case "feasible":    return (String(localized: "Viável"), AthlyTheme.Color.success)
-        case "ambitious":   return (String(localized: "Ambicioso"), AthlyTheme.Color.warning)
-        case "unrealistic": return (String(localized: "Inviável no prazo"), AthlyTheme.Color.error)
+        case "ambitious":   return (String(localized: "Ambicioso"), AthlyTheme.Color.warn)
+        case "unrealistic": return (String(localized: "Inviável no prazo"), AthlyTheme.Color.dangerInk)
         default:            return nil
         }
     }

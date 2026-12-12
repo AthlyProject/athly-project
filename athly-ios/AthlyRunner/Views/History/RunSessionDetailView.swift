@@ -20,11 +20,11 @@ struct RunSessionDetailView: View {
 
     var body: some View {
         ZStack {
-            AthlyTheme.Color.backgroundDark
+            AthlyTheme.Color.bg
                 .ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: AthlyTheme.Spacing.md) {
+                VStack(spacing: AthlyTheme.Space.s5) {
                     // Header
                     VStack(spacing: 8) {
                         Image(systemName: "figure.run.circle.fill")
@@ -33,11 +33,11 @@ struct RunSessionDetailView: View {
 
                         Text("Corrida")
                             .font(AthlyTheme.Typography.heading(22))
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
+                            .foregroundStyle(AthlyTheme.Color.text1)
 
                         Text(session.startDate.formatted(date: .abbreviated, time: .shortened))
                             .font(AthlyTheme.Typography.body(15))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
                     .padding(.top, 24)
 
@@ -53,7 +53,7 @@ struct RunSessionDetailView: View {
                         SummaryMapView(coordinates: coords)
                             .allowsHitTesting(false)
                             .frame(height: 200)
-                            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+                            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
                             .padding(.horizontal, 16)
                     }
 
@@ -96,7 +96,7 @@ struct RunSessionDetailView: View {
                                 HStack {
                                     if isRetryingHealthKit {
                                         ProgressView()
-                                            .tint(AthlyTheme.Color.textPrimary)
+                                            .tint(AthlyTheme.Color.text1)
                                     } else {
                                         Image(systemName: "arrow.triangle.2.circlepath")
                                     }
@@ -109,7 +109,7 @@ struct RunSessionDetailView: View {
                         .padding(.horizontal, 16)
                     }
 
-                    Spacer(minLength: AthlyTheme.Spacing.lg)
+                    Spacer(minLength: AthlyTheme.Space.s6)
                 }
             }
             .athlyTabBarContentClearance()
@@ -166,7 +166,7 @@ struct RunSessionDetailView: View {
         case .notRequested:
             text = String(localized: "Salva somente no Athly. Voce pode enviar ao Apple Health quando quiser.")
             icon = "heart.slash"
-            color = AthlyTheme.Color.textSecondary
+            color = AthlyTheme.Color.text2
         case .synced:
             text = String(localized: "Sincronizada com Apple Health")
             icon = "checkmark.circle.fill"
@@ -174,11 +174,11 @@ struct RunSessionDetailView: View {
         case .failed:
             text = session.healthKitSyncError ?? String(localized: "Falha ao sincronizar com Apple Health")
             icon = "exclamationmark.triangle.fill"
-            color = AthlyTheme.Color.warning
+            color = AthlyTheme.Color.warn
         case .unavailable:
             text = String(localized: "Salva localmente no Athly. Apple Health indisponivel neste dispositivo.")
             icon = "iphone"
-            color = AthlyTheme.Color.textSecondary
+            color = AthlyTheme.Color.text2
         case .pending:
             text = String(localized: "Sincronizacao com Apple Health pendente.")
             icon = "arrow.triangle.2.circlepath"
@@ -186,7 +186,7 @@ struct RunSessionDetailView: View {
         case nil:
             text = String(localized: "Corrida salva localmente no Athly.")
             icon = "iphone"
-            color = AthlyTheme.Color.textSecondary
+            color = AthlyTheme.Color.text2
         }
 
         return VStack(alignment: .leading, spacing: 8) {
@@ -195,17 +195,17 @@ struct RunSessionDetailView: View {
                     .foregroundStyle(color)
                 Text(syncMessage ?? text)
                     .font(AthlyTheme.Typography.body(13))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
                     .multilineTextAlignment(.leading)
                 Spacer()
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
-        .background(AthlyTheme.Color.surfaceCard)
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+        .background(AthlyTheme.Color.card)
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous)
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
                 .stroke(color.opacity(0.35), lineWidth: 1)
         )
         .padding(.horizontal, 16)
@@ -223,11 +223,11 @@ struct RunSessionDetailView: View {
 
             Text(value)
                 .font(AthlyTheme.Typography.heading(20))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
 
             Text(label)
                 .font(AthlyTheme.Typography.body(12))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
@@ -238,7 +238,7 @@ struct RunSessionDetailView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Splits")
                 .font(AthlyTheme.Typography.semibold(17))
-                .foregroundStyle(AthlyTheme.Color.textPrimary)
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .padding(.horizontal, 16)
 
             VStack(spacing: 0) {
@@ -246,7 +246,7 @@ struct RunSessionDetailView: View {
                     HStack {
                         Text("Km \(split.kilometer)")
                             .font(AthlyTheme.Typography.medium(16))
-                            .foregroundStyle(AthlyTheme.Color.textPrimary)
+                            .foregroundStyle(AthlyTheme.Color.text1)
 
                         Spacer()
 
@@ -256,31 +256,31 @@ struct RunSessionDetailView: View {
 
                         Text("/km")
                             .font(AthlyTheme.Typography.body(12))
-                            .foregroundStyle(AthlyTheme.Color.textSecondary)
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 12)
 
                     if index < session.splits.count - 1 {
                         Divider()
-                            .background(AthlyTheme.Color.borderDark)
+                            .background(AthlyTheme.Color.border)
                             .padding(.horizontal, 16)
                     }
                 }
             }
             .background(
                 ZStack {
-                    AthlyTheme.Color.surfaceCard
+                    AthlyTheme.Color.card
                     LinearGradient(
                         colors: [AthlyTheme.Color.primary.opacity(0.08), Color.clear],
                         startPoint: .topLeading, endPoint: .bottomTrailing
                     )
                 }
             )
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.card, style: .continuous)
-                    .stroke(AthlyTheme.Gradient.gradientBorder, lineWidth: 1)
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
+                    .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
             )
             .padding(.horizontal, 16)
         }

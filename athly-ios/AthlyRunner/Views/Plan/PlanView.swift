@@ -27,11 +27,11 @@ struct PlanView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                AthlyTheme.Color.backgroundDark
+                AthlyTheme.Color.bg
                     .ignoresSafeArea()
 
                 RadialGradient(
-                    colors: [AthlyTheme.Color.secondary.opacity(0.14), .clear],
+                    colors: [AthlyTheme.Color.violet.opacity(0.14), .clear],
                     center: .init(x: 0.0, y: 0.0),
                     startRadius: 0, endRadius: 220
                 )
@@ -44,7 +44,7 @@ struct PlanView: View {
                     VStack(spacing: 0) {
                         if let days = entitlementManager.trialDaysRemaining, days > 0 {
                             trialBanner(days: days)
-                                .padding(.horizontal, AthlyTheme.Spacing.sm)
+                                .padding(.horizontal, AthlyTheme.Space.s4)
                                 .padding(.top, 8)
                         }
 
@@ -58,13 +58,13 @@ struct PlanView: View {
                             Button(pending.buttonTitle) { planVM.presentWeekGenerationConfirmation() }
                                 .buttonStyle(AthlyPrimaryButtonStyle())
                                 .disabled(planVM.isResumingPlan || planVM.isConfirmingWeek)
-                                .padding(.horizontal, AthlyTheme.Spacing.sm)
+                                .padding(.horizontal, AthlyTheme.Space.s4)
                                 .padding(.top, 8)
                         }
 
                         if planVM.isGeneratingInBackground {
                             generatingBanner
-                                .padding(.horizontal, AthlyTheme.Spacing.sm)
+                                .padding(.horizontal, AthlyTheme.Space.s4)
                                 .padding(.top, 8)
                         }
 
@@ -85,7 +85,7 @@ struct PlanView: View {
                 await planVM.loadIfNeeded()
             }
             .fullScreenCover(isPresented: $showAssessment) {
-                AssessmentView {
+                AssessmentView(userName: authVM.userName) {
                     authVM.markAssessmentCompleted()
                     showAssessment = false
                     // Objetivo já foi criado no backend; gera a primeira semana
@@ -140,16 +140,16 @@ struct PlanView: View {
                         proxy.scrollTo(dayID(day), anchor: .top)
                     }
                 }
-                .padding(.horizontal, AthlyTheme.Spacing.sm)
+                .padding(.horizontal, AthlyTheme.Space.s4)
                 .padding(.top, 8)
                 .padding(.bottom, 4)
-                .background(AthlyTheme.Color.backgroundDark)
+                .background(AthlyTheme.Color.bg)
 
                 ScrollView {
                     VStack(spacing: 12) {
                         dayList
                     }
-                    .padding(.horizontal, AthlyTheme.Spacing.sm)
+                    .padding(.horizontal, AthlyTheme.Space.s4)
                     .padding(.top, 8)
                 }
                 .athlyTabBarContentClearance()
@@ -176,7 +176,7 @@ struct PlanView: View {
 
                 Text(monthLabel)
                     .font(AthlyTheme.Typography.heading(13))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
 
                 Spacer()
 
@@ -191,7 +191,7 @@ struct PlanView: View {
                             .padding(.horizontal, 9)
                             .padding(.vertical, 2)
                             .background(AthlyTheme.Color.primarySoft)
-                            .overlay(Capsule().stroke(AthlyTheme.Color.primaryBorder, lineWidth: 1))
+                            .overlay(Capsule().stroke(AthlyTheme.Color.primaryB, lineWidth: 1))
                             .clipShape(Capsule())
                     }
                     .buttonStyle(.plain)
@@ -228,9 +228,9 @@ struct PlanView: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 11, weight: .bold))
-                .foregroundStyle(AthlyTheme.Color.textSecondary)
+                .foregroundStyle(AthlyTheme.Color.text2)
                 .frame(width: 26, height: 26)
-                .background(AthlyTheme.Color.surfaceCard)
+                .background(AthlyTheme.Color.card)
                 .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -244,22 +244,21 @@ struct PlanView: View {
         let dotColor: Color = done
             ? AthlyTheme.Color.success
             : dayWorkouts.isEmpty ? .clear
-            : (isToday ? AthlyTheme.Color.primary : AthlyTheme.Color.textTertiary)
+            : (isToday ? AthlyTheme.Color.primary : AthlyTheme.Color.text3)
 
         return VStack(spacing: 3) {
             Text(dayAbbr(day))
                 .font(.system(size: 8, weight: .bold))
                 .textCase(.uppercase)
-                .foregroundStyle(isToday ? AthlyTheme.Color.primary : AthlyTheme.Color.textTertiary)
+                .foregroundStyle(isToday ? AthlyTheme.Color.primary : AthlyTheme.Color.text3)
 
             Text("\(calendar.component(.day, from: day))")
                 .font(AthlyTheme.Typography.semibold(11))
-                .foregroundStyle(isToday ? .white : isPast ? AthlyTheme.Color.textTertiary : AthlyTheme.Color.textSecondary)
+                .foregroundStyle(isToday ? .white : isPast ? AthlyTheme.Color.text3 : AthlyTheme.Color.text2)
                 .frame(width: 26, height: 26)
                 .background(
                     Circle()
                         .fill(isToday ? AthlyTheme.Color.primary : Color.clear)
-                        .shadow(color: isToday ? AthlyTheme.Color.primaryGlow : .clear, radius: 6)
                 )
 
             Circle()
@@ -270,7 +269,7 @@ struct PlanView: View {
         .padding(.vertical, 4)
         .background(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(isToday ? AthlyTheme.Color.surfaceCardElevated : Color.clear)
+                .fill(isToday ? AthlyTheme.Color.card2 : Color.clear)
         )
         .contentShape(Rectangle())
     }
@@ -298,8 +297,8 @@ struct PlanView: View {
                         .font(AthlyTheme.Typography.semibold(11))
                         .foregroundStyle(
                             isToday ? AthlyTheme.Color.primary
-                            : isPast ? AthlyTheme.Color.textTertiary
-                            : AthlyTheme.Color.textSecondary
+                            : isPast ? AthlyTheme.Color.text3
+                            : AthlyTheme.Color.text2
                         )
 
                     if allDone {
@@ -307,7 +306,7 @@ struct PlanView: View {
                             bg: AthlyTheme.Color.success.opacity(0.10), border: AthlyTheme.Color.success.opacity(0.22))
                     } else if isToday {
                         tag("Hoje", color: AthlyTheme.Color.primary,
-                            bg: AthlyTheme.Color.primarySoft, border: AthlyTheme.Color.primaryBorder)
+                            bg: AthlyTheme.Color.primarySoft, border: AthlyTheme.Color.primaryB)
                     }
 
                     Spacer()
@@ -414,7 +413,7 @@ struct PlanView: View {
                         .foregroundStyle(workout.accentColor)
                     Text(workout.title)
                         .font(AthlyTheme.Typography.semibold(12))
-                        .foregroundStyle(AthlyTheme.Color.textPrimary)
+                        .foregroundStyle(AthlyTheme.Color.text1)
                         .lineLimit(1)
                     if let minutes = workout.totalDurationMinutes {
                         HStack(spacing: 3) {
@@ -423,7 +422,7 @@ struct PlanView: View {
                             Text("\(minutes) min")
                                 .font(AthlyTheme.Typography.mono(9))
                         }
-                        .foregroundStyle(AthlyTheme.Color.textTertiary)
+                        .foregroundStyle(AthlyTheme.Color.text3)
                     }
                 }
 
@@ -431,13 +430,13 @@ struct PlanView: View {
 
                 Image(systemName: isDone ? "checkmark.circle.fill" : "chevron.right")
                     .font(.system(size: isDone ? 15 : 11, weight: .semibold))
-                    .foregroundStyle(isDone ? AthlyTheme.Color.success : AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(isDone ? AthlyTheme.Color.success : AthlyTheme.Color.text3)
             }
             .padding(10)
-            .background(AthlyTheme.Color.surfaceCard)
+            .background(AthlyTheme.Color.card)
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(AthlyTheme.Color.borderDark, lineWidth: 1)
+                    .stroke(AthlyTheme.Color.border, lineWidth: 1)
             )
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .opacity(isDone ? 0.55 : 1)
@@ -450,7 +449,7 @@ struct PlanView: View {
             Text("Descanso")
                 .font(AthlyTheme.Typography.medium(11))
         }
-        .foregroundStyle(AthlyTheme.Color.textTertiary)
+        .foregroundStyle(AthlyTheme.Color.text3)
         .frame(maxWidth: .infinity)
         .frame(height: 42)
         .overlay(
@@ -470,14 +469,14 @@ struct PlanView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Seu treino está sendo preparado")
                     .font(AthlyTheme.Typography.semibold(14))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                 Text("Isso pode levar até 3 minutos. Você será notificado quando estiver pronto.")
                     .font(AthlyTheme.Typography.body(12))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
             }
             Spacer()
         }
-        .padding(AthlyTheme.Spacing.sm)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
     }
 
@@ -486,7 +485,7 @@ struct PlanView: View {
     private var noGoalState: some View {
         VStack(spacing: 0) {
             weekStrip(interactive: false) { _ in }
-                .padding(.horizontal, AthlyTheme.Spacing.sm)
+                .padding(.horizontal, AthlyTheme.Space.s4)
                 .padding(.top, 8)
                 .opacity(0.4)
                 .disabled(true)
@@ -499,19 +498,18 @@ struct PlanView: View {
                     .foregroundStyle(AthlyTheme.Color.primary)
                     .frame(width: 72, height: 72)
                     .background(AthlyTheme.Color.primarySoft)
-                    .overlay(Circle().stroke(AthlyTheme.Color.primaryBorder, lineWidth: 1.5))
+                    .overlay(Circle().stroke(AthlyTheme.Color.primaryB, lineWidth: 1.5))
                     .clipShape(Circle())
-                    .shadow(color: AthlyTheme.Color.primaryGlow, radius: 20)
                     .padding(.bottom, 18)
 
                 Text("Sem meta definida")
                     .font(AthlyTheme.Typography.heading(16))
-                    .foregroundStyle(AthlyTheme.Color.textPrimary)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                     .padding(.bottom, 8)
 
                 Text("Responda à avaliação para criarmos seu plano de treino personalizado com base no seu nível e objetivos.")
                     .font(AthlyTheme.Typography.medium(12))
-                    .foregroundStyle(AthlyTheme.Color.textSecondary)
+                    .foregroundStyle(AthlyTheme.Color.text2)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 240)
                     .padding(.bottom, 24)
@@ -528,18 +526,17 @@ struct PlanView: View {
                     .foregroundStyle(.white)
                     .padding(.horizontal, 22)
                     .frame(height: 44)
-                    .background(AthlyTheme.Gradient.brand)
+                    .background(AthlyTheme.Gradient.grad)
                     .clipShape(Capsule())
-                    .shadow(color: AthlyTheme.Color.primaryGlow, radius: 12)
                 }
                 .buttonStyle(.plain)
 
                 Text("Leva apenas 2 minutos")
                     .font(AthlyTheme.Typography.medium(10))
-                    .foregroundStyle(AthlyTheme.Color.textTertiary)
+                    .foregroundStyle(AthlyTheme.Color.text3)
                     .padding(.top, 14)
             }
-            .padding(.horizontal, AthlyTheme.Spacing.sm)
+            .padding(.horizontal, AthlyTheme.Space.s4)
 
             Spacer()
             Spacer()
@@ -558,7 +555,7 @@ struct PlanView: View {
                  ? String(localized: "Último dia do seu período de teste")
                  : String(localized: "Período de teste: \(days) dias restantes"))
                 .font(AthlyTheme.Typography.semibold(13))
-                .foregroundColor(AthlyTheme.Color.textSecondary)
+                .foregroundColor(AthlyTheme.Color.text2)
             Spacer(minLength: 0)
         }
         .padding(.vertical, 10)
