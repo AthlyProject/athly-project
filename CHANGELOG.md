@@ -1,3 +1,11 @@
+## [1.22.6](https://github.com/AthlyProject/athly-project/compare/v1.22.5...v1.22.6) (2026-12-13)
+
+
+### Bug Fixes
+
+* history screen ([0cf1fc1](https://github.com/AthlyProject/athly-project/commit/0cf1fc1fa85b1b3f5ab75a66b1b5f90cfd006297))
+* run tracker screen ([7f88645](https://github.com/AthlyProject/athly-project/commit/7f886459f51f16e616f76faa68e61eea132e7dc8))
+
 ## [1.22.5](https://github.com/AthlyProject/athly-project/compare/v1.22.4...v1.22.5) (2026-12-13)
 
 
