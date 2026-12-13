@@ -18,7 +18,7 @@ struct HealthKitRunsView: View {
 
     @State private var selectedTab: HistoryTab
     @State private var historyEntries: [RunHistoryEntry] = []
-    @State private var prescribedRuns: [PrescribedRun] = []
+    @State private var planWeeks: [PlanWeek] = []
     @State private var localByWorkout: [String: RunSession] = [:]
     @State private var workoutToRepair: WorkoutModel?
 
@@ -62,15 +62,11 @@ struct HealthKitRunsView: View {
     private enum PrescribedRunSource {
         case health(HealthKitRunItem)
         case local(RunSession)
-        case missing(Date)
-
-        var startDate: Date {
-            switch self {
-            case .health(let run): return run.startDate
-            case .local(let session): return session.startDate
-            case .missing(let date): return date
-            }
-        }
+        /// Marked done or partial, but no run is linked.
+        case missing
+        case skipped
+        /// Still `scheduled` after its window to start closed.
+        case missed
     }
 
     private struct PrescribedRun: Identifiable {
@@ -78,6 +74,48 @@ struct HealthKitRunsView: View {
         let source: PrescribedRunSource
 
         var id: String { workout.id }
+
+        var executed: ExecutedRunValues? {
+            switch source {
+            case .health(let run): return ExecutedRunValues(run)
+            case .local(let session): return ExecutedRunValues(session)
+            case .missing: return ExecutedRunValues(savedOn: workout)
+            case .skipped, .missed: return nil
+            }
+        }
+
+        var outcome: PlanOutcome {
+            switch source {
+            case .skipped: return .skipped
+            case .missed: return .missed
+            default: return workout.status == .partial ? .partial : .done
+            }
+        }
+
+        var sourceLabel: String? {
+            switch source {
+            case .health: return String(localized: "Apple Health")
+            case .local: return "Athly"
+            case .missing, .skipped, .missed: return nil
+            }
+        }
+
+        var needsRunData: Bool {
+            if case .missing = source { return true }
+            return false
+        }
+    }
+
+    private struct PlanWeek: Identifiable {
+        let start: Date
+        let title: String
+        let items: [PrescribedRun]
+        let doneCount: Int
+        let plannedCount: Int
+        let runKm: Double
+        let plannedKm: Double?
+
+        var id: Date { start }
     }
 
     var body: some View {
@@ -159,7 +197,7 @@ struct HealthKitRunsView: View {
             }
             localByWorkout = byWorkout
             historyEntries = buildHistoryEntries
-            prescribedRuns = buildPrescribedRuns
+            planWeeks = buildPlanWeeks
         }
         .sheet(item: $workoutToRepair) { workout in
             WorkoutCompletionSheet(
@@ -227,7 +265,7 @@ struct HealthKitRunsView: View {
                 ProgressView()
                     .tint(AthlyTheme.Color.primary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if prescribedRuns.isEmpty {
+            } else if planWeeks.isEmpty {
                 emptyPrescribedContent
             } else {
                 prescribedRunsList
@@ -237,32 +275,23 @@ struct HealthKitRunsView: View {
 
     private var healthKitRunsList: some View {
         ScrollView {
-            LazyVStack(spacing: AthlyTheme.Space.s4) {
-                ForEach(historyEntries) { entry in
-                    switch entry {
-                    case .health(let run):
-                        NavigationLink {
-                            HealthKitRunDetailView(item: run)
-                        } label: {
-                            HealthKitRunCard(item: run)
-                        }
-                        .buttonStyle(.plain)
-                        .onAppear {
-                            Task { await viewModel.loadMoreIfNeeded(currentItem: run) }
-                        }
-                    case .local(let session):
-                        NavigationLink {
-                            RunSessionDetailView(session: session)
-                        } label: {
-                            LocalRunCard(session: session)
-                        }
-                        .buttonStyle(.plain)
+            LazyVStack(alignment: .leading, spacing: AthlyTheme.Space.s3) {
+                ForEach(Array(runWeeks.enumerated()), id: \.element.start) { index, week in
+                    HistoryWeekHeader(title: week.title, stats: [
+                        ("Corridas", "\(week.entries.count)"),
+                        ("Volume", "\(PlanVsRunMetric.km(week.km)) km")
+                    ])
+                    .padding(.top, index == 0 ? AthlyTheme.Space.s1 : AthlyTheme.Space.s5)
+
+                    HistoryGroup(items: week.entries) { entry in
+                        runRow(entry)
                     }
                 }
 
                 if viewModel.isLoadingMore {
                     ProgressView()
                         .tint(AthlyTheme.Color.primary)
+                        .frame(maxWidth: .infinity)
                         .padding(.vertical, AthlyTheme.Space.s5)
                 }
             }
@@ -273,36 +302,78 @@ struct HealthKitRunsView: View {
         .refreshable { await refreshData() }
     }
 
+    @ViewBuilder
+    private func runRow(_ entry: RunHistoryEntry) -> some View {
+        switch entry {
+        case .health(let run):
+            NavigationLink {
+                HealthKitRunDetailView(item: run)
+            } label: {
+                RunHistoryRow(startDate: run.startDate, executed: ExecutedRunValues(run), source: String(localized: "Apple Health"))
+            }
+            .buttonStyle(HistoryRowButtonStyle())
+            .onAppear {
+                Task { await viewModel.loadMoreIfNeeded(currentItem: run) }
+            }
+        case .local(let session):
+            NavigationLink {
+                RunSessionDetailView(session: session)
+            } label: {
+                RunHistoryRow(startDate: session.startDate, executed: ExecutedRunValues(session), source: "Athly", status: session.historyStatus)
+            }
+            .buttonStyle(HistoryRowButtonStyle())
+        }
+    }
+
+    private struct RunWeek {
+        let start: Date
+        let title: String
+        let entries: [RunHistoryEntry]
+        let km: Double
+    }
+
+    private var runWeeks: [RunWeek] {
+        let calendar = Self.weekCalendar
+        let thisWeek = calendar.dateInterval(of: .weekOfYear, for: Date())?.start
+        let grouped = Dictionary(grouping: historyEntries) { entry in
+            calendar.dateInterval(of: .weekOfYear, for: entry.startDate)?.start ?? calendar.startOfDay(for: entry.startDate)
+        }
+        return grouped.keys.sorted(by: >).map { start in
+            let entries = (grouped[start] ?? []).sorted { $0.startDate > $1.startDate }
+            let km = entries.reduce(0.0) { total, entry in
+                switch entry {
+                case .health(let run): return total + run.distanceKm
+                case .local(let session): return total + session.distanceMeters / 1000
+                }
+            }
+            return RunWeek(start: start, title: Self.weekTitle(start: start, thisWeek: thisWeek, calendar: calendar), entries: entries, km: km)
+        }
+    }
+
     private var prescribedRunsList: some View {
         ScrollView {
-            LazyVStack(spacing: AthlyTheme.Space.s4) {
-                ForEach(prescribedRuns) { item in
-                    switch item.source {
-                    case .health(let run):
+            LazyVStack(alignment: .leading, spacing: AthlyTheme.Space.s3) {
+                ForEach(Array(planWeeks.enumerated()), id: \.element.id) { index, week in
+                    HistoryWeekHeader(title: week.title, stats: [
+                        ("Treinos", "\(week.doneCount)/\(week.plannedCount)"),
+                        ("Volume", week.plannedKm.map {
+                            "\(PlanVsRunMetric.km(week.runKm)) / \(PlanVsRunMetric.km($0)) km"
+                        } ?? "\(PlanVsRunMetric.km(week.runKm)) km")
+                    ])
+                    .padding(.top, index == 0 ? AthlyTheme.Space.s1 : AthlyTheme.Space.s5)
+
+                    HistoryGroup(items: week.items) { item in
                         NavigationLink {
-                            HealthKitRunDetailView(item: run, prescribedWorkout: item.workout)
+                            destination(for: item)
                         } label: {
-                            PrescribedRunCard(workout: item.workout, item: run)
-                        }
-                        .buttonStyle(.plain)
-                    case .local(let session):
-                        NavigationLink {
-                            RunSessionDetailView(session: session, prescribedWorkout: item.workout)
-                        } label: {
-                            PrescribedLocalRunCard(workout: item.workout, session: session)
-                        }
-                        .buttonStyle(.plain)
-                    case .missing:
-                        NavigationLink {
-                            WorkoutDetailView(
+                            PlanHistoryRow(
                                 workout: item.workout,
-                                onComplete: { workoutToRepair = item.workout },
-                                onUnlink: { await planVM.uncompleteWorkout(item.workout, runStore: runStore) }
+                                outcome: item.outcome,
+                                executed: item.executed,
+                                needsRunData: item.needsRunData
                             )
-                        } label: {
-                            MissingPrescribedRunCard(workout: item.workout)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(HistoryRowButtonStyle())
                     }
                 }
             }
@@ -313,8 +384,24 @@ struct HealthKitRunsView: View {
         .refreshable { await refreshData() }
     }
 
+    @ViewBuilder
+    private func destination(for item: PrescribedRun) -> some View {
+        switch item.source {
+        case .health(let run):
+            HealthKitRunDetailView(item: run, prescribedWorkout: item.workout)
+        case .local(let session):
+            RunSessionDetailView(session: session, prescribedWorkout: item.workout)
+        case .missing, .skipped, .missed:
+            WorkoutDetailView(
+                workout: item.workout,
+                onComplete: { workoutToRepair = item.workout },
+                onUnlink: { await planVM.uncompleteWorkout(item.workout, runStore: runStore) }
+            )
+        }
+    }
+
     private var shouldShowPrescribedLoading: Bool {
-        if !prescribedRuns.isEmpty { return false }
+        if !planWeeks.isEmpty { return false }
         if case .idle = viewModel.state { return true }
         return (planVM.isLoading && planVM.allWorkouts.isEmpty)
             || viewModel.isInitialLoading
@@ -322,29 +409,78 @@ struct HealthKitRunsView: View {
             || viewModel.isResolvingLinkedRuns
     }
 
-    private var buildPrescribedRuns: [PrescribedRun] {
+    private static var weekCalendar: Calendar {
+        var calendar = Calendar.current
+        calendar.firstWeekday = 2 // segunda-feira, como o Plano
+        return calendar
+    }
+
+    private var buildPlanWeeks: [PlanWeek] {
         var runsById: [String: HealthKitRunItem] = [:]
         for run in viewModel.allKnownRuns {
             runsById[run.id] = run
         }
 
-        return planVM.allWorkouts.compactMap { workout in
-            guard workout.sportType == .running,
-                  workout.status == .done || workout.status == .partial else {
-                return nil
-            }
+        let calendar = Self.weekCalendar
+        let startOfToday = calendar.startOfDay(for: Date())
+        let runningWorkouts = planVM.allWorkouts.filter { $0.sportType == .running }
 
-            if let session = localSession(for: workout) {
-                return PrescribedRun(workout: workout, source: .local(session))
+        let items: [PrescribedRun] = runningWorkouts.compactMap { workout in
+            switch workout.status {
+            case .done, .partial:
+                if let session = localSession(for: workout) {
+                    return PrescribedRun(workout: workout, source: .local(session))
+                }
+                if let uuid = healthKitUUID(for: workout), let run = runsById[uuid] {
+                    return PrescribedRun(workout: workout, source: .health(run))
+                }
+                return PrescribedRun(workout: workout, source: .missing)
+            case .skipped:
+                return PrescribedRun(workout: workout, source: .skipped)
+            case .scheduled:
+                guard workout.parsedDate < startOfToday, !workout.canStartNow else { return nil }
+                return PrescribedRun(workout: workout, source: .missed)
             }
-
-            if let uuid = healthKitUUID(for: workout), let run = runsById[uuid] {
-                return PrescribedRun(workout: workout, source: .health(run))
-            }
-
-            return PrescribedRun(workout: workout, source: .missing(workout.parsedDate))
         }
-        .sorted { $0.source.startDate > $1.source.startDate }
+
+        let itemsByWeek = Dictionary(grouping: items) { item in
+            calendar.dateInterval(of: .weekOfYear, for: item.workout.parsedDate)?.start
+                ?? calendar.startOfDay(for: item.workout.parsedDate)
+        }
+        let workoutsByWeek = Dictionary(grouping: runningWorkouts) { workout in
+            calendar.dateInterval(of: .weekOfYear, for: workout.parsedDate)?.start
+                ?? calendar.startOfDay(for: workout.parsedDate)
+        }
+        let thisWeek = calendar.dateInterval(of: .weekOfYear, for: Date())?.start
+
+        return itemsByWeek.keys.sorted(by: >).map { start in
+            let weekItems = (itemsByWeek[start] ?? []).sorted { $0.workout.parsedDate > $1.workout.parsedDate }
+            let prescribed = workoutsByWeek[start] ?? []
+            let plannedKm = prescribed.compactMap { $0.plannedTargets.distanceKm }.reduce(0, +)
+            return PlanWeek(
+                start: start,
+                title: Self.weekTitle(start: start, thisWeek: thisWeek, calendar: calendar),
+                items: weekItems,
+                doneCount: prescribed.filter { $0.status == .done || $0.status == .partial }.count,
+                plannedCount: prescribed.count,
+                runKm: weekItems.compactMap { $0.executed?.distanceKm }.reduce(0, +),
+                plannedKm: plannedKm > 0 ? plannedKm : nil
+            )
+        }
+    }
+
+    private static func weekTitle(start: Date, thisWeek: Date?, calendar: Calendar) -> String {
+        if let thisWeek {
+            if start == thisWeek { return String(localized: "Esta semana") }
+            if let previous = calendar.date(byAdding: .weekOfYear, value: -1, to: thisWeek), start == previous {
+                return String(localized: "Semana passada")
+            }
+        }
+        let end = calendar.date(byAdding: .day, value: 6, to: start) ?? start
+        let formatter = DateIntervalFormatter()
+        formatter.locale = .current
+        formatter.dateTemplate = "dMMM"
+        return formatter.string(from: start, to: end)
     }
 
     private var buildHistoryEntries: [RunHistoryEntry] {
@@ -418,10 +554,10 @@ struct HealthKitRunsView: View {
             Image(systemName: "list.clipboard")
                 .font(.system(size: 48))
                 .foregroundStyle(AthlyTheme.Color.text3)
-            Text("Nenhum treino prescrito com corrida vinculada")
+            Text("Nenhum treino do plano para comparar")
                 .font(AthlyTheme.Typography.semibold(17))
                 .foregroundStyle(AthlyTheme.Color.text1)
-            Text("Quando um treino do plano for concluido com uma corrida do Apple Health, ele aparece aqui com o prescrito e o executado.")
+            Text("Quando um treino do plano passar, ele aparece aqui com o que foi prescrito ao lado do que você correu.")
                 .font(AthlyTheme.Typography.body(15))
                 .foregroundStyle(AthlyTheme.Color.text2)
                 .multilineTextAlignment(.center)
@@ -497,426 +633,443 @@ struct HealthKitRunsView: View {
     #endif
 }
 
-// MARK: - Card (estilo Fitness + Athly)
+// MARK: - History rows
 
-struct HealthKitRunCard: View {
-    let item: HealthKitRunItem
-
-    private var dateTimeText: String {
-        if Calendar.current.isDateInToday(item.startDate) {
-            item.startDate.formatted(date: .omitted, time: .shortened)
-        } else {
-            item.startDate.formatted(date: .abbreviated, time: .shortened)
-        }
-    }
+/// The one row anatomy for both History tabs: what and when on the left, the number that
+/// matters on the right. Everything else lives on the detail screen.
+struct HistoryRow<Subtitle: View, Trailing: View>: View {
+    let title: String
+    @ViewBuilder let subtitle: () -> Subtitle
+    @ViewBuilder let trailing: () -> Trailing
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(dateTimeText)
-                        .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.text3)
-                    HStack(spacing: 6) {
-                        Image(systemName: "figure.run")
-                            .font(.caption)
-                            .foregroundStyle(AthlyTheme.Color.primary)
-                        Text("Corrida")
-                            .font(AthlyTheme.Typography.semibold(17))
-                            .foregroundStyle(AthlyTheme.Color.text1)
-                    }
-                }
-                Spacer()
-            }
-
-            HStack(alignment: .top, spacing: 0) {
-                mainStat(value: item.formattedDuration, label: "Duracao")
-                Rectangle()
-                    .fill(AthlyTheme.Color.borderMid)
-                    .frame(width: 1, height: 44)
-                mainStat(value: "\(item.formattedDistance) km", label: "Distancia")
-                Rectangle()
-                    .fill(AthlyTheme.Color.borderMid)
-                    .frame(width: 1, height: 44)
-                mainStat(value: "\(item.formattedPace)/km", label: "Pace")
-            }
-            .padding(.vertical, 4)
-
-            HStack(spacing: 16) {
-                Label(
-                    String(format: "%.0f kcal", item.activeEnergyBurned),
-                    systemImage: "flame"
-                )
-                .font(AthlyTheme.Typography.body(12))
-                .foregroundStyle(AthlyTheme.Color.text2)
-
-                if let elevation = item.elevationGainMeters, elevation > 0 {
-                    Label(
-                        String(format: "%.0f m", elevation),
-                        systemImage: "mountain.2"
-                    )
-                    .font(AthlyTheme.Typography.body(12))
-                    .foregroundStyle(AthlyTheme.Color.text2)
-                }
-            }
-        }
-        .padding(AthlyTheme.Space.s4)
-        .athlyCard()
-    }
-
-    private func mainStat(value: String, label: LocalizedStringKey) -> some View {
-        VStack(spacing: 2) {
-            Text(value)
-                .font(AthlyTheme.Typography.semibold(16))
-                .foregroundStyle(AthlyTheme.Color.text1)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-            Text(label)
-                .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.text3)
-        }
-        .frame(maxWidth: .infinity)
-    }
-}
-
-struct LocalRunCard: View {
-    let session: RunSession
-
-    private var dateTimeText: String {
-        if Calendar.current.isDateInToday(session.startDate) {
-            session.startDate.formatted(date: .omitted, time: .shortened)
-        } else {
-            session.startDate.formatted(date: .abbreviated, time: .shortened)
-        }
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(dateTimeText)
-                        .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.text3)
-                    HStack(spacing: 6) {
-                        Image(systemName: "figure.run")
-                            .font(.caption)
-                            .foregroundStyle(AthlyTheme.Color.primary)
-                        Text("Corrida")
-                            .font(AthlyTheme.Typography.semibold(17))
-                            .foregroundStyle(AthlyTheme.Color.text1)
-                    }
-                }
-                Spacer()
-                syncBadge
-            }
-
-            HStack(alignment: .top, spacing: 0) {
-                mainStat(value: session.formattedDuration, label: "Duracao")
-                Rectangle()
-                    .fill(AthlyTheme.Color.borderMid)
-                    .frame(width: 1, height: 44)
-                mainStat(value: "\(session.formattedDistance) km", label: "Distancia")
-                Rectangle()
-                    .fill(AthlyTheme.Color.borderMid)
-                    .frame(width: 1, height: 44)
-                mainStat(value: "\(session.formattedPace)/km", label: "Pace")
-            }
-            .padding(.vertical, 4)
-
-            HStack(spacing: 16) {
-                Label(
-                    String(format: "%.0f kcal", session.caloriesBurned),
-                    systemImage: "flame"
-                )
-
-                if session.elevationGainMeters > 0 {
-                    Label(
-                        String(format: "%.0f m", session.elevationGainMeters),
-                        systemImage: "mountain.2"
-                    )
-                }
-            }
-            .font(AthlyTheme.Typography.body(12))
-            .foregroundStyle(AthlyTheme.Color.text2)
-        }
-        .padding(AthlyTheme.Space.s4)
-        .athlyCard()
-    }
-
-    private var syncBadge: some View {
-        let text: String
-        let icon: String
-        let color: Color
-        switch session.healthKitSyncStatus {
-        case .notRequested:
-            text = String(localized: "Somente Athly")
-            icon = "heart.slash"
-            color = AthlyTheme.Color.text2
-        case .synced:
-            text = String(localized: "Apple Health")
-            icon = "checkmark.circle.fill"
-            color = AthlyTheme.Color.success
-        case .failed:
-            text = String(localized: "Pendente")
-            icon = "exclamationmark.triangle.fill"
-            color = AthlyTheme.Color.warn
-        case .unavailable:
-            text = String(localized: "Local")
-            icon = "iphone"
-            color = AthlyTheme.Color.text2
-        case .pending:
-            text = String(localized: "Sincronizando")
-            icon = "arrow.triangle.2.circlepath"
-            color = AthlyTheme.Color.primary
-        case nil:
-            text = "Athly"
-            icon = "iphone"
-            color = AthlyTheme.Color.text2
-        }
-
-        return Label(text, systemImage: icon)
-            .font(AthlyTheme.Typography.body(11))
-            .foregroundStyle(color)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 5)
-            .background(color.opacity(0.14))
-            .clipShape(Capsule())
-    }
-
-    private func mainStat(value: String, label: LocalizedStringKey) -> some View {
-        VStack(spacing: 2) {
-            Text(value)
-                .font(AthlyTheme.Typography.semibold(16))
-                .foregroundStyle(AthlyTheme.Color.text1)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-            Text(label)
-                .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.text3)
-        }
-        .frame(maxWidth: .infinity)
-    }
-}
-
-struct PrescribedRunCard: View {
-    let workout: WorkoutModel
-    let item: HealthKitRunItem
-
-    private var dateTimeText: String {
-        if Calendar.current.isDateInToday(item.startDate) {
-            item.startDate.formatted(date: .omitted, time: .shortened)
-        } else {
-            item.startDate.formatted(date: .abbreviated, time: .shortened)
-        }
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: workout.sportType.sfSymbol)
-                    .font(.system(size: 16))
-                    .foregroundStyle(AthlyTheme.Color.primary)
-                    .frame(width: 22)
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(dateTimeText)
-                        .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.text3)
-                    Text(workout.title)
-                        .font(AthlyTheme.Typography.semibold(17))
-                        .foregroundStyle(AthlyTheme.Color.text1)
-                        .lineLimit(2)
-                    if let description = workout.description, !description.isEmpty {
-                        Text(description)
-                            .font(AthlyTheme.Typography.body(12))
-                            .foregroundStyle(AthlyTheme.Color.text2)
-                            .lineLimit(2)
-                    }
-                }
-
-                Spacer()
-
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
+        HStack(alignment: .center, spacing: AthlyTheme.Space.s3) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(AthlyTheme.Typography.semibold(16))
+                    .foregroundStyle(AthlyTheme.Color.text1)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                subtitle()
+                    .font(AthlyTheme.Typography.body(13))
                     .foregroundStyle(AthlyTheme.Color.text3)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
 
-            HStack(alignment: .top, spacing: 0) {
-                mainStat(value: item.formattedDuration, label: "Tempo")
-                Rectangle()
-                    .fill(AthlyTheme.Color.borderMid)
-                    .frame(width: 1, height: 44)
-                mainStat(value: "\(item.formattedDistance) km", label: "Distancia")
-                Rectangle()
-                    .fill(AthlyTheme.Color.borderMid)
-                    .frame(width: 1, height: 44)
-                mainStat(value: "\(item.formattedPace)/km", label: "Pace")
+            VStack(alignment: .trailing, spacing: 3) {
+                trailing()
             }
-            .padding(.vertical, 4)
+            .layoutPriority(1)
 
-            HStack(spacing: 14) {
-                Label("Prescrito", systemImage: "list.clipboard")
-                Label(String(format: "%.0f kcal", item.activeEnergyBurned), systemImage: "flame")
-            }
-            .font(AthlyTheme.Typography.body(12))
-            .foregroundStyle(AthlyTheme.Color.text2)
-        }
-        .padding(AthlyTheme.Space.s4)
-        .athlyCard()
-    }
-
-    private func mainStat(value: String, label: LocalizedStringKey) -> some View {
-        VStack(spacing: 2) {
-            Text(value)
-                .font(AthlyTheme.Typography.semibold(16))
-                .foregroundStyle(AthlyTheme.Color.text1)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-            Text(label)
-                .font(AthlyTheme.Typography.body(11))
+            Image(systemName: "chevron.right")
+                .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(AthlyTheme.Color.text3)
+                .accessibilityHidden(true)
         }
-        .frame(maxWidth: .infinity)
+        .padding(.horizontal, AthlyTheme.Space.s4)
+        .padding(.vertical, 14)
+        .frame(minHeight: 64)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
     }
 }
 
-struct PrescribedLocalRunCard: View {
-    let workout: WorkoutModel
-    let session: RunSession
-
-    private var dateTimeText: String {
-        if Calendar.current.isDateInToday(session.startDate) {
-            session.startDate.formatted(date: .omitted, time: .shortened)
-        } else {
-            session.startDate.formatted(date: .abbreviated, time: .shortened)
-        }
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: workout.sportType.sfSymbol)
-                    .font(.system(size: 16))
-                    .foregroundStyle(AthlyTheme.Color.primary)
-                    .frame(width: 22)
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(dateTimeText)
-                        .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.text3)
-                    Text(workout.title)
-                        .font(AthlyTheme.Typography.semibold(17))
-                        .foregroundStyle(AthlyTheme.Color.text1)
-                        .lineLimit(2)
-                    if let description = workout.description, !description.isEmpty {
-                        Text(description)
-                            .font(AthlyTheme.Typography.body(12))
-                            .foregroundStyle(AthlyTheme.Color.text2)
-                            .lineLimit(2)
-                    }
-                }
-
-                Spacer()
-
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(AthlyTheme.Color.text3)
-            }
-
-            HStack(alignment: .top, spacing: 0) {
-                mainStat(value: session.formattedDuration, label: "Tempo")
-                Rectangle()
-                    .fill(AthlyTheme.Color.borderMid)
-                    .frame(width: 1, height: 44)
-                mainStat(value: "\(session.formattedDistance) km", label: "Distancia")
-                Rectangle()
-                    .fill(AthlyTheme.Color.borderMid)
-                    .frame(width: 1, height: 44)
-                mainStat(value: "\(session.formattedPace)/km", label: "Pace")
-            }
-            .padding(.vertical, 4)
-
-            HStack(spacing: 14) {
-                Label("Prescrito", systemImage: "list.clipboard")
-                Label(syncText, systemImage: syncIcon)
-            }
-            .font(AthlyTheme.Typography.body(12))
-            .foregroundStyle(AthlyTheme.Color.text2)
-        }
-        .padding(AthlyTheme.Space.s4)
-        .athlyCard()
-    }
-
-    private var syncText: String {
-        switch session.healthKitSyncStatus {
-        case .notRequested: return String(localized: "Somente Athly")
-        case .synced: return String(localized: "Apple Health")
-        case .failed: return String(localized: "Pendente Apple Health")
-        case .unavailable: return String(localized: "Local Athly")
-        case .pending: return String(localized: "Sincronizando")
-        case nil: return "Athly"
-        }
-    }
-
-    private var syncIcon: String {
-        switch session.healthKitSyncStatus {
-        case .notRequested: return "heart.slash"
-        case .synced: return "checkmark.circle"
-        case .failed: return "exclamationmark.triangle"
-        case .unavailable: return "iphone"
-        case .pending: return "arrow.triangle.2.circlepath"
-        case nil: return "iphone"
-        }
-    }
-
-    private func mainStat(value: String, label: LocalizedStringKey) -> some View {
-        VStack(spacing: 2) {
-            Text(value)
-                .font(AthlyTheme.Typography.semibold(16))
-                .foregroundStyle(AthlyTheme.Color.text1)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-            Text(label)
-                .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.text3)
-        }
-        .frame(maxWidth: .infinity)
+/// Rows share one surface; the pressed row lifts one tone instead of the whole group.
+struct HistoryRowButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(configuration.isPressed ? AthlyTheme.Color.card : Color.clear)
+            .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dFast), value: configuration.isPressed)
     }
 }
 
-struct MissingPrescribedRunCard: View {
-    let workout: WorkoutModel
+/// A week's rows on one surface, separated by inset hairlines.
+struct HistoryGroup<Item: Identifiable, Row: View>: View {
+    let items: [Item]
+    @ViewBuilder let row: (Item) -> Row
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: workout.sportType.sfSymbol)
-                    .foregroundStyle(AthlyTheme.Color.primary)
-                    .frame(width: 22)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(workout.parsedDate.formatted(date: .abbreviated, time: .omitted))
-                        .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.text3)
-                    Text(workout.title)
-                        .font(AthlyTheme.Typography.semibold(17))
-                        .foregroundStyle(AthlyTheme.Color.text1)
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(AthlyTheme.Color.text3)
+        VStack(spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                row(item)
+                if index < items.count - 1 { RunDetailDivider() }
             }
+        }
+        .athlyCard()
+    }
+}
 
-            Label("Concluído sem dados de execução", systemImage: "exclamationmark.circle")
-                .font(AthlyTheme.Typography.body(13))
-                .foregroundStyle(AthlyTheme.Color.warn)
+/// History › Plano: the workout, its day and outcome, and the one comparison that matters.
+struct PlanHistoryRow: View {
+    let workout: WorkoutModel
+    let outcome: PlanOutcome
+    let executed: ExecutedRunValues?
+    let needsRunData: Bool
 
-            Label("Adicionar FIT, TCX, GPX ou corrida do Apple Health", systemImage: "doc.badge.plus")
+    var body: some View {
+        HistoryRow(title: workout.title) {
+            Text(HistoryRowFormat.day(workout.parsedDate)) + Text(" · ") +
+                Text(outcome.label).foregroundColor(outcome.color)
+        } trailing: {
+            trailing
+        }
+    }
+
+    /// Distance when the plan set one, else time; the run's value over the plan's, then Δ.
+    @ViewBuilder
+    private var trailing: some View {
+        let rows = PlanVsRunMetric.rows(planned: workout.plannedTargets, executed: executed)
+        let primary = rows.first { $0.kind == .distance && $0.planned != "—" }
+            ?? rows.first { $0.kind == .time && $0.planned != "—" }
+
+        if needsRunData && executed == nil {
+            Label("Adicionar dados", systemImage: "doc.badge.plus")
                 .font(AthlyTheme.Typography.semibold(13))
-                .foregroundStyle(AthlyTheme.Color.primary)
+                .foregroundStyle(AthlyTheme.Color.primaryInk)
+        } else if let primary {
+            let unit = primary.kind == .distance ? " km" : ""
+            if primary.executed == "—" {
+                Text(primary.planned + unit)
+                    .font(AthlyTheme.Typography.mono(14))
+                    .foregroundStyle(AthlyTheme.Color.text3)
+            } else {
+                (Text(primary.executed).foregroundColor(AthlyTheme.Color.text1)
+                    + Text(" / \(primary.planned)\(unit)").foregroundColor(AthlyTheme.Color.text3))
+                    .font(AthlyTheme.Typography.mono(14))
+                if let delta = primary.delta {
+                    Text(delta)
+                        .font(AthlyTheme.Typography.mono(12))
+                        .foregroundStyle(primary.onTarget == true ? AthlyTheme.Color.success : AthlyTheme.Color.warn)
+                }
+            }
+        } else if let executed {
+            Text("\(PlanVsRunMetric.km(executed.distanceKm)) km")
+                .font(AthlyTheme.Typography.mono(14))
+                .foregroundStyle(AthlyTheme.Color.text1)
+            Text(PlanVsRunMetric.clock(executed.durationSeconds))
+                .font(AthlyTheme.Typography.mono(12))
+                .foregroundStyle(AthlyTheme.Color.text3)
         }
-        .padding(AthlyTheme.Space.s4)
-        .athlyCard()
+    }
+}
+
+/// History › Corridas: the day, the time and source, the distance and pace.
+struct RunHistoryRow: View {
+    let startDate: Date
+    let executed: ExecutedRunValues
+    let source: String
+    /// Shown in place of the source when the run still needs attention (e.g. Apple Health pending).
+    var status: (text: String, color: Color)? = nil
+
+    var body: some View {
+        HistoryRow(title: HistoryRowFormat.day(startDate)) {
+            Text(startDate.formatted(date: .omitted, time: .shortened)) + Text(" · ") +
+                (status.map { Text($0.text).foregroundColor($0.color) } ?? Text(source))
+        } trailing: {
+            Text("\(PlanVsRunMetric.km(executed.distanceKm)) km")
+                .font(AthlyTheme.Typography.mono(14))
+                .foregroundStyle(AthlyTheme.Color.text1)
+            Text("\(RunSummaryFormatting.pace(executed.paceSecPerKm)) /km")
+                .font(AthlyTheme.Typography.mono(12))
+                .foregroundStyle(AthlyTheme.Color.text3)
+        }
+    }
+}
+
+enum HistoryRowFormat {
+    /// "qui., 11 de dez." — "Hoje" / "Ontem" when recent.
+    static func day(_ date: Date) -> String {
+        let calendar = Calendar.current
+        if calendar.isDateInToday(date) { return String(localized: "Hoje") }
+        if calendar.isDateInYesterday(date) { return String(localized: "Ontem") }
+        return date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+    }
+}
+
+extension RunSession {
+    /// The sync state worth flagging in a list row; nil when the run is fine where it is.
+    var historyStatus: (text: String, color: Color)? {
+        switch healthKitSyncStatus {
+        case .failed: return (String(localized: "Pendente Apple Health"), AthlyTheme.Color.warn)
+        case .pending: return (String(localized: "Sincronizando"), AthlyTheme.Color.text2)
+        default: return nil
+        }
+    }
+}
+
+// MARK: - Plano vs feito
+
+/// What the runner actually did, normalized from any source (Apple Health, Athly tracker, or the
+/// actuals saved on the workout).
+struct ExecutedRunValues: Equatable {
+    let distanceKm: Double
+    let durationSeconds: Double
+    let paceSecPerKm: Double
+
+    init(distanceKm: Double, durationSeconds: Double, paceSecPerKm: Double? = nil) {
+        self.distanceKm = distanceKm
+        self.durationSeconds = durationSeconds
+        if let paceSecPerKm, paceSecPerKm > 0, paceSecPerKm.isFinite {
+            self.paceSecPerKm = paceSecPerKm
+        } else {
+            self.paceSecPerKm = distanceKm > 0 ? durationSeconds / distanceKm : 0
+        }
+    }
+
+    init(_ run: HealthKitRunItem) {
+        self.init(distanceKm: run.distanceKm, durationSeconds: run.durationSeconds, paceSecPerKm: run.averagePaceSecondsPerKm)
+    }
+
+    init(_ session: RunSession) {
+        self.init(distanceKm: session.distanceMeters / 1000, durationSeconds: session.durationSeconds, paceSecPerKm: session.averagePaceSecondsPerKm)
+    }
+
+    /// Actuals stored on the workout itself (manual completion without a linked run).
+    init?(savedOn workout: WorkoutModel) {
+        guard let meters = workout.actualDistanceMeters, meters > 0 else { return nil }
+        self.init(distanceKm: meters / 1000, durationSeconds: workout.actualDurationSeconds ?? 0)
+    }
+}
+
+/// One metric compared: the plan's value, the run's value and how far apart they are.
+struct PlanVsRunMetric: Identifiable {
+    enum Kind { case distance, time, pace }
+
+    let kind: Kind
+    let planned: String
+    let executed: String
+    let delta: String?
+    /// nil when there is nothing to judge (no plan value or no run value).
+    let onTarget: Bool?
+
+    var id: Kind { kind }
+
+    /// Distance and time pass within 5%, pace within 5% of the slower bound: the same tolerance
+    /// `WorkoutObjectiveValidator` uses to decide a goal attempt.
+    static let tolerance = 0.05
+
+    static func rows(planned: PlannedTargets, executed: ExecutedRunValues?) -> [PlanVsRunMetric] {
+        [distance(planned.distanceKm, executed?.distanceKm),
+         time(planned.durationSeconds, executed?.durationSeconds),
+         pace(planned.paceMin, planned.paceMax, executed?.paceSecPerKm)]
+    }
+
+    private static func distance(_ plan: Double?, _ run: Double?) -> PlanVsRunMetric {
+        let planText = plan.map(km) ?? "—"
+        let runText = run.flatMap { $0 > 0 ? km($0) : nil } ?? "—"
+        guard let plan, plan > 0, let run, run > 0 else {
+            return PlanVsRunMetric(kind: .distance, planned: planText, executed: runText, delta: nil, onTarget: nil)
+        }
+        let ratio = (run - plan) / plan
+        let percent = Int((ratio * 100).rounded())
+        return PlanVsRunMetric(
+            kind: .distance, planned: planText, executed: runText,
+            delta: percent == 0 ? "0%" : "\(percent > 0 ? "+" : "−")\(abs(percent))%",
+            onTarget: abs(ratio) <= tolerance
+        )
+    }
+
+    private static func time(_ plan: Double?, _ run: Double?) -> PlanVsRunMetric {
+        let planText = plan.map(clock) ?? "—"
+        let runText = run.flatMap { $0 > 0 ? clock($0) : nil } ?? "—"
+        guard let plan, plan > 0, let run, run > 0 else {
+            return PlanVsRunMetric(kind: .time, planned: planText, executed: runText, delta: nil, onTarget: nil)
+        }
+        let diff = run - plan
+        let delta = abs(diff) < 30 ? "0:00" : "\(diff > 0 ? "+" : "−")\(clock(abs(diff)))"
+        return PlanVsRunMetric(kind: .time, planned: planText, executed: runText, delta: delta, onTarget: abs(diff) / plan <= tolerance)
+    }
+
+    private static func pace(_ lo: Double?, _ hi: Double?, _ run: Double?) -> PlanVsRunMetric {
+        let planText: String = {
+            guard let lo, let hi else { return "—" }
+            return lo == hi ? RunSummaryFormatting.pace(lo) : "\(RunSummaryFormatting.pace(lo))–\(RunSummaryFormatting.pace(hi))"
+        }()
+        let runText = run.flatMap { $0 > 0 ? RunSummaryFormatting.pace($0) : nil } ?? "—"
+        guard let lo, let hi, let run, run > 0, run.isFinite else {
+            return PlanVsRunMetric(kind: .pace, planned: planText, executed: runText, delta: nil, onTarget: nil)
+        }
+        // Positive = slower than the plan. Inside the range counts as zero.
+        let diff: Double = run > hi ? run - hi : (run < lo ? run - lo : 0)
+        let seconds = Int(diff.rounded())
+        let delta = abs(seconds) < 3 ? String(localized: "no alvo") : "\(seconds > 0 ? "+" : "−")\(abs(seconds))s"
+        return PlanVsRunMetric(kind: .pace, planned: planText, executed: runText, delta: delta, onTarget: abs(diff) <= hi * tolerance)
+    }
+
+    /// One decimal, locale-aware ("12,0" in pt-BR), so planned and run distances line up.
+    static func km(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(1)))
+    }
+
+    var isEmpty: Bool { planned == "—" && executed == "—" }
+
+    /// "48:30", or "1:05:00" from one hour.
+    static func clock(_ seconds: Double) -> String {
+        let total = Int(seconds.rounded())
+        let h = total / 3600, m = (total % 3600) / 60, s = total % 60
+        return h > 0 ? String(format: "%d:%02d:%02d", h, m, s) : String(format: "%d:%02d", m, s)
+    }
+}
+
+/// The compared table: one row per metric, columns Plano · Feito · Δ, every number in JetBrains Mono.
+struct PlanVsRunTable: View {
+    let planned: PlannedTargets
+    let executed: ExecutedRunValues?
+
+    private static let planWidth: CGFloat = 80
+    private static let runWidth: CGFloat = 62
+    private static let deltaWidth: CGFloat = 58
+
+    private var rows: [PlanVsRunMetric] {
+        PlanVsRunMetric.rows(planned: planned, executed: executed).filter { !$0.isEmpty }
+    }
+
+    var body: some View {
+        if !rows.isEmpty { table }
+    }
+
+    private var table: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: AthlyTheme.Space.s2) {
+                Spacer(minLength: 0)
+                columnHeader("Plano", width: Self.planWidth)
+                columnHeader("Feito", width: Self.runWidth)
+                columnHeader("Δ", width: Self.deltaWidth)
+            }
+            .padding(.bottom, 6)
+            .accessibilityHidden(true)
+
+            ForEach(rows) { row in
+                metricRow(row)
+            }
+        }
+    }
+
+    private func columnHeader(_ text: LocalizedStringKey, width: CGFloat) -> some View {
+        Text(text)
+            .font(AthlyTheme.Typography.mono(11))
+            .foregroundStyle(AthlyTheme.Color.text3)
+            .frame(width: width, alignment: .trailing)
+    }
+
+    private func metricRow(_ row: PlanVsRunMetric) -> some View {
+        HStack(spacing: AthlyTheme.Space.s2) {
+            HStack(spacing: 4) {
+                Text(label(row.kind))
+                    .foregroundStyle(AthlyTheme.Color.text2)
+                if let unit = unit(row.kind) {
+                    Text(unit).foregroundStyle(AthlyTheme.Color.text3)
+                }
+            }
+            .font(AthlyTheme.Typography.body(13))
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            value(row.planned, color: AthlyTheme.Color.text2, width: Self.planWidth)
+            value(row.executed, color: AthlyTheme.Color.text1, width: Self.runWidth)
+            value(row.delta ?? "", color: deltaColor(row), width: Self.deltaWidth)
+        }
+        .frame(minHeight: 30)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(label(row.kind)))
+        .accessibilityValue(accessibilityValue(row))
+    }
+
+    private func value(_ text: String, color: Color, width: CGFloat) -> some View {
+        Text(text)
+            .font(AthlyTheme.Typography.mono(13))
+            .foregroundStyle(color)
+            .lineLimit(1)
+            .minimumScaleFactor(0.75)
+            .frame(width: width, alignment: .trailing)
+    }
+
+    private func deltaColor(_ row: PlanVsRunMetric) -> Color {
+        switch row.onTarget {
+        case true?: return AthlyTheme.Color.success
+        case false?: return AthlyTheme.Color.warn
+        case nil: return AthlyTheme.Color.text3
+        }
+    }
+
+    private func label(_ kind: PlanVsRunMetric.Kind) -> LocalizedStringKey {
+        switch kind {
+        case .distance: return "Distância"
+        case .time: return "Tempo"
+        case .pace: return "Pace"
+        }
+    }
+
+    private func unit(_ kind: PlanVsRunMetric.Kind) -> String? {
+        switch kind {
+        case .distance: return "km"
+        case .time: return nil
+        case .pace: return "/km"
+        }
+    }
+
+    private func accessibilityValue(_ row: PlanVsRunMetric) -> String {
+        var parts = [String(localized: "plano \(row.planned)"), String(localized: "feito \(row.executed)")]
+        if let delta = row.delta { parts.append(delta) }
+        return parts.joined(separator: ", ")
+    }
+}
+
+/// How a prescribed workout ended up, for the History's plan tab.
+enum PlanOutcome {
+    case done, partial, skipped, missed
+
+    var label: String {
+        switch self {
+        case .done: return String(localized: "Concluído")
+        case .partial: return String(localized: "Parcial")
+        case .skipped: return String(localized: "Pulado")
+        case .missed: return String(localized: "Não feito")
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .done: return AthlyTheme.Color.success
+        case .partial: return AthlyTheme.Color.warn
+        case .skipped: return AthlyTheme.Color.dangerInk
+        case .missed: return AthlyTheme.Color.text2
+        }
+    }
+}
+
+/// A week heading with its totals, set on the page above the week's rows.
+struct HistoryWeekHeader: View {
+    let title: String
+    let stats: [(label: LocalizedStringKey, value: String)]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .font(AthlyTheme.Typography.heading(18))
+                .foregroundStyle(AthlyTheme.Color.text1)
+                .lineLimit(1)
+                .accessibilityAddTraits(.isHeader)
+            HStack(spacing: AthlyTheme.Space.s4) {
+                ForEach(Array(stats.enumerated()), id: \.offset) { _, stat in
+                    HStack(spacing: 5) {
+                        Text(stat.label)
+                            .font(AthlyTheme.Typography.body(12))
+                            .foregroundStyle(AthlyTheme.Color.text3)
+                        Text(stat.value)
+                            .font(AthlyTheme.Typography.mono(12))
+                            .foregroundStyle(AthlyTheme.Color.text2)
+                    }
+                }
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.85)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, AthlyTheme.Space.s1)
+        .accessibilityElement(children: .combine)
     }
 }
 

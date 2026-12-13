@@ -46,80 +46,43 @@ struct HealthKitRunDetailView: View {
                 .ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: AthlyTheme.Space.s5) {
-                    header
-
-                    if let prescribedWorkout {
-                        WorkoutPrescriptionSection(workout: prescribedWorkout)
-                    }
-
-                    if !coordinates.isEmpty {
-                        SummaryMapView(coordinates: coordinates)
-                            .allowsHitTesting(false)
-                            .frame(height: 200)
-                            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
-                            .padding(.horizontal, 16)
-                    } else if isLoadingDetail {
-                        ProgressView()
-                            .tint(AthlyTheme.Color.primary)
-                            .frame(height: 80)
-                    }
-
-                    RunStatsGrid(stats: .healthRun(item: item, splitCount: splitRows.count, avgHR: avgHR))
-
-                    let executedSegments = RunExecutedSegmentsSection.displayableSegments(
-                        segmentRecords,
-                        origin: segmentationOrigin
-                    )
-                    if !executedSegments.isEmpty {
-                        RunExecutedSegmentsSection(
-                            segments: executedSegments,
-                            origin: segmentationOrigin,
-                            confidence: segmentationConfidence
-                        )
-                    }
-
-                    if let segmentationReason {
-                        WorkoutSegmentationNotice(message: segmentationReason)
-                    }
-
-                    if !splitRows.isEmpty {
-                        RunSplitsSection(splits: splitRows.map {
-                            RunSplitRow(kilometer: $0.km, paceSecondsPerKm: $0.pace)
-                        })
-                    }
-
-                    if let reportURL {
-                        ShareLink(item: reportURL) {
-                            HStack {
-                                Image(systemName: "doc.text.magnifyingglass")
-                                Text("I.A Report")
-                            }
-                        }
-                        .buttonStyle(AthlySecondaryButtonStyle())
-                        .padding(.horizontal, 16)
-                    }
-
+                RunDetailContent(
+                    workoutTitle: prescribedWorkout?.title,
+                    startDate: item.startDate,
+                    sourceLabel: String(localized: "Apple Health"),
+                    prescribedWorkout: prescribedWorkout,
+                    executed: ExecutedRunValues(item),
+                    metrics: metrics,
+                    coordinates: coordinates,
+                    isLoadingRoute: isLoadingDetail,
+                    segments: segmentRecords,
+                    segmentationOrigin: segmentationOrigin,
+                    segmentationConfidence: segmentationConfidence,
+                    segmentationNotice: segmentationReason,
+                    splits: splitRows.map { RunSplitRow(kilometer: $0.km, paceSecondsPerKm: $0.pace) }
+                ) {
                     Button {
                         showCamera = true
                     } label: {
-                        HStack {
-                            Image(systemName: "camera.fill")
-                            Text("Foto com marca d'água")
-                        }
+                        Label("Foto com marca d'água", systemImage: "camera")
                     }
                     .buttonStyle(AthlySecondaryButtonStyle())
-                    .padding(.horizontal, 16)
-
-                    Spacer(minLength: AthlyTheme.Space.s6)
                 }
-                .padding(.top, 24)
             }
             .athlyTabBarContentClearance()
             .scrollContentBackground(.hidden)
         }
-        .navigationTitle("Detalhes")
+        .navigationTitle(item.startDate.formatted(.dateTime.day().month(.abbreviated)))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if let reportURL {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    ShareLink(item: reportURL) {
+                        Label("I.A Report", systemImage: "doc.text.magnifyingglass")
+                    }
+                }
+            }
+        }
         .task { await resolveDetail() }
         .fullScreenCover(isPresented: $showCamera) {
             CameraWatermarkView(data: WatermarkData(from: item, coordinates: coordinates, avgHR: avgHR))
@@ -242,18 +205,20 @@ struct HealthKitRunDetailView: View {
 
     // MARK: - Subviews
 
-    private var header: some View {
-        VStack(spacing: 8) {
-            Image(systemName: "figure.run.circle.fill")
-                .font(.system(size: 56))
-                .foregroundStyle(AthlyTheme.Color.primary)
-            Text("Corrida")
-                .font(AthlyTheme.Typography.heading(22))
-                .foregroundStyle(AthlyTheme.Color.text1)
-            Text(item.startDate.formatted(date: .abbreviated, time: .shortened))
-                .font(AthlyTheme.Typography.body(15))
-                .foregroundStyle(AthlyTheme.Color.text2)
+    private var metrics: [RunDetailMetric] {
+        var metrics: [RunDetailMetric] = []
+        if let elevation = item.elevationGainMeters, elevation > 0 {
+            metrics.append(RunDetailMetric(id: "elevation", icon: "mountain.2", value: "\(Int(elevation.rounded())) m", label: String(localized: "Elevação")))
         }
+        if item.activeEnergyBurned > 0 {
+            metrics.append(RunDetailMetric(id: "energy", icon: "flame", value: "\(Int(item.activeEnergyBurned.rounded())) kcal", label: String(localized: "Calorias")))
+        }
+        if let hr = avgHR ?? item.avgHR, hr > 0 {
+            metrics.append(RunDetailMetric(id: "hr", icon: "heart", value: "\(Int(hr.rounded())) bpm", label: String(localized: "FC méd.")))
+        }
+        if let max = item.maxHR, max > 0 {
+            metrics.append(RunDetailMetric(id: "hrmax", icon: "heart.fill", value: "\(Int(max.rounded())) bpm", label: String(localized: "FC máx.")))
+        }
+        return metrics
     }
-
 }

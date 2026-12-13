@@ -559,16 +559,7 @@ struct RunSummaryListSection<Content: View>: View {
             VStack(spacing: 0) {
                 content
             }
-            .background(
-                ZStack {
-                    AthlyTheme.Color.card
-                    LinearGradient(
-                        colors: [AthlyTheme.Color.primary.opacity(0.08), Color.clear],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                }
-            )
+            .background(AthlyTheme.Color.surface)
             .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)

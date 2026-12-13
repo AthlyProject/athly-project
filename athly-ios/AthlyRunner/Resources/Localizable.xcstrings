@@ -4,6 +4,9 @@
     "" : {
 
     },
+    " · " : {
+
+    },
     " (pulado)" : {
       "comment" : "Suffix appended to a segment label when it was skipped, e.g. 'Sprint 1 (pulado)'. Leading space is intentional.",
       "extractionState" : "stale",
@@ -24,6 +27,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : " (pulado)"
+          }
+        }
+      }
+    },
+    " / %@%@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : " / %1$@%2$@"
           }
         }
       }
@@ -196,6 +209,9 @@
           }
         }
       }
+    },
+    "%@ /km" : {
+
     },
     "%@ • %@" : {
       "localizations" : {
@@ -1888,6 +1904,29 @@
         }
       }
     },
+    "alvo %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "target %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alvo %@"
+          }
+        }
+      }
+    },
     "Amazfit / Zepp" : {
 
     },
@@ -2932,6 +2971,29 @@
         }
       }
     },
+    "Blocos" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blöcke"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocks"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocos"
+          }
+        }
+      }
+    },
     "Blocos do treino" : {
       "localizations" : {
         "de" : {
@@ -3442,6 +3504,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carregando"
+          }
+        }
+      }
+    },
+    "Carregando percurso" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strecke wird geladen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading route"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando percurso"
           }
         }
       }
@@ -4698,6 +4783,7 @@
     },
     "Corrida" : {
       "comment" : "Generic run label used in several run cards/headers",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6353,6 +6439,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elevacao"
+          }
+        }
+      }
+    },
+    "Elevação" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höhenmeter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elevation"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elevação"
           }
         }
       }
@@ -8113,6 +8222,29 @@
         }
       }
     },
+    "FC máx." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max. HF"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max HR"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FC máx."
+          }
+        }
+      }
+    },
     "FC maxima" : {
       "comment" : "Abbreviation of \"max heart rate\" (no accent in source)",
       "extractionState" : "stale",
@@ -8156,6 +8288,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FC máxima"
+          }
+        }
+      }
+    },
+    "FC méd." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ø HF"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avg HR"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FC méd."
           }
         }
       }
@@ -8226,6 +8381,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fechar"
+          }
+        }
+      }
+    },
+    "Feito" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelaufen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feito"
+          }
+        }
+      }
+    },
+    "feito %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gelaufen %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "done %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "feito %@"
           }
         }
       }
@@ -9917,6 +10118,29 @@
     "Km %@" : {
 
     },
+    "Km %lld" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Km %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Km %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Km %lld"
+          }
+        }
+      }
+    },
     "Lap" : {
       "comment" : "Segment label for an unnumbered lap.",
       "extractionState" : "stale",
@@ -10532,6 +10756,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Manter somente no Athly"
+          }
+        }
+      }
+    },
+    "Mapa do percurso" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streckenkarte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route map"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa do percurso"
           }
         }
       }
@@ -11451,6 +11698,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não consegui salvar"
+          }
+        }
+      }
+    },
+    "Não executado" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gelaufen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not run"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não executado"
+          }
+        }
+      }
+    },
+    "Não feito" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gelaufen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not done"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não feito"
           }
         }
       }
@@ -12390,7 +12683,30 @@
         }
       }
     },
+    "Nenhum treino do plano para comparar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Planeinheiten zum Vergleichen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No plan workouts to compare yet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum treino do plano para comparar"
+          }
+        }
+      }
+    },
     "Nenhum treino prescrito com corrida vinculada" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12658,6 +12974,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nível de Fadiga"
+          }
+        }
+      }
+    },
+    "no alvo" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "im Ziel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "on target"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no alvo"
           }
         }
       }
@@ -13445,6 +13784,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        }
+      }
+    },
+    "Ontem" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yesterday"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontem"
           }
         }
       }
@@ -14610,6 +14972,29 @@
         }
       }
     },
+    "plano %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "plan %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "plano %@"
+          }
+        }
+      }
+    },
     "Plano anual" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -14882,6 +15267,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plano pronto!"
+          }
+        }
+      }
+    },
+    "Plano vs feito" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan vs. gelaufen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan vs done"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano vs feito"
           }
         }
       }
@@ -15419,6 +15827,7 @@
       }
     },
     "Quando um treino do plano for concluido com uma corrida do Apple Health, ele aparece aqui com o prescrito e o executado." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15436,6 +15845,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quando um treino do plano for concluido com uma corrida do Apple Health, ele aparece aqui com o prescrito e o executado."
+          }
+        }
+      }
+    },
+    "Quando um treino do plano passar, ele aparece aqui com o que foi prescrito ao lado do que você correu." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobald der Tag einer Planeinheit vorbei ist, erscheint sie hier: was vorgegeben war, neben dem, was du gelaufen bist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once a plan workout's day has passed, it shows up here with what was prescribed next to what you ran."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando um treino do plano passar, ele aparece aqui com o que foi prescrito ao lado do que você correu."
           }
         }
       }
@@ -15489,7 +15920,6 @@
       }
     },
     "Reagendando treino…" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17080,6 +17510,29 @@
         }
       }
     },
+    "Semana passada" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Woche"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last week"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semana passada"
+          }
+        }
+      }
+    },
     "Semanas" : {
       "comment" : "Label: number of weeks in the plan",
       "extractionState" : "stale",
@@ -18493,6 +18946,7 @@
       }
     },
     "Splits" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -19157,7 +19611,6 @@
       }
     },
     "Tentar novamente" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20857,6 +21310,29 @@
         }
       }
     },
+    "Voltas" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laps"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltas"
+          }
+        }
+      }
+    },
     "Volume" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -21047,6 +21523,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zonas estimadas"
+          }
+        }
+      }
+    },
+    "Δ" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δ"
           }
         }
       }
