@@ -1,152 +1,64 @@
 import SwiftUI
 import MapKit
 
+/// After the stop: the run is saved, then shown whole — totals, where it went, how the pace and
+/// the ground moved, each kilometre — with the photo as the one thing left to do.
 struct RunSummaryView: View {
     @ObservedObject var viewModel: RunViewModel
     @EnvironmentObject private var runStore: RunStore
     @EnvironmentObject private var planVM: TrainingPlanViewModel
     @Environment(\.scenePhase) private var scenePhase
 
-    /// URL do .txt gerado pelo botão "I.A Report" (relatório para auditoria de pace/splits).
+    /// The raw run export (pace/splits audit), kept as a toolbar share action.
     @State private var reportURL: URL?
-    /// Apresenta a câmera com marca d'água em tela cheia.
     @State private var showCamera = false
 
+    private var isLoading: Bool { viewModel.isSaving && !viewModel.isSaved }
+
     var body: some View {
-        ZStack {
-            AthlyTheme.Color.bg
-                .ignoresSafeArea()
+        ZStack(alignment: .bottom) {
+            AthlyTheme.Color.bg.ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: AthlyTheme.Space.s5) {
-                    // Header
-                    VStack(spacing: 8) {
-                        Image(systemName: "checkmark.circle.fill")
-                            .font(.system(size: 56))
-                            .foregroundStyle(AthlyTheme.Color.success)
-
-                        Text("Corrida finalizada!")
-                            .font(AthlyTheme.Typography.heading(22))
-                            .foregroundStyle(AthlyTheme.Color.text1)
-
-                        if let result = viewModel.lastRunResult {
-                            Text(result.startDate.formatted(date: .abbreviated, time: .shortened))
-                                .font(AthlyTheme.Typography.body(15))
-                                .foregroundStyle(AthlyTheme.Color.text2)
-                        }
-                    }
-                    .padding(.top, 24)
-
+                VStack(alignment: .leading, spacing: AthlyTheme.Space.s6) {
+                    header
                     if let result = viewModel.lastRunResult {
-                        // Route map
-                        if !result.locations.isEmpty {
-                            summaryMap(locations: result.locations)
-                                .frame(height: 200)
-                                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
-                                .padding(.horizontal, 16)
-                        }
-
-                        // Stats grid
-                        RunStatsGrid(stats: .runResult(result))
-
-                        // Blocos do treino (tiros/recuperações) — pace por segmento real,
-                        // não diluído no split de km. Só aparece em treino estruturado.
-                        let blocks = RunExecutedSegmentsSection.displayableSegments(result.segmentRecords)
-                        if !blocks.isEmpty {
-                            RunExecutedSegmentsSection(
-                                segments: blocks,
-                                origin: .athlyTracker,
-                                confidence: .exact
-                            )
-                        }
-
-                        // Splits
-                        if !result.splits.isEmpty {
-                            RunSplitsSection(splits: result.splits.map { RunSplitRow(split: $0) })
+                        if isLoading {
+                            RunSummarySkeleton()
+                        } else {
+                            content(result)
                         }
                     }
+                }
+                .padding(.horizontal, AthlyTheme.Space.s4)
+                .padding(.top, AthlyTheme.Space.s2)
+                .padding(.bottom, 120)
+            }
+            .scrollIndicators(.hidden)
 
-                    // Save status + close action
-                    VStack(spacing: 12) {
-                        if viewModel.isSaving {
-                            HStack(spacing: 8) {
-                                ProgressView()
-                                    .tint(AthlyTheme.Color.primary)
-                                Text("Salvando corrida...")
-                                    .font(AthlyTheme.Typography.body(15))
-                                    .foregroundStyle(AthlyTheme.Color.text2)
-                            }
-                            .padding(.vertical, 8)
-                        } else if let error = viewModel.saveError {
-                            VStack(spacing: 10) {
-                                HStack(spacing: 6) {
-                                    Image(systemName: "heart.slash")
-                                        .font(.system(size: 14))
-                                    Text(error)
-                                        .font(AthlyTheme.Typography.body(13))
-                                }
-                                .foregroundStyle(AthlyTheme.Color.warn)
-                                .multilineTextAlignment(.center)
-
-                                if viewModel.healthKitWriteDenied {
-                                    Button("Abrir Ajustes") {
-                                        openAppSettings()
-                                    }
-                                    .buttonStyle(AthlySecondaryButtonStyle())
-                                }
-
-                                if viewModel.canRetryHealthKitSync {
-                                    Button {
-                                        Task { await viewModel.retryHealthKitSync(runStore: runStore) }
-                                    } label: {
-                                        Label("Tentar novamente", systemImage: "arrow.triangle.2.circlepath")
-                                    }
-                                    .buttonStyle(AthlySecondaryButtonStyle())
-                                    .disabled(viewModel.isSaving)
-                                }
-                            }
-                        }
-
-                        if let reportURL {
-                            ShareLink(item: reportURL) {
-                                HStack {
-                                    Image(systemName: "doc.text.magnifyingglass")
-                                    Text("I.A Report")
-                                }
-                            }
-                            .buttonStyle(AthlySecondaryButtonStyle())
-                        }
-
-                        if viewModel.lastRunResult != nil {
-                            Button {
-                                showCamera = true
-                            } label: {
-                                HStack {
-                                    Image(systemName: "camera.fill")
-                                    Text("Foto com marca d'água")
-                                }
-                            }
-                            .buttonStyle(AthlySecondaryButtonStyle())
-                        }
-
-                        Button {
-                            viewModel.dismissSummary()
-                        } label: {
-                            HStack {
-                                Image(systemName: viewModel.isSaved ? "checkmark.circle.fill" : "clock")
-                                Text(viewModel.isSaved ? String(localized: "Corrida salva!") : String(localized: "Salvando..."))
-                            }
-                        }
-                        .buttonStyle(AthlyGradientButtonStyle())
-                        .disabled(viewModel.isSaving)
+            footer
+        }
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(true)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                if let reportURL {
+                    ShareLink(item: reportURL) {
+                        Image(systemName: "doc.text.magnifyingglass")
+                            .foregroundStyle(AthlyTheme.Color.text2)
                     }
-                    .padding(.horizontal, AthlyTheme.Space.s5)
-                    .padding(.bottom, AthlyTheme.Layout.fullScreenBottomActionPadding)
+                    .accessibilityLabel("Exportar dados da corrida")
                 }
             }
-            .scrollContentBackground(.hidden)
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Concluir") { viewModel.dismissSummary() }
+                    .font(AthlyTheme.Typography.semibold(16))
+                    .foregroundStyle(viewModel.isSaving ? AthlyTheme.Color.text3 : AthlyTheme.Color.primaryInk)
+                    .disabled(viewModel.isSaving)
+            }
         }
-        .navigationBarBackButtonHidden(true)
+        .toolbarBackground(AthlyTheme.Color.bg, for: .navigationBar)
         .task {
             await viewModel.saveRun(runStore: runStore)
         }
@@ -194,10 +106,138 @@ struct RunSummaryView: View {
         }
     }
 
-    private func summaryMap(locations: [CLLocation]) -> some View {
-        let coords = locations.map { $0.coordinate }
-        return SummaryMapView(coordinates: coords)
+    // MARK: Header
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: AthlyTheme.Space.s2) {
+            Text("Corrida finalizada!")
+                .font(AthlyTheme.Typography.heading(28))
+                .tracking(-0.5)
+                .foregroundStyle(AthlyTheme.Color.text1)
+                .accessibilityAddTraits(.isHeader)
+            if let result = viewModel.lastRunResult {
+                Text(metaLine(result))
+                    .font(AthlyTheme.Typography.body(14))
+                    .foregroundStyle(AthlyTheme.Color.text2)
+            }
+            saveStatus
+        }
+    }
+
+    private func metaLine(_ result: RunResult) -> String {
+        let title = viewModel.pendingWorkout?.title ?? String(localized: "Corrida livre")
+        let day = result.startDate.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+        let time = result.startDate.formatted(date: .omitted, time: .shortened)
+        return "\(title) · \(day) · \(time)"
+    }
+
+    @ViewBuilder
+    private var saveStatus: some View {
+        if viewModel.isSaving {
+            HStack(spacing: 6) {
+                ProgressView().controlSize(.mini).tint(AthlyTheme.Color.primary)
+                Text("Salvando corrida…")
+            }
+            .font(AthlyTheme.Typography.semibold(12))
+            .foregroundStyle(AthlyTheme.Color.text2)
+        } else if let error = viewModel.saveError {
+            VStack(alignment: .leading, spacing: AthlyTheme.Space.s3) {
+                Label(error, systemImage: "exclamationmark.triangle")
+                    .font(AthlyTheme.Typography.semibold(12))
+                    .foregroundStyle(AthlyTheme.Color.warn)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: AthlyTheme.Space.s2) {
+                    if viewModel.healthKitWriteDenied {
+                        Button("Abrir Ajustes") { openAppSettings() }
+                            .buttonStyle(AthlySecondaryButtonStyle())
+                    }
+                    if viewModel.canRetryHealthKitSync {
+                        Button {
+                            Task { await viewModel.retryHealthKitSync(runStore: runStore) }
+                        } label: {
+                            Label("Tentar novamente", systemImage: "arrow.triangle.2.circlepath")
+                        }
+                        .buttonStyle(AthlySecondaryButtonStyle())
+                    }
+                }
+            }
+        } else if viewModel.isSaved {
+            Label("Salva no Histórico e no Apple Saúde", systemImage: "checkmark.circle")
+                .font(AthlyTheme.Typography.semibold(12))
+                .foregroundStyle(AthlyTheme.Color.success)
+        }
+    }
+
+    // MARK: Content
+
+    @ViewBuilder
+    private func content(_ result: RunResult) -> some View {
+        VStack(alignment: .leading, spacing: AthlyTheme.Space.s2) {
+            RunTotalsRow(items: [
+                (LocalizedFormatting.formattedDistanceKm(result.distanceMeters / 1000), "km"),
+                (PlanVsRunMetric.clock(result.durationSeconds), "tempo"),
+                (RunSummaryFormatting.pace(result.averagePaceSecondsPerKm), "ritmo médio")
+            ])
+            RunTotalsRow(items: secondaryTotals(result))
+        }
+
+        if result.locations.count >= 2 {
+            RunDetailSection(title: "Trajeto") {
+                SummaryMapView(coordinates: result.locations.map(\.coordinate))
+                    .allowsHitTesting(false)
+                    .frame(height: 210)
+                    .accessibilityLabel("Mapa do trajeto completo")
+            }
+        }
+
+        let samples = RunPaceElevationChart.samples(from: result)
+        if samples.count >= 3 {
+            RunDetailSection(title: "Ritmo e elevação") {
+                RunPaceElevationChart(samples: samples, duration: result.durationSeconds)
+                    .padding(AthlyTheme.Space.s3)
+            }
+        }
+
+        if !result.splits.isEmpty {
+            RunDetailSection(title: "Splits") {
+                RunPaceSplits(splits: result.splits.map { RunSplitRow(split: $0) }, marksFastest: true)
+            }
+        }
+    }
+
+    private func secondaryTotals(_ result: RunResult) -> [(String, LocalizedStringKey)] {
+        var items: [(String, LocalizedStringKey)] = [
+            ("\(Int(result.elevationGainMeters.rounded())) m", "elevação"),
+            ("\(Int(result.caloriesBurned.rounded()))", "kcal (estim.)")
+        ]
+        if let intervals = IntervalsOnTarget(records: result.segmentRecords, workout: viewModel.pendingWorkout) {
+            items.append(("\(intervals.onTarget)/\(intervals.total)", "tiros no alvo"))
+        }
+        return items
+    }
+
+    // MARK: Footer
+
+    private var footer: some View {
+        Button {
+            showCamera = true
+        } label: {
+            Label("Foto com marca d'água", systemImage: "camera")
+        }
+        .buttonStyle(AthlyGradientButtonStyle())
+        .disabled(!viewModel.isSaved || viewModel.lastRunResult == nil)
+        .padding(.horizontal, AthlyTheme.Space.s4)
+        .padding(.top, AthlyTheme.Space.s5)
+        .padding(.bottom, AthlyTheme.Space.s4)
+        .background(
+            LinearGradient(
+                stops: [.init(color: AthlyTheme.Color.bg.opacity(0), location: 0),
+                        .init(color: AthlyTheme.Color.bg, location: 0.3)],
+                startPoint: .top, endPoint: .bottom
+            )
+            .ignoresSafeArea()
             .allowsHitTesting(false)
+        )
     }
 
     private func openAppSettings() {
@@ -206,73 +246,264 @@ struct RunSummaryView: View {
     }
 }
 
-// MARK: - Shared Run Summary Components
+// MARK: - Summary pieces
 
-struct RunSummaryStat: Identifiable {
-    let id: String
-    let icon: String
-    let value: String
-    let label: String
-}
-
-extension Array where Element == RunSummaryStat {
-    static func runResult(_ result: RunResult) -> [RunSummaryStat] {
-        [
-            RunSummaryStat(id: "distance", icon: "ruler", value: String(format: "%.2f km", result.distanceMeters / 1000), label: String(localized: "Distancia")),
-            RunSummaryStat(id: "duration", icon: "clock", value: RunSummaryFormatting.duration(result.durationSeconds), label: String(localized: "Duracao")),
-            RunSummaryStat(id: "pace", icon: "speedometer", value: RunSummaryFormatting.paceWithUnit(result.averagePaceSecondsPerKm), label: String(localized: "Pace medio")),
-            RunSummaryStat(id: "elevation", icon: "mountain.2", value: String(format: "%.0f m", result.elevationGainMeters), label: String(localized: "Elevacao")),
-            RunSummaryStat(id: "calories", icon: "flame", value: String(format: "%.0f kcal", result.caloriesBurned), label: String(localized: "Calorias")),
-            RunSummaryStat(id: "splits", icon: "number", value: "\(result.splits.count)", label: String(localized: "Splits")),
-        ]
-    }
-
-    static func healthRun(item: HealthKitRunItem, splitCount: Int, avgHR: Double?) -> [RunSummaryStat] {
-        var stats: [RunSummaryStat] = [
-            RunSummaryStat(id: "distance", icon: "ruler", value: "\(item.formattedDistance) km", label: String(localized: "Distancia")),
-            RunSummaryStat(id: "duration", icon: "clock", value: item.formattedDuration, label: String(localized: "Duracao")),
-            RunSummaryStat(id: "pace", icon: "speedometer", value: "\(item.formattedPace) /km", label: String(localized: "Pace medio")),
-            RunSummaryStat(id: "calories", icon: "flame", value: String(format: "%.0f kcal", item.activeEnergyBurned), label: String(localized: "Calorias")),
-        ]
-        if let avgHR, avgHR > 0 {
-            stats.append(RunSummaryStat(id: "hr", icon: "heart", value: "\(Int(avgHR)) bpm", label: String(localized: "FC media")))
-        }
-        if splitCount > 0 {
-            stats.append(RunSummaryStat(id: "splits", icon: "number", value: "\(splitCount)", label: String(localized: "Splits")))
-        }
-        return stats
-    }
-}
-
-struct RunStatsGrid: View {
-    let stats: [RunSummaryStat]
+/// Three equal tiles: value over its unit.
+struct RunTotalsRow: View {
+    let items: [(String, LocalizedStringKey)]
 
     var body: some View {
-        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 16) {
-            ForEach(stats) { stat in
-                VStack(spacing: 8) {
-                    Image(systemName: stat.icon)
-                        .font(.title3)
-                        .foregroundStyle(AthlyTheme.Color.primary)
-
-                    Text(stat.value)
-                        .font(AthlyTheme.Typography.heading(20))
-                        .foregroundStyle(AthlyTheme.Color.text1)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
-
-                    Text(stat.label)
-                        .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.text2)
+        HStack(spacing: AthlyTheme.Space.s2) {
+            ForEach(0..<3, id: \.self) { index in
+                if index < items.count {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(items[index].0)
+                            .font(.custom("JetBrainsMono-Bold", size: 22))
+                            .foregroundStyle(AthlyTheme.Color.text1)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                        Text(items[index].1)
+                            .font(AthlyTheme.Typography.body(12))
+                            .foregroundStyle(AthlyTheme.Color.text2)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(AthlyTheme.Space.s3)
+                    .background(AthlyTheme.Color.surface)
+                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
+                            .stroke(AthlyTheme.Color.border, lineWidth: 1)
+                    )
+                    .accessibilityElement(children: .combine)
+                } else {
+                    Color.clear.frame(maxWidth: .infinity)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
-                .athlyCard()
             }
         }
-        .padding(.horizontal, 16)
     }
 }
+
+/// How many of the workout's intervals were run inside their target pace.
+struct IntervalsOnTarget {
+    let onTarget: Int
+    let total: Int
+
+    /// Records are written in playlist order, so the n-th record is the n-th prescribed step.
+    init?(records: [SegmentRecord], workout: WorkoutModel?) {
+        guard let steps = workout?.segments?.executionPlaylist() else { return nil }
+        let workSteps = steps.filter { $0.kind == .work && RunSegmentCardModel.paceRange($0.target) != nil }
+        guard !workSteps.isEmpty else { return nil }
+        var hits = 0
+        for (record, step) in zip(records, steps) where record.kind == step.kind && step.kind == .work {
+            guard !record.skipped, record.distanceMeters >= 100,
+                  let (lo, hi) = RunSegmentCardModel.paceRange(step.target) else { continue }
+            let pace = record.paceSecondsPerKm
+            if pace >= lo * (1 - PlanVsRunMetric.tolerance) && pace <= hi * (1 + PlanVsRunMetric.tolerance) {
+                hits += 1
+            }
+        }
+        onTarget = hits
+        total = workSteps.count
+    }
+}
+
+/// Placeholder blocks while the run is being saved.
+struct RunSummarySkeleton: View {
+    @State private var phase: CGFloat = -1
+
+    var body: some View {
+        VStack(spacing: AthlyTheme.Space.s3) {
+            block(height: 76)
+            block(height: 200)
+            block(height: 140)
+        }
+        .onAppear {
+            withAnimation(.linear(duration: 1.2).repeatForever(autoreverses: false)) { phase = 1 }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func block(height: CGFloat) -> some View {
+        RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
+            .fill(AthlyTheme.Color.card)
+            .overlay(
+                GeometryReader { proxy in
+                    LinearGradient(
+                        colors: [.clear, AthlyTheme.Color.card2, .clear],
+                        startPoint: .leading, endPoint: .trailing
+                    )
+                    .frame(width: proxy.size.width * 0.6)
+                    .offset(x: phase * proxy.size.width)
+                }
+            )
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
+            .frame(height: height)
+    }
+}
+
+/// Pace (line, faster is higher) over elevation (area) across the run's time.
+struct RunPaceElevationChart: View {
+    struct Sample: Equatable {
+        let t: Double
+        let pace: Double
+        let altitude: Double
+    }
+
+    let samples: [Sample]
+    let duration: Double
+
+    private let left: CGFloat = 34, right: CGFloat = 40, top: CGFloat = 10, bottom: CGFloat = 22
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: AthlyTheme.Space.s2) {
+            Canvas { context, size in
+                draw(in: &context, size: size)
+            }
+            .frame(height: 150)
+            .accessibilityElement()
+            .accessibilityLabel("Gráfico de ritmo e perfil de elevação ao longo da corrida")
+
+            HStack(spacing: AthlyTheme.Space.s4) {
+                legend(swatch: Capsule().fill(AthlyTheme.Color.primary).frame(width: 18, height: 3),
+                       text: "Ritmo (mais alto = mais rápido)")
+                legend(swatch: RoundedRectangle(cornerRadius: 3).fill(AthlyTheme.Color.text2.opacity(0.28)).frame(width: 18, height: 10),
+                       text: "Elevação")
+            }
+            .accessibilityHidden(true)
+        }
+    }
+
+    private func legend(swatch: some View, text: LocalizedStringKey) -> some View {
+        HStack(spacing: 6) {
+            swatch
+            Text(text)
+                .font(AthlyTheme.Typography.body(12))
+                .foregroundStyle(AthlyTheme.Color.text2)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+    }
+
+    private var paceBounds: (Double, Double) {
+        let paces = samples.map(\.pace).sorted()
+        // Trim the extremes so one GPS hiccup does not flatten the line.
+        let lo = paces[Int(Double(paces.count - 1) * 0.05)]
+        let hi = paces[Int(Double(paces.count - 1) * 0.95)]
+        let floor = (lo / 60).rounded(.down) * 60
+        let ceil = max((hi / 60).rounded(.up) * 60, floor + 60)
+        return (floor, ceil)
+    }
+
+    private var altitudeBounds: (Double, Double) {
+        let alts = samples.map(\.altitude)
+        let lo = alts.min() ?? 0, hi = alts.max() ?? 0
+        let pad = max(2, (hi - lo) * 0.15)
+        return (lo - pad, hi + pad)
+    }
+
+    private func draw(in context: inout GraphicsContext, size: CGSize) {
+        let plotW = size.width - left - right
+        let plotH = size.height - top - bottom
+        guard plotW > 0, plotH > 0 else { return }
+        let tMax = max(60, duration, samples.last?.t ?? 0)
+        let (pMin, pMax) = paceBounds
+        let (aMin, aMax) = altitudeBounds
+        func x(_ t: Double) -> CGFloat { left + plotW * CGFloat(t / tMax) }
+        func yPace(_ p: Double) -> CGFloat { top + plotH * CGFloat((min(pMax, max(pMin, p)) - pMin) / (pMax - pMin)) }
+        func yAlt(_ a: Double) -> CGFloat { top + plotH * CGFloat(1 - (a - aMin) / max(1, aMax - aMin)) }
+
+        // Grid
+        for f in [0.0, 0.5, 1.0] {
+            var line = Path()
+            let y = top + plotH * f
+            line.move(to: CGPoint(x: left, y: y))
+            line.addLine(to: CGPoint(x: left + plotW, y: y))
+            context.stroke(line, with: .color(.white.opacity(0.07)), lineWidth: 1)
+        }
+
+        // Elevation area
+        var area = Path()
+        area.move(to: CGPoint(x: x(samples[0].t), y: top + plotH))
+        for s in samples { area.addLine(to: CGPoint(x: x(s.t), y: yAlt(s.altitude))) }
+        area.addLine(to: CGPoint(x: x(samples[samples.count - 1].t), y: top + plotH))
+        area.closeSubpath()
+        context.fill(area, with: .color(AthlyTheme.Color.text2.opacity(0.22)))
+        var ridge = Path()
+        for (i, s) in samples.enumerated() {
+            let p = CGPoint(x: x(s.t), y: yAlt(s.altitude))
+            i == 0 ? ridge.move(to: p) : ridge.addLine(to: p)
+        }
+        context.stroke(ridge, with: .color(AthlyTheme.Color.text2.opacity(0.5)), lineWidth: 1)
+
+        // Pace line
+        var pace = Path()
+        for (i, s) in samples.enumerated() {
+            let p = CGPoint(x: x(s.t), y: yPace(s.pace))
+            i == 0 ? pace.move(to: p) : pace.addLine(to: p)
+        }
+        context.stroke(pace, with: .color(AthlyTheme.Color.primary),
+                       style: StrokeStyle(lineWidth: 2.25, lineCap: .round, lineJoin: .round))
+
+        // Axes labels
+        let labelColor = AthlyTheme.Color.text2
+        let paceSteps = Int((pMax - pMin) / 60)
+        let stride = max(1, paceSteps / 3)
+        for minute in Swift.stride(from: Int(pMin / 60), through: Int(pMax / 60), by: stride) {
+            let text = Text("\(minute):00").font(AthlyTheme.Typography.mono(10)).foregroundColor(labelColor)
+            context.draw(text, at: CGPoint(x: left - 6, y: yPace(Double(minute * 60))), anchor: .trailing)
+        }
+        let altHigh = Text("\(Int(aMax.rounded())) m").font(AthlyTheme.Typography.mono(9)).foregroundColor(labelColor)
+        let altLow = Text("\(Int(aMin.rounded())) m").font(AthlyTheme.Typography.mono(9)).foregroundColor(labelColor)
+        context.draw(altHigh, at: CGPoint(x: left + plotW + 4, y: top + 4), anchor: .leading)
+        context.draw(altLow, at: CGPoint(x: left + plotW + 4, y: top + plotH - 4), anchor: .leading)
+        let start = Text("0:00").font(AthlyTheme.Typography.mono(10)).foregroundColor(labelColor)
+        let end = Text(PlanVsRunMetric.clock(duration)).font(AthlyTheme.Typography.mono(10)).foregroundColor(labelColor)
+        context.draw(start, at: CGPoint(x: left, y: size.height - 2), anchor: .bottomLeading)
+        context.draw(end, at: CGPoint(x: left + plotW, y: size.height - 2), anchor: .bottomTrailing)
+    }
+
+    /// One sample every ~15 s of moving time: pace over a 30 s window, altitude at the sample.
+    static func samples(from result: RunResult) -> [Sample] {
+        let locations = result.locations.filter { $0.horizontalAccuracy >= 0 && $0.horizontalAccuracy < 50 }
+        guard locations.count >= 3, let first = locations.first else { return [] }
+        let paused = result.pauseIntervals
+        func pausedBefore(_ date: Date) -> Double {
+            paused.reduce(0) { total, interval in
+                guard interval.start < date else { return total }
+                return total + min(date, interval.end).timeIntervalSince(interval.start)
+            }
+        }
+        var cumulative: [Double] = [0]
+        for i in 1..<locations.count {
+            cumulative.append(cumulative[i - 1] + locations[i].distance(from: locations[i - 1]))
+        }
+        var samples: [Sample] = []
+        var nextT = 0.0
+        var windowStart = 0
+        for i in 0..<locations.count {
+            let t = locations[i].timestamp.timeIntervalSince(first.timestamp) - pausedBefore(locations[i].timestamp)
+            guard t >= nextT else { continue }
+            while windowStart < i,
+                  locations[i].timestamp.timeIntervalSince(locations[windowStart].timestamp) > 30 {
+                windowStart += 1
+            }
+            let meters = cumulative[i] - cumulative[windowStart]
+            let seconds = locations[i].timestamp.timeIntervalSince(locations[windowStart].timestamp)
+            if meters > 20, seconds > 5 {
+                let pace = seconds / (meters / 1000)
+                if pace > 120, pace < 1200 {
+                    samples.append(Sample(t: t, pace: pace, altitude: locations[i].altitude))
+                }
+            }
+            nextT = t + 15
+        }
+        return samples
+    }
+}
+
+// MARK: - Shared Run Summary Components
 
 struct RunSplitRow {
     let kilometer: Int
@@ -296,38 +527,6 @@ struct RunSplitRow {
     init(split: KmSplit) {
         self.kilometer = split.kilometer
         self.paceSecondsPerKm = split.paceSecondsPerKm
-    }
-}
-
-struct RunSplitsSection: View {
-    let splits: [RunSplitRow]
-
-    var body: some View {
-        RunSummaryListSection(title: "Splits") {
-            ForEach(Array(splits.enumerated()), id: \.offset) { index, split in
-                HStack {
-                    Text("Km \(split.kilometer)")
-                        .font(AthlyTheme.Typography.medium(16))
-                        .foregroundStyle(AthlyTheme.Color.text1)
-
-                    Spacer()
-
-                    Text(RunSummaryFormatting.pace(split.paceSecondsPerKm))
-                        .font(.custom("SpaceGrotesk-SemiBold", size: 16).monospacedDigit())
-                        .foregroundStyle(AthlyTheme.Color.primary)
-
-                    Text("/km")
-                        .font(AthlyTheme.Typography.body(12))
-                        .foregroundStyle(AthlyTheme.Color.text2)
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-
-                if index < splits.count - 1 {
-                    RunSummaryDivider()
-                }
-            }
-        }
     }
 }
 
@@ -428,25 +627,6 @@ struct RunExecutedSegmentsSection: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-    }
-}
-
-struct WorkoutSegmentationNotice: View {
-    let message: String
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 10) {
-            Image(systemName: "info.circle.fill")
-                .foregroundStyle(AthlyTheme.Color.warn)
-            Text(message)
-                .font(AthlyTheme.Typography.body(12))
-                .foregroundStyle(AthlyTheme.Color.text2)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-        }
-        .padding(14)
-        .athlyCard()
-        .padding(.horizontal, 16)
     }
 }
 

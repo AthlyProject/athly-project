@@ -656,6 +656,8 @@ struct RunBlockRow: View {
 /// reads at a glance. The fastest kilometre carries the only emphasis.
 struct RunPaceSplits: View {
     let splits: [RunSplitRow]
+    /// Tags the fastest kilometre "Mais rápido" (post-run summary).
+    var marksFastest = false
 
     private var paces: [Double] { splits.map(\.paceSecondsPerKm).filter { $0 > 0 && $0.isFinite } }
 
@@ -684,6 +686,18 @@ struct RunPaceSplits: View {
                         .frame(width: 44, alignment: .trailing)
                 }
                 .frame(minHeight: 22)
+                .overlay(alignment: .bottomLeading) {
+                    if isFastest && marksFastest {
+                        Label("Mais rápido", systemImage: "bolt.fill")
+                            .font(AthlyTheme.Typography.semibold(11))
+                            .foregroundStyle(AthlyTheme.Color.success)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 2)
+                            .background(Capsule().fill(AthlyTheme.Color.successSoft))
+                            .offset(x: 34, y: 20)
+                    }
+                }
+                .padding(.bottom, isFastest && marksFastest ? 22 : 0)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Km \(split.kilometer)"))
                 .accessibilityValue(Text("\(RunSummaryFormatting.pace(split.paceSecondsPerKm)) /km"))

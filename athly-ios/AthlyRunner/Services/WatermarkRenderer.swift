@@ -10,7 +10,9 @@ enum WatermarkRenderer {
     /// Rende a `WatermarkOverlayView` no tamanho exato da foto e a desenha por cima. Como a
     /// overlay é dimensionada por `scale` relativo à largura, ela fica proporcional em qualquer
     /// resolução de foto.
-    static func compose(photo: UIImage, style: WatermarkStyle, data: WatermarkData) -> UIImage {
+    static func compose(photo original: UIImage, style: WatermarkStyle, data: WatermarkData) -> UIImage {
+        // The preview frame is 4:5; the saved photo is cropped the same way so it matches.
+        let photo = cropToPortrait(original)
         let size = photo.size
         guard size.width > 0, size.height > 0 else { return photo }
 
@@ -28,6 +30,21 @@ enum WatermarkRenderer {
         return composer.image { _ in
             photo.draw(in: CGRect(origin: .zero, size: size))
             overlayImage?.draw(in: CGRect(origin: .zero, size: size))
+        }
+    }
+
+    /// Center-crops to the 4:5 frame the photo screen shows (also normalises orientation).
+    static func cropToPortrait(_ image: UIImage, ratio: CGFloat = 4.0 / 5.0) -> UIImage {
+        let size = image.size
+        guard size.width > 0, size.height > 0 else { return image }
+        let target: CGSize = size.width / size.height > ratio
+            ? CGSize(width: size.height * ratio, height: size.height)
+            : CGSize(width: size.width, height: size.width / ratio)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = image.scale
+        format.opaque = true
+        return UIGraphicsImageRenderer(size: target, format: format).image { _ in
+            image.draw(at: CGPoint(x: (target.width - size.width) / 2, y: (target.height - size.height) / 2))
         }
     }
 

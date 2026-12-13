@@ -115,6 +115,36 @@ final class RunTracker: ObservableObject {
         advanceSegment(skipped: true)
     }
 
+    // MARK: - Laps
+
+    /// Voltas marcadas pelo corredor no botão "Volta" (independentes dos splits por km).
+    @Published private(set) var laps: [ActivityLap] = []
+    private var lapStartDistance: Double = 0
+    private var lapStartElapsed: TimeInterval = 0
+    private var lapStartDate: Date?
+
+    /// Fecha a volta em andamento e abre a próxima. Devolve a volta fechada, ou `nil` quando
+    /// não há corrida ativa ou a volta ainda não tem conteúdo.
+    @discardableResult
+    func markLap(at now: Date = Date()) -> ActivityLap? {
+        guard state == .running || state == .paused else { return nil }
+        let distance = max(0, distanceMeters - lapStartDistance)
+        let duration = max(0, elapsedTime - lapStartElapsed)
+        guard distance > 0 || duration >= 1 else { return nil }
+        let lap = ActivityLap(
+            index: laps.count + 1,
+            startDate: lapStartDate ?? startTime ?? now,
+            endDate: now,
+            distanceMeters: distance,
+            durationSeconds: duration
+        )
+        laps.append(lap)
+        lapStartDistance = distanceMeters
+        lapStartElapsed = elapsedTime
+        lapStartDate = now
+        return lap
+    }
+
     func configureTargetAlert(_ alert: RunTargetAlert?) {
         targetAlert = alert
         targetAlertFired = false
@@ -226,7 +256,8 @@ final class RunTracker: ObservableObject {
             locations: locations,
             splits: buildSplits(),
             segmentRecords: segmentRecords,
-            pauseIntervals: pauseIntervals
+            pauseIntervals: pauseIntervals,
+            laps: laps
         )
 
         LiveActivityManager.shared.endActivity()
@@ -275,6 +306,10 @@ final class RunTracker: ObservableObject {
         recentSpeedMps = 0
         lastResumeDate = nil
         lastLiveActivityPush = .distantPast
+        laps = []
+        lapStartDistance = 0
+        lapStartElapsed = 0
+        lapStartDate = nil
     }
 
     private func recordCompletedSegment(_ segment: ActiveSegment, endDate: Date, skipped: Bool) {

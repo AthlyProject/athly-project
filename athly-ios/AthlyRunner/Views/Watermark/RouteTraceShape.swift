@@ -10,12 +10,27 @@ struct RouteTraceShape: Shape {
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
-        guard coordinates.count >= 2 else { return path }
+        let points = Self.project(coordinates, in: rect)
+        guard let first = points.first else { return path }
+        path.move(to: first)
+        for point in points.dropFirst() { path.addLine(to: point) }
+        return path
+    }
+
+    /// First and last point of the trace, in the same projection as the path.
+    static func endpoints(of coordinates: [CLLocationCoordinate2D], in rect: CGRect) -> [CGPoint] {
+        let points = project(coordinates, in: rect)
+        guard let first = points.first, let last = points.last else { return [] }
+        return [first, last]
+    }
+
+    static func project(_ coordinates: [CLLocationCoordinate2D], in rect: CGRect) -> [CGPoint] {
+        guard coordinates.count >= 2 else { return [] }
 
         let lats = coordinates.map(\.latitude)
         let lons = coordinates.map(\.longitude)
         guard let minLat = lats.min(), let maxLat = lats.max(),
-              let minLon = lons.min(), let maxLon = lons.max() else { return path }
+              let minLon = lons.min(), let maxLon = lons.max() else { return [] }
 
         let latRange = max(maxLat - minLat, 1e-9)
         let lonRange = max(maxLon - minLon, 1e-9)
@@ -43,10 +58,6 @@ struct RouteTraceShape: Shape {
             return CGPoint(x: x, y: y)
         }
 
-        path.move(to: point(coordinates[0]))
-        for coord in coordinates.dropFirst() {
-            path.addLine(to: point(coord))
-        }
-        return path
+        return coordinates.map(point)
     }
 }

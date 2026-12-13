@@ -840,8 +840,39 @@ final class RunInitializationTests: XCTestCase {
         XCTAssertTrue(vm.tracker.playlist.isEmpty)
         XCTAssertEqual(vm.tracker.workoutTitle, "")
         vm.prepareWorkout(try workout())
+        XCTAssertEqual(vm.startRun(), .started)
         vm.discardRun()
-        XCTAssertNil(vm.pendingWorkout)
-        XCTAssertTrue(vm.tracker.playlist.isEmpty)
+        // Discarding throws the run away but keeps the workout loaded, so a false start can be retried.
+        XCTAssertEqual(vm.pendingWorkout?.id, "today")
+        XCTAssertFalse(vm.tracker.playlist.isEmpty)
+        XCTAssertFalse(vm.isActive)
+        XCTAssertFalse(vm.showSummary)
+    }
+}
+
+@MainActor
+final class RunStartAndDiscardTests: XCTestCase {
+    private func workout(segments: Bool) throws -> WorkoutModel {
+        let tree = segments
+            ? #","segments":{"schemaVersion":1,"sport":"running","segments":[{"id":"a","kind":"work","label":"Tiro","end":{"by":"distanceM","value":400}}]}"#
+            : ""
+        let json = #"{"id":"w1","date":"2026-12-10","sportType":"running","title":"Intervalado","blocks":[],"status":"scheduled""# + tree + "}"
+        return try JSONDecoder().decode(WorkoutModel.self, from: Data(json.utf8))
+    }
+
+    func testPreflightRefusesWorkoutWithoutStructureBeforeCountdown() throws {
+        let vm = RunViewModel(locationManager: LocationManager())
+        XCTAssertTrue(vm.prepareWorkout(try workout(segments: false)))
+        XCTAssertEqual(vm.startPreflight(), .workoutUnavailable)
+    }
+
+    func testDiscardKeepsWorkoutLoadedForRetry() throws {
+        let vm = RunViewModel(locationManager: LocationManager())
+        XCTAssertTrue(vm.prepareWorkout(try workout(segments: true)))
+        vm.discardRun()
+        XCTAssertEqual(vm.pendingWorkout?.id, "w1")
+        XCTAssertEqual(vm.tracker.playlist.count, 1)
+        XCTAssertFalse(vm.showSummary)
+        XCTAssertNil(vm.lastRunResult)
     }
 }

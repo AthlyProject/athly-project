@@ -69,6 +69,17 @@ final class RunViewModel: ObservableObject {
     var isPaused: Bool { tracker.state == .paused }
     var isActive: Bool { tracker.state == .running || tracker.state == .paused }
 
+    /// The checks `startRun` makes, without starting: lets the countdown run only for a run
+    /// that can actually begin. Side-effect free.
+    func startPreflight() -> StartOutcome {
+        guard !isActive, !showSummary, !isSaving else { return .busy }
+        if let workout = pendingWorkout, workout.segments?.executionPlaylist()?.isEmpty != false {
+            return .workoutUnavailable
+        }
+        guard locationManager.hasPermission, locationManager.currentLocation != nil else { return .locationUnavailable }
+        return .started
+    }
+
     @discardableResult
     func startRun() -> StartOutcome {
         guard !isActive, !showSummary, !isSaving else { return .busy }
@@ -109,14 +120,18 @@ final class RunViewModel: ObservableObject {
         targetAlert = nil
     }
 
+    /// Throws the run away without saving. The workout stays loaded so a false start can be
+    /// retried straight away.
     func discardRun() {
+        let workout = pendingWorkout
         tracker.discard()
         showSummary = false
         lastRunResult = nil
         isSaved = false
         saveError = nil
         healthKitWriteDenied = false
-        clearWorkout()
+        pendingWorkout = workout
+        prepareTracker()
         lastSavedHealthKitUUID = nil
         lastSavedSession = nil
         showWorkoutFeedback = false
@@ -153,6 +168,7 @@ final class RunViewModel: ObservableObject {
             )
         }
         session.pauseIntervals = result.pauseIntervals
+        session.importedLaps = result.laps.isEmpty ? nil : result.laps
         session.athlyWorkoutId = pendingWorkout?.id
         session.healthKitSyncStatus = healthKitService.isHealthDataAvailable ? .pending : .unavailable
         session.healthKitSyncError = nil

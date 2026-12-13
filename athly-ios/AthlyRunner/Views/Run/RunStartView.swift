@@ -19,6 +19,9 @@ struct RunStartView: View {
     @State private var showWorkoutUnavailable = false
     @State private var showLiveActivityAlert = false
     @State private var showTargetAlertSheet = false
+    /// Where the start button sits on screen: the countdown grows out of it.
+    @State private var startButtonCenter: CGPoint?
+    @State private var showCountdown = false
 
     var body: some View {
         NavigationStack {
@@ -33,6 +36,21 @@ struct RunStartView: View {
             }
             .navigationTitle(viewModel.isActive ? "" : String(localized: "Correr"))
             .navigationBarTitleDisplayMode(.inline)
+        }
+        .overlay {
+            if showCountdown {
+                RunCountdownView(
+                    origin: startButtonCenter,
+                    title: viewModel.pendingWorkout?.title ?? String(localized: "Corrida livre"),
+                    onFinished: beginRunAfterCountdown,
+                    onCancel: { showCountdown = false }
+                )
+                .transition(.opacity)
+            }
+        }
+        .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dMed), value: showCountdown)
+        .onChange(of: showCountdown) { counting in
+            isRunInProgress = counting || viewModel.isActive || viewModel.showSummary
         }
         .alert("Live Activities desativadas", isPresented: $showLiveActivityAlert) {
             Button("Abrir Ajustes") {
@@ -70,12 +88,32 @@ struct RunStartView: View {
             }
         }
         .onChange(of: viewModel.isActive) { active in
-            isRunInProgress = active || viewModel.showSummary
+            isRunInProgress = active || viewModel.showSummary || showCountdown
         }
         .onChange(of: viewModel.showSummary) { summary in
             isRunInProgress = viewModel.isActive || summary
             if !summary { consumePendingWorkout() }
         }
+    }
+
+    /// Start pressed: count down only when the run can really begin; otherwise let `startRun`
+    /// do what it does today (ask for location, report an unavailable workout).
+    private func requestStart() {
+        switch viewModel.startPreflight() {
+        case .started:
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            showCountdown = true
+        case .workoutUnavailable:
+            showWorkoutUnavailable = true
+        default:
+            showWorkoutUnavailable = viewModel.startRun() == .workoutUnavailable
+        }
+    }
+
+    private func beginRunAfterCountdown() {
+        let outcome = viewModel.startRun()
+        showCountdown = false
+        showWorkoutUnavailable = outcome == .workoutUnavailable
     }
 
     private func consumePendingWorkout() {
@@ -178,65 +216,76 @@ struct RunStartView: View {
     }
 
     private var readyView: some View {
-        VStack(spacing: 40) {
-            // Location info
-            VStack(spacing: 8) {
-                if locationManager.currentLocation != nil {
-                    HStack(spacing: 6) {
-                        Circle()
-                            .fill(AthlyTheme.Color.success)
-                            .frame(width: 8, height: 8)
-                        Text("GPS ativo")
-                            .font(AthlyTheme.Typography.body(14))
-                            .foregroundStyle(AthlyTheme.Color.success)
-                    }
-                } else {
-                    HStack(spacing: 6) {
-                        ProgressView()
-                            .scaleEffect(0.7)
-                            .tint(AthlyTheme.Color.warn)
-                        Text("Buscando GPS...")
-                            .font(AthlyTheme.Typography.body(14))
-                            .foregroundStyle(AthlyTheme.Color.warn)
-                    }
-                }
-
-                Text(viewModel.pendingWorkout?.title ?? String(localized: "Corrida livre"))
-                    .font(AthlyTheme.Typography.semibold(16))
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 24)
-
+        let gpsReady = locationManager.currentLocation != nil
+        return VStack(spacing: AthlyTheme.Space.s7) {
+            VStack(spacing: AthlyTheme.Space.s2) {
                 Text("Pronto para correr?")
-                    .font(AthlyTheme.Typography.heading(26))
-                    .foregroundStyle(.white)
+                    .font(AthlyTheme.Typography.heading(28))
+                    .tracking(-0.5)
+                    .foregroundStyle(AthlyTheme.Color.text1)
+                    .accessibilityAddTraits(.isHeader)
+                Text(viewModel.pendingWorkout?.title ?? String(localized: "Corrida livre"))
+                    .font(AthlyTheme.Typography.medium(16))
+                    .foregroundStyle(AthlyTheme.Color.text2)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                gpsStatus(ready: gpsReady)
+                    .padding(.top, AthlyTheme.Space.s2)
             }
+            .padding(.horizontal, AthlyTheme.Space.s6)
 
-            VStack(spacing: 22) {
-                // Start button
+            VStack(spacing: AthlyTheme.Space.s5) {
                 Button {
-                    showWorkoutUnavailable = viewModel.startRun() == .workoutUnavailable
+                    requestStart()
                 } label: {
                     ZStack {
-                        Circle()
-                            .fill(AthlyTheme.Gradient.grad)
-                            .frame(width: 130, height: 130)
-
-                        Circle()
-                            .stroke(AthlyTheme.Color.primary.opacity(0.3), lineWidth: 2)
-                            .frame(width: 148, height: 148)
-
-                        Text("INICIAR")
-                            .font(AthlyTheme.Typography.heading(18))
-                            .foregroundStyle(.white)
+                        if gpsReady {
+                            Circle().fill(AthlyTheme.Gradient.grad)
+                            Circle().fill(AthlyTheme.Color.gradVeil)
+                        } else {
+                            Circle().fill(AthlyTheme.Color.card2)
+                        }
+                        Text("Iniciar")
+                            .font(AthlyTheme.Typography.heading(22))
+                            .foregroundStyle(gpsReady ? AthlyTheme.Color.onGrad : AthlyTheme.Color.text3)
                     }
+                    .frame(width: 136, height: 136)
+                    .overlay(Circle().stroke(AthlyTheme.Color.borderMid, lineWidth: 1).padding(-9))
                 }
-                .disabled(locationManager.currentLocation == nil)
-                .opacity(locationManager.currentLocation == nil ? 0.5 : 1.0)
+                .buttonStyle(RunPressStyle())
+                // The countdown grows out of this button, so its look must not change on tap.
+                .disabled(!gpsReady || showCountdown)
+                .background(
+                    GeometryReader { proxy in
+                        Color.clear
+                            .onAppear { startButtonCenter = proxy.frame(in: .global).center }
+                            .onChange(of: proxy.frame(in: .global)) { startButtonCenter = $0.center }
+                    }
+                )
+                .accessibilityLabel("Iniciar corrida")
+                .accessibilityHint(gpsReady ? Text("Começa uma contagem de 3 segundos") : Text("Aguardando o sinal de GPS"))
 
                 targetAlertButton
             }
         }
+    }
+
+    private func gpsStatus(ready: Bool) -> some View {
+        HStack(spacing: 6) {
+            if ready {
+                Circle().fill(AthlyTheme.Color.success).frame(width: 8, height: 8)
+                Text("GPS ativo")
+            } else {
+                ProgressView().controlSize(.mini).tint(AthlyTheme.Color.warn)
+                Text("Buscando GPS…")
+            }
+        }
+        .font(AthlyTheme.Typography.semibold(13))
+        .foregroundStyle(ready ? AthlyTheme.Color.success : AthlyTheme.Color.warn)
+        .padding(.horizontal, AthlyTheme.Space.s3)
+        .frame(minHeight: 28)
+        .background(Capsule().fill((ready ? AthlyTheme.Color.success : AthlyTheme.Color.warn).opacity(0.12)))
+        .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dMed), value: ready)
     }
 
     private var targetAlertButton: some View {
@@ -262,14 +311,15 @@ struct RunStartView: View {
             .foregroundStyle(AthlyTheme.Color.text1)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
+            .frame(minHeight: 44)
             .background(AthlyTheme.Color.card.opacity(0.85))
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(AthlyTheme.Color.primary.opacity(0.35), lineWidth: 1)
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
+                    .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(RunPressStyle())
     }
 }
 
@@ -409,4 +459,133 @@ private struct LocationSnapshotMap: UIViewRepresentable {
         )
         mapView.setRegion(region, animated: false)
     }
+}
+
+// MARK: - Countdown
+
+/// 3 · 2 · 1 · Vai! The dark field grows out of the start button (a circular reveal), each
+/// number lands with a haptic while a ring drains the second, then the field fades away onto the
+/// running screen. Reduce Motion keeps the count and drops the reveal and the scaling.
+struct RunCountdownView: View {
+    let origin: CGPoint?
+    let title: String
+    let onFinished: () -> Void
+    let onCancel: () -> Void
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var count = 3
+    @State private var showsGo = false
+    @State private var revealed = false
+    @State private var ringProgress: CGFloat = 1
+
+    var body: some View {
+        GeometryReader { proxy in
+            let size = proxy.size
+            let center = origin.map { CGPoint(x: $0.x - proxy.frame(in: .global).minX, y: $0.y - proxy.frame(in: .global).minY) }
+                ?? CGPoint(x: size.width / 2, y: size.height / 2)
+            let radius = hypot(max(center.x, size.width - center.x), max(center.y, size.height - center.y))
+
+            ZStack {
+                AthlyTheme.Color.bg
+
+                VStack(spacing: AthlyTheme.Space.s6) {
+                    Spacer()
+                    Text(title)
+                        .font(AthlyTheme.Typography.semibold(17))
+                        .foregroundStyle(AthlyTheme.Color.text2)
+                        .lineLimit(1)
+                        .padding(.horizontal, AthlyTheme.Space.s6)
+                    dial
+                    Spacer()
+                    Button("Cancelar", action: onCancel)
+                        .buttonStyle(AthlyGhostButtonStyle())
+                        .padding(.horizontal, AthlyTheme.Space.s7)
+                        .opacity(showsGo ? 0 : 1)
+                        .padding(.bottom, AthlyTheme.Space.s6)
+                }
+                .opacity(revealed ? 1 : 0)
+            }
+            .mask {
+                if reduceMotion {
+                    Rectangle()
+                } else {
+                    Circle()
+                        .frame(width: revealed ? radius * 2 : 130, height: revealed ? radius * 2 : 130)
+                        .position(center)
+                }
+            }
+        }
+        .ignoresSafeArea()
+        .task { await run() }
+    }
+
+    private var dial: some View {
+        ZStack {
+            Circle()
+                .stroke(Color.white.opacity(0.08), lineWidth: 6)
+            Circle()
+                .trim(from: 0, to: ringProgress)
+                .stroke(AthlyTheme.Color.primary, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+                .opacity(showsGo ? 0 : 1)
+
+            ZStack {
+                if showsGo {
+                    Text("Vai!")
+                        .font(AthlyTheme.Typography.heading(64))
+                        .foregroundStyle(AthlyTheme.Color.text1)
+                        .transition(numberTransition)
+                } else {
+                    Text("\(count)")
+                        .font(.custom("JetBrainsMono-Bold", size: 132))
+                        .foregroundStyle(AthlyTheme.Color.text1)
+                        .id(count)
+                        .transition(numberTransition)
+                }
+            }
+        }
+        .frame(width: 232, height: 232)
+        .accessibilityElement()
+        .accessibilityLabel(showsGo ? Text("Vai!") : Text("\(count)"))
+    }
+
+    private var numberTransition: AnyTransition {
+        reduceMotion
+            ? .opacity
+            : .asymmetric(
+                insertion: .scale(scale: 1.35).combined(with: .opacity),
+                removal: .scale(scale: 0.7).combined(with: .opacity)
+            )
+    }
+
+    @MainActor
+    private func run() async {
+        let tick = UIImpactFeedbackGenerator(style: .rigid)
+        tick.prepare()
+        withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.5)) {
+            revealed = true
+        }
+        try? await Task.sleep(nanoseconds: 350_000_000)
+
+        for value in stride(from: 3, through: 1, by: -1) {
+            guard !Task.isCancelled else { return }
+            withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.35)) { count = value }
+            ringProgress = 1
+            withAnimation(.linear(duration: 1)) { ringProgress = 0 }
+            tick.impactOccurred()
+            UIAccessibility.post(notification: .announcement, argument: "\(value)")
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+        }
+        guard !Task.isCancelled else { return }
+        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3)) { showsGo = true }
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        UIAccessibility.post(notification: .announcement, argument: String(localized: "Vai!"))
+        try? await Task.sleep(nanoseconds: 450_000_000)
+        guard !Task.isCancelled else { return }
+        onFinished()
+    }
+}
+
+private extension CGRect {
+    var center: CGPoint { CGPoint(x: midX, y: midY) }
 }

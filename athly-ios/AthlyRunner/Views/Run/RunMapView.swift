@@ -55,11 +55,25 @@ struct RunMapView: UIViewRepresentable {
     }
 
     final class Coordinator: NSObject, MKMapViewDelegate {
+        private var centeredOnUser = false
+
+        /// Before the first route point, frame the runner instead of the whole continent.
+        func mapView(_ mapView: MKMapView, didUpdate userLocation: MKUserLocation) {
+            guard !centeredOnUser, mapView.overlays.isEmpty, let location = userLocation.location else { return }
+            centeredOnUser = true
+            mapView.setRegion(
+                MKCoordinateRegion(center: location.coordinate, latitudinalMeters: 400, longitudinalMeters: 400),
+                animated: false
+            )
+        }
+
         func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
             if let polyline = overlay as? MKPolyline {
                 let renderer = MKPolylineRenderer(polyline: polyline)
-                renderer.strokeColor = UIColor(AthlyTheme.Color.violet)
-                renderer.lineWidth = 4
+                renderer.strokeColor = UIColor(AthlyTheme.Color.primary)
+                renderer.lineWidth = 6
+                renderer.lineCap = .round
+                renderer.lineJoin = .round
                 return renderer
             }
             return MKOverlayRenderer(overlay: overlay)

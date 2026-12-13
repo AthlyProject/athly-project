@@ -1,32 +1,21 @@
 import Foundation
 import CoreLocation
 
-/// Estilos de marca d'água disponíveis para o usuário escolher na câmera.
+/// Estilos de marca d'água do Run Flow: completo (rota + números), mínimo (só os números)
+/// e só a rota.
 enum WatermarkStyle: String, CaseIterable, Identifiable {
-    case heroBar         // Barra Hero no rodapé
-    case glassCard       // Card de vidro no canto
-    case bigNumber       // Número gigante editorial
-    case routeSignature  // Assinatura de rota (traço GPS)
+    case full
+    case minimal
+    case route
 
     var id: String { rawValue }
 
-    /// Rótulo curto exibido no seletor de estilos.
+    /// Rótulo do seletor de estilos.
     var displayName: String {
         switch self {
-        case .heroBar: return "Barra"
-        case .glassCard: return "Card"
-        case .bigNumber: return "Número"
-        case .routeSignature: return "Rota"
-        }
-    }
-
-    /// Ícone do seletor (SF Symbol).
-    var iconName: String {
-        switch self {
-        case .heroBar: return "rectangle.bottomthird.inset.filled"
-        case .glassCard: return "rectangle.inset.filled"
-        case .bigNumber: return "textformat.size.larger"
-        case .routeSignature: return "point.topleft.down.curvedto.point.bottomright.up"
+        case .full: return String(localized: "Completo")
+        case .minimal: return String(localized: "Mínimo")
+        case .route: return String(localized: "Só rota")
         }
     }
 }

@@ -2,11 +2,10 @@ import SwiftUI
 import PhotosUI
 import AVFoundation
 
-/// Experiência em tela cheia: câmera ao vivo com a marca d'água sobreposta em tempo real,
-/// seletor dos 4 templates, captura (ou importação da galeria) e, depois, salvar/compartilhar.
-///
-/// A imagem final é COMPOSTA via `WatermarkRenderer` (foto + overlay em resolução cheia), não é
-/// um print da tela — por isso os controles na tela nunca aparecem na foto salva.
+/// The run's photo with its watermark: a 4:5 frame (live camera, then the shot or a gallery
+/// photo), three watermark styles, and save. The saved image is composed at full resolution by
+/// `WatermarkRenderer` from the same overlay, cropped to the same frame, so it matches what was
+/// on screen and never includes the controls.
 struct CameraWatermarkView: View {
     let data: WatermarkData
 
@@ -14,34 +13,43 @@ struct CameraWatermarkView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
 
-    @State private var selectedStyle: WatermarkStyle = .heroBar
-    /// Foto capturada ou importada. `nil` = ainda na câmera ao vivo.
+    @State private var selectedStyle: WatermarkStyle = .full
+    /// Captured or imported photo. `nil` while the live camera is showing.
     @State private var baseImage: UIImage?
     @State private var pickerItem: PhotosPickerItem?
     @State private var isCapturing = false
     @State private var saveState: SaveState = .idle
     @State private var shareImage: ShareImage?
+    @State private var shutterFlash = false
 
     private enum SaveState { case idle, saving, saved, error }
 
+    private var cameraDenied: Bool {
+        camera.authorizationStatus == .denied || camera.authorizationStatus == .restricted
+    }
+
     var body: some View {
-        ZStack {
-            Color.black.ignoresSafeArea()
-
-            if let base = baseImage {
-                previewStage(base: base)
-            } else if camera.authorizationStatus == .denied || camera.authorizationStatus == .restricted {
-                deniedStage
-            } else {
-                liveStage
+        VStack(spacing: 0) {
+            topBar
+            ScrollView {
+                VStack(spacing: AthlyTheme.Space.s4) {
+                    stage
+                    styleSelector
+                    PhotosPicker(selection: $pickerItem, matching: .images) {
+                        Label("Escolher da galeria", systemImage: "photo")
+                            .font(AthlyTheme.Typography.semibold(14))
+                            .foregroundStyle(AthlyTheme.Color.primaryInk)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .padding(.top, -AthlyTheme.Space.s2)
+                }
+                .padding(.horizontal, AthlyTheme.Space.s4)
+                .padding(.top, AthlyTheme.Space.s2)
             }
-
-            VStack {
-                topBar
-                Spacer()
-            }
+            .scrollIndicators(.hidden)
+            footer
         }
-        .statusBarHidden(true)
+        .background(AthlyTheme.Color.bg.ignoresSafeArea())
         .task { await setupCamera() }
         .onDisappear { camera.stop() }
         .onChange(of: scenePhase) { phase in
@@ -57,213 +65,205 @@ struct CameraWatermarkView: View {
         }
     }
 
-    // MARK: - Estágios
+    // MARK: Top bar
 
-    private var liveStage: some View {
-        ZStack {
-            CameraPreviewView(session: camera.session)
-                .ignoresSafeArea()
-            WatermarkOverlayView(style: selectedStyle, data: data)
-                .ignoresSafeArea()
-                .allowsHitTesting(false)
-            VStack(spacing: 18) {
-                Spacer()
-                styleSelector
-                liveControls
+    private var topBar: some View {
+        HStack(spacing: AthlyTheme.Space.s2) {
+            Button { dismiss() } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(AthlyTheme.Color.primaryInk)
+                    .frame(width: 44, height: 44)
             }
-            .padding(.bottom, 28)
+            .accessibilityLabel("Fechar e voltar ao resumo")
+
+            Text("Foto com marca d'água")
+                .font(AthlyTheme.Typography.semibold(17))
+                .foregroundStyle(AthlyTheme.Color.text1)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .frame(maxWidth: .infinity)
+                .accessibilityAddTraits(.isHeader)
+
+            Button(action: share) {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.system(size: 18, weight: .medium))
+                    .foregroundStyle(baseImage == nil ? AthlyTheme.Color.text3 : AthlyTheme.Color.primaryInk)
+                    .frame(width: 44, height: 44)
+            }
+            .disabled(baseImage == nil)
+            .accessibilityLabel("Compartilhar foto")
         }
+        .padding(.horizontal, AthlyTheme.Space.s2)
+        .padding(.vertical, AthlyTheme.Space.s1)
     }
 
-    private func previewStage(base: UIImage) -> some View {
-        ZStack {
-            Image(uiImage: base)
-                .resizable()
-                .scaledToFit()
-                .overlay {
-                    WatermarkOverlayView(style: selectedStyle, data: data)
+    // MARK: Stage
+
+    private var stage: some View {
+        Color.black
+            .aspectRatio(4.0 / 5.0, contentMode: .fit)
+            .overlay {
+                if let base = baseImage {
+                    Image(uiImage: base)
+                        .resizable()
+                        .scaledToFill()
+                } else if cameraDenied {
+                    deniedContent
+                } else {
+                    CameraPreviewView(session: camera.session)
                 }
-
-            VStack(spacing: 18) {
-                Spacer()
-                styleSelector
-                previewControls
             }
-            .padding(.bottom, 28)
-        }
+            .overlay {
+                if baseImage != nil || !cameraDenied {
+                    WatermarkOverlayView(style: selectedStyle, data: data)
+                        .allowsHitTesting(false)
+                        .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dFast), value: selectedStyle)
+                }
+            }
+            .overlay(alignment: .topTrailing) {
+                if baseImage == nil && !cameraDenied {
+                    Button { camera.flipCamera() } label: {
+                        Image(systemName: "arrow.triangle.2.circlepath.camera")
+                            .font(.system(size: 17, weight: .medium))
+                            .foregroundStyle(.white)
+                            .frame(width: 44, height: 44)
+                            .background(Circle().fill(Color.black.opacity(0.4)))
+                    }
+                    .padding(AthlyTheme.Space.s3)
+                    .accessibilityLabel("Trocar câmera")
+                }
+            }
+            .overlay {
+                Color.white
+                    .opacity(shutterFlash ? 0.9 : 0)
+                    .allowsHitTesting(false)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Prévia da foto com a marca d'água")
     }
 
-    private var deniedStage: some View {
-        VStack(spacing: 18) {
-            Image(systemName: "camera.fill")
-                .font(.system(size: 44))
+    private var deniedContent: some View {
+        VStack(spacing: AthlyTheme.Space.s3) {
+            Image(systemName: "camera")
+                .font(.system(size: 36, weight: .light))
                 .foregroundStyle(AthlyTheme.Color.text2)
             Text("Câmera sem permissão")
-                .font(AthlyTheme.Typography.heading(20))
+                .font(AthlyTheme.Typography.heading(18))
                 .foregroundStyle(AthlyTheme.Color.text1)
-            Text("Libere o acesso à câmera nos Ajustes para tirar a foto com a marca d'água — ou escolha uma foto da galeria.")
+            Text("Libere o acesso nos Ajustes ou escolha uma foto da galeria.")
                 .font(AthlyTheme.Typography.body(14))
                 .foregroundStyle(AthlyTheme.Color.text2)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 32)
-
-            Button {
+            Button("Abrir Ajustes") {
                 if let url = URL(string: UIApplication.openSettingsURLString) {
                     UIApplication.shared.open(url)
                 }
-            } label: {
-                Text("Abrir Ajustes")
             }
-            .buttonStyle(AthlyGradientButtonStyle())
-            .padding(.horizontal, 40)
-
-            PhotosPicker(selection: $pickerItem, matching: .images) {
-                HStack {
-                    Image(systemName: "photo.on.rectangle")
-                    Text("Escolher da galeria")
-                }
-            }
-            .buttonStyle(AthlySecondaryButtonStyle())
-            .padding(.horizontal, 40)
+            .font(AthlyTheme.Typography.semibold(15))
+            .foregroundStyle(AthlyTheme.Color.primaryInk)
+            .frame(minHeight: 44)
         }
+        .padding(AthlyTheme.Space.s6)
     }
 
-    // MARK: - Seletor de estilos
+    // MARK: Style selector
 
     private var styleSelector: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 4) {
             ForEach(WatermarkStyle.allCases) { style in
+                let selected = selectedStyle == style
                 Button {
-                    withAnimation(.easeOut(duration: 0.15)) { selectedStyle = style }
+                    selectedStyle = style
                 } label: {
-                    VStack(spacing: 5) {
-                        Image(systemName: style.iconName)
-                            .font(.system(size: 16, weight: .semibold))
-                        Text(style.displayName)
-                            .font(.custom("SpaceGrotesk-SemiBold", size: 11))
-                    }
-                    .frame(width: 66, height: 52)
-                    .foregroundStyle(selectedStyle == style ? .white : AthlyTheme.Color.text2)
-                    .background(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .fill(selectedStyle == style
-                                  ? AnyShapeStyle(AthlyTheme.Gradient.grad)
-                                  : AnyShapeStyle(Color.black.opacity(0.35)))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .stroke(Color.white.opacity(selectedStyle == style ? 0 : 0.18), lineWidth: 1)
-                    )
+                    Text(style.displayName)
+                        .font(AthlyTheme.Typography.semibold(14))
+                        .foregroundStyle(selected ? AthlyTheme.Color.text1 : AthlyTheme.Color.text2)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .frame(maxWidth: .infinity, minHeight: 40)
+                        .background(
+                            RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm + 2, style: .continuous)
+                                .fill(selected ? AthlyTheme.Color.card2 : .clear)
+                        )
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? [.isSelected] : [])
             }
         }
-        .padding(.horizontal, 16)
+        .padding(4)
+        .background(AthlyTheme.Color.surface)
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
+                .stroke(AthlyTheme.Color.border, lineWidth: 1)
+        )
+        .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dFast), value: selectedStyle)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Estilo da marca d'água")
     }
 
-    // MARK: - Controles
+    // MARK: Footer
 
-    private var liveControls: some View {
-        HStack {
-            PhotosPicker(selection: $pickerItem, matching: .images) {
-                ControlIcon(systemName: "photo.on.rectangle")
-            }
-
-            Spacer()
-
-            Button(action: capture) {
-                ZStack {
-                    Circle()
-                        .stroke(Color.white, lineWidth: 4)
-                        .frame(width: 78, height: 78)
-                    Circle()
-                        .fill(Color.white)
-                        .frame(width: 64, height: 64)
-                    if isCapturing {
-                        ProgressView().tint(.black)
-                    }
-                }
-            }
-            .disabled(isCapturing)
-
-            Spacer()
-
-            Button {
-                camera.flipCamera()
-            } label: {
-                ControlIcon(systemName: "arrow.triangle.2.circlepath.camera")
-            }
-        }
-        .padding(.horizontal, 36)
-    }
-
-    private var previewControls: some View {
-        VStack(spacing: 12) {
-            if saveState == .saved {
-                statusPill(icon: "checkmark.circle.fill", text: "Salvo na galeria!", color: AthlyTheme.Color.success)
-            } else if saveState == .error {
-                statusPill(icon: "exclamationmark.triangle.fill", text: "Não consegui salvar", color: AthlyTheme.Color.warn)
-            }
-
-            HStack(spacing: 12) {
-                Button(action: retake) {
+    @ViewBuilder
+    private var footer: some View {
+        Group {
+            if baseImage == nil {
+                Button(action: capture) {
                     HStack {
-                        Image(systemName: "arrow.counterclockwise")
-                        Text("Refazer")
-                    }
-                }
-                .buttonStyle(AthlySecondaryButtonStyle())
-
-                Button(action: save) {
-                    HStack {
-                        if saveState == .saving {
-                            ProgressView().tint(.white)
-                        } else {
-                            Image(systemName: "square.and.arrow.down")
-                        }
-                        Text("Salvar")
+                        if isCapturing { ProgressView().tint(.white) } else { Image(systemName: "camera") }
+                        Text("Tirar foto")
                     }
                 }
                 .buttonStyle(AthlyGradientButtonStyle())
-                .disabled(saveState == .saving)
+                .disabled(isCapturing || cameraDenied || camera.authorizationStatus != .authorized)
+            } else {
+                HStack(spacing: AthlyTheme.Space.s3) {
+                    Button(action: retake) {
+                        Label("Refazer", systemImage: "arrow.counterclockwise")
+                    }
+                    .buttonStyle(AthlySecondaryButtonStyle())
+                    .disabled(saveState == .saving)
 
-                Button(action: share) {
-                    Image(systemName: "square.and.arrow.up")
-                        .frame(maxWidth: .infinity)
+                    Button(action: save) {
+                        HStack {
+                            switch saveState {
+                            case .saving: ProgressView().tint(.white)
+                            case .saved: Image(systemName: "checkmark")
+                            default: Image(systemName: "arrow.down.to.line")
+                            }
+                            Text(saveLabel)
+                        }
+                    }
+                    .buttonStyle(AthlyGradientButtonStyle())
+                    .disabled(saveState == .saving || saveState == .saved)
                 }
-                .buttonStyle(AthlySecondaryButtonStyle())
             }
         }
-        .padding(.horizontal, 24)
-    }
-
-    private var topBar: some View {
-        HStack {
-            Button { dismiss() } label: {
-                Image(systemName: "xmark")
-                    .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 38, height: 38)
-                    .background(Circle().fill(Color.black.opacity(0.4)))
+        .padding(.horizontal, AthlyTheme.Space.s4)
+        .padding(.top, AthlyTheme.Space.s3)
+        .padding(.bottom, AthlyTheme.Space.s4)
+        .overlay(alignment: .top) {
+            if saveState == .error {
+                Label("Não consegui salvar na galeria", systemImage: "exclamationmark.triangle")
+                    .font(AthlyTheme.Typography.semibold(13))
+                    .foregroundStyle(AthlyTheme.Color.warn)
+                    .offset(y: -18)
             }
-            Spacer()
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 8)
     }
 
-    private func statusPill(icon: String, text: LocalizedStringKey, color: Color) -> some View {
-        HStack(spacing: 6) {
-            Image(systemName: icon)
-            Text(text)
-                .font(AthlyTheme.Typography.semibold(14))
+    private var saveLabel: LocalizedStringKey {
+        switch saveState {
+        case .saving: return "Salvando…"
+        case .saved: return "Salva na galeria"
+        default: return "Salvar"
         }
-        .foregroundStyle(color)
-        .padding(.horizontal, 14)
-        .padding(.vertical, 8)
-        .background(Capsule().fill(Color.black.opacity(0.45)))
     }
 
-    // MARK: - Ações
+    // MARK: Actions
 
     private func setupCamera() async {
         await camera.requestAccessIfNeeded()
@@ -275,6 +275,7 @@ struct CameraWatermarkView: View {
     private func capture() {
         guard !isCapturing else { return }
         isCapturing = true
+        fireShutter()
         Task {
             defer { isCapturing = false }
             if let image = try? await camera.capturePhoto() {
@@ -283,6 +284,12 @@ struct CameraWatermarkView: View {
                 saveState = .idle
             }
         }
+    }
+
+    private func fireShutter() {
+        shutterFlash = true
+        withAnimation(.easeIn(duration: 0.38)) { shutterFlash = false }
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
 
     private func importPicked(_ item: PhotosPickerItem?) {
@@ -314,6 +321,9 @@ struct CameraWatermarkView: View {
             do {
                 try await WatermarkRenderer.saveToPhotos(composed)
                 saveState = .saved
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+                try? await Task.sleep(nanoseconds: 900_000_000)
+                dismiss()
             } catch {
                 saveState = .error
             }
@@ -327,30 +337,14 @@ struct CameraWatermarkView: View {
     }
 }
 
-// MARK: - Auxiliares
+// MARK: - Helpers
 
 private struct ShareImage: Identifiable {
     let id = UUID()
     let image: UIImage
 }
 
-/// Botão circular translúcido dos controles da câmera. É uma `View` (não um método que
-/// devolve `some View`) para poder ser usada dentro dos closures de label sem fricção de
-/// isolamento de ator no Swift 6.
-private struct ControlIcon: View {
-    let systemName: String
-
-    var body: some View {
-        Image(systemName: systemName)
-            .font(.system(size: 20, weight: .medium))
-            .foregroundStyle(.white)
-            .frame(width: 52, height: 52)
-            .background(Circle().fill(Color.black.opacity(0.4)))
-    }
-}
-
-/// Folha de compartilhamento nativa (UIActivityViewController) para a imagem composta —
-/// oferece Instagram/WhatsApp/Salvar Imagem etc.
+/// Native share sheet (UIActivityViewController) for the composed image.
 struct ActivityShareSheet: UIViewControllerRepresentable {
     let items: [Any]
 
