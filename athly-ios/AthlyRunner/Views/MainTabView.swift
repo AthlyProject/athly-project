@@ -53,55 +53,19 @@ struct MainTabView: View {
             }
         }
         .overlay(alignment: .top) {
-            if planVM.showNextWeekNotice || planVM.generationErrorMessage != nil {
-                HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: "sparkles")
-                        .foregroundStyle(AthlyTheme.Color.primary)
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(planVM.generationErrorMessage ?? String(localized: "Seus treinos estão sendo preparados. Avisaremos quando estiverem prontos."))
-                            .font(AthlyTheme.Typography.body(14))
-                        if planVM.canRetryGeneration {
-                            Button("Tentar novamente") {
-                                planVM.presentWeekGenerationConfirmation()
-                            }
-                            .disabled(planVM.isResumingPlan || planVM.isConfirmingWeek)
-                        }
-                    }
-                    Button {
-                        planVM.showNextWeekNotice = false
-                        planVM.generationErrorMessage = nil
-                    } label: {
-                        Image(systemName: "xmark")
-                    }
-                    .accessibilityLabel(Text("Fechar"))
+            Group {
+                if let error = planVM.generationErrorMessage {
+                    generationNotice(isError: true, message: error)
+                } else if planVM.showNextWeekNotice && !(selectedTab == .plan && planVM.isGeneratingInBackground) {
+                    // On the Plan tab the screen already shows the generating state; skip the duplicate.
+                    generationNotice(isError: false, message: String(localized: "Seus treinos estão sendo preparados. Avisaremos quando estiverem prontos."))
                 }
-                .padding(AthlyTheme.Space.s4)
-                .athlyCard()
-                .padding(.horizontal, AthlyTheme.Space.s4)
-                .accessibilityElement(children: .combine)
             }
+            .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dMed), value: planVM.generationErrorMessage)
+            .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dMed), value: planVM.showNextWeekNotice)
         }
         .sheet(isPresented: $planVM.showWeekGenerationConfirmation) {
-            NavigationStack {
-                VStack(alignment: .leading, spacing: 24) {
-                    Text(planVM.pendingWeekGeneration?.buttonTitle ?? String(localized: "Gerar treinos"))
-                        .font(AthlyTheme.Typography.heading(22))
-                    if let pending = planVM.pendingWeekGeneration {
-                        Text(pending.periodLabel)
-                    }
-                    Text("Antes de gerar, confira se você já importou suas corridas e ajustou os treinos realizados. Os treinos ainda pendentes da semana encerrada serão marcados como pulados.")
-                    Button("Gerar agora") { Task { await planVM.confirmWeekGeneration() } }
-                        .buttonStyle(AthlyPrimaryButtonStyle())
-                    Button("Agora não") { planVM.showWeekGenerationConfirmation = false }
-                }
-                .padding(24)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button("Fechar") { planVM.showWeekGenerationConfirmation = false }
-                    }
-                }
-            }
-            .presentationDetents([.large])
+            weekGenerationSheet
         }
         .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in
             guard planVM.pendingWeekGeneration != nil, !planVM.showWeekGenerationConfirmation,
@@ -154,6 +118,85 @@ struct MainTabView: View {
             planVM.refreshCalendar()
             Task { await planVM.loadIfNeeded(); await detectUnclaimedRun() }
         }
+    }
+
+    // MARK: - Week generation notice
+
+    private func generationNotice(isError: Bool, message: String) -> some View {
+        PlanGenerationNotice(
+            isError: isError,
+            message: message,
+            canRetry: isError && planVM.canRetryGeneration,
+            retryDisabled: planVM.isResumingPlan || planVM.isConfirmingWeek,
+            onRetry: { planVM.presentWeekGenerationConfirmation() },
+            onClose: {
+                planVM.showNextWeekNotice = false
+                planVM.generationErrorMessage = nil
+            }
+        )
+        .padding(.horizontal, AthlyTheme.Space.s4)
+        .padding(.top, AthlyTheme.Space.s2)
+        .transition(.move(edge: .top).combined(with: .opacity))
+    }
+
+    // MARK: - Week generation confirmation
+
+    private var weekGenerationSheet: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 0) {
+                PlanGeneratingMark(size: 48)
+                    .padding(.bottom, AthlyTheme.Space.s5)
+
+                Text(planVM.pendingWeekGeneration?.buttonTitle ?? String(localized: "Gerar treinos"))
+                    .font(AthlyTheme.Typography.heading(24))
+                    .foregroundStyle(AthlyTheme.Color.text1)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.bottom, AthlyTheme.Space.s2)
+
+                if let pending = planVM.pendingWeekGeneration {
+                    HStack(spacing: AthlyTheme.Space.s2) {
+                        Image(systemName: "calendar")
+                            .font(.system(size: 13, weight: .semibold))
+                            .accessibilityHidden(true)
+                        Text(pending.periodLabel)
+                            .font(AthlyTheme.Typography.mono(14))
+                    }
+                    .foregroundStyle(AthlyTheme.Color.text2)
+                    .padding(.bottom, AthlyTheme.Space.s5)
+                }
+
+                Text("Antes de gerar, confira se você já importou suas corridas e ajustou os treinos realizados. Os treinos ainda pendentes da semana encerrada serão marcados como pulados.")
+                    .font(AthlyTheme.Typography.body(15))
+                    .foregroundStyle(AthlyTheme.Color.text2)
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Spacer(minLength: AthlyTheme.Space.s6)
+
+                VStack(spacing: AthlyTheme.Space.s3) {
+                    Button("Gerar agora") { Task { await planVM.confirmWeekGeneration() } }
+                        .buttonStyle(AthlyPrimaryButtonStyle())
+                        .disabled(planVM.isConfirmingWeek)
+                    Button("Agora não") { planVM.showWeekGenerationConfirmation = false }
+                        .buttonStyle(AthlyGhostButtonStyle())
+                }
+            }
+            .padding(.horizontal, AthlyTheme.Space.s5)
+            .padding(.top, AthlyTheme.Space.s2)
+            .padding(.bottom, AthlyTheme.Space.s4)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(AthlyTheme.Color.bgAlt.ignoresSafeArea())
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Fechar") { planVM.showWeekGenerationConfirmation = false }
+                        .foregroundStyle(AthlyTheme.Color.text2)
+                }
+            }
+            .toolbarBackground(AthlyTheme.Color.bgAlt, for: .navigationBar)
+        }
+        .presentationDetents([.large])
+        .presentationDragIndicator(.visible)
     }
 
     private var hasPresentedModal: Bool {

@@ -14679,6 +14679,29 @@
         }
       }
     },
+    "Plano completo" : {
+      "comment" : "Accessibility label for the Plan screen button that opens the full training plan.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesamter Plan"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full plan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano completo"
+          }
+        }
+      }
+    },
     "Plano de treino" : {
       "extractionState" : "manual",
       "localizations" : {
