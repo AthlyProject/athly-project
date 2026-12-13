@@ -1,3 +1,10 @@
+## [1.22.5](https://github.com/AthlyProject/athly-project/compare/v1.22.4...v1.22.5) (2026-12-13)
+
+
+### Bug Fixes
+
+* plan screen ([1794345](https://github.com/AthlyProject/athly-project/commit/1794345aa48e4e1fa03798db7b758697ab716725))
+
 ## [1.22.4](https://github.com/AthlyProject/athly-project/compare/v1.22.3...v1.22.4) (2026-12-12)
 
 
