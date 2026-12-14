@@ -1,3 +1,16 @@
+# [1.23.0](https://github.com/AthlyProject/athly-project/compare/v1.22.12...v1.23.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* **paywall:** address review findings ([a0963ba](https://github.com/AthlyProject/athly-project/commit/a0963ba758ea0bd5d1d256be707ab1fb49e8b63b))
+
+
+### Features
+
+* **billing:** hard paywall guard on paid endpoints + paywall e2e suite ([541db7d](https://github.com/AthlyProject/athly-project/commit/541db7d0d4bb8ec78e265b6653d45bc245267615))
+* **ios:** hard paywall for non-admin accounts + XCUITest e2e suite ([a85b49a](https://github.com/AthlyProject/athly-project/commit/a85b49ab7e0b7602ae7097147396226832e3f944))
+
 ## [1.22.12](https://github.com/AthlyProject/athly-project/compare/v1.22.11...v1.22.12) (2026-12-14)
 
 
