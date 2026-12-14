@@ -1,3 +1,10 @@
+## [1.22.11](https://github.com/AthlyProject/athly-project/compare/v1.22.10...v1.22.11) (2026-12-14)
+
+
+### Bug Fixes
+
+* dashboard screen ([e327ace](https://github.com/AthlyProject/athly-project/commit/e327acef4a82b585f9c0f411849739c26ff3adcd))
+
 ## [1.22.10](https://github.com/AthlyProject/athly-project/compare/v1.22.9...v1.22.10) (2026-12-14)
 
 
