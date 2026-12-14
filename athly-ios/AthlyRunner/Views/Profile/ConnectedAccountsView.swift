@@ -37,9 +37,9 @@ struct ConnectedAccountsView: View {
             .ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: 6) {
+                VStack(spacing: AthlyTheme.Space.s2) {
                     Text("Vincule provedores para entrar de mais de uma forma. Você só pode desvincular se sobrar outra credencial ativa.")
-                        .font(AthlyTheme.Typography.body(12))
+                        .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(AthlyTheme.Color.text2)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -177,7 +177,7 @@ struct ConnectedAccountsView: View {
             } else if canUnlink {
                 Button(action: unlink) {
                     Text("Desvincular")
-                        .font(AthlyTheme.Typography.semibold(11))
+                        .font(AthlyTheme.Typography.semibold(13))
                         .foregroundStyle(AthlyTheme.Color.dangerInk)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
@@ -212,7 +212,7 @@ struct ConnectedAccountsView: View {
 
     private func errorText(_ message: String) -> some View {
         Text(message)
-            .font(AthlyTheme.Typography.body(11))
+            .font(AthlyTheme.Typography.body(13))
             .foregroundStyle(AthlyTheme.Color.dangerInk)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 2)

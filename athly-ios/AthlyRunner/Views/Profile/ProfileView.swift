@@ -33,18 +33,23 @@ struct ProfileView: View {
         let key: String
         /// Já localizado ("Seg", "Mon", "Mo"…); a pílula usa só a primeira letra.
         let label: String
-        var initial: String { String(label.prefix(1)) }
+        /// Nome completo para o VoiceOver ("segunda-feira"); índice 0 = domingo, como `weekdaySymbols`.
+        let index: Int
+        var fullName: String {
+            let symbols = Calendar.current.weekdaySymbols
+            return symbols.indices.contains(index) ? symbols[index] : label
+        }
     }
 
     private var weekdays: [Weekday] {
         [
-            Weekday(key: "sunday",    label: String(localized: "Dom")),
-            Weekday(key: "monday",    label: String(localized: "Seg")),
-            Weekday(key: "tuesday",   label: String(localized: "Ter")),
-            Weekday(key: "wednesday", label: String(localized: "Qua")),
-            Weekday(key: "thursday",  label: String(localized: "Qui")),
-            Weekday(key: "friday",    label: String(localized: "Sex")),
-            Weekday(key: "saturday",  label: String(localized: "Sáb")),
+            Weekday(key: "sunday",    label: String(localized: "Dom"), index: 0),
+            Weekday(key: "monday",    label: String(localized: "Seg"), index: 1),
+            Weekday(key: "tuesday",   label: String(localized: "Ter"), index: 2),
+            Weekday(key: "wednesday", label: String(localized: "Qua"), index: 3),
+            Weekday(key: "thursday",  label: String(localized: "Qui"), index: 4),
+            Weekday(key: "friday",    label: String(localized: "Sex"), index: 5),
+            Weekday(key: "saturday",  label: String(localized: "Sáb"), index: 6),
         ]
     }
 
@@ -69,33 +74,27 @@ struct ProfileView: View {
                 .ignoresSafeArea()
 
                 ScrollView {
-                    VStack(spacing: 10) {
+                    VStack(spacing: AthlyTheme.Space.s6) {
                         identityHeader
 
-                        totalDistanceCard
+                        lifetimeStats
 
-                        statsGrid
+                        if let goal = goalSnapshot {
+                            section("Meta ativa") { goalCard(goal) }
+                        }
+
+                        section("Dias disponíveis para treinar") { trainingDaysSection }
 
                         if heartRateZones.zones?.shouldShowInProfile == true {
                             HeartRateZonesCard(model: heartRateZones) { suggestedMaximum = $0; showEditProfile = true }
                         }
 
-                        if let goal = goalSnapshot {
-                            AthlySectionLabel("Meta ativa")
-                            goalCard(goal)
-                        }
-
-                        AthlySectionLabel("Dias disponíveis para treinar")
-                        trainingDaysSection
-
                         if !records.isEmpty {
-                            AthlySectionLabel("Recordes pessoais")
-                            ForEach(records) { record in
-                                recordRow(record)
-                            }
+                            section("Recordes pessoais") { recordsList }
                         }
                     }
-                    .padding(AthlyTheme.Space.s4)
+                    .padding(.horizontal, AthlyTheme.Space.s4)
+                    .padding(.top, AthlyTheme.Space.s3)
                 }
                 .scrollContentBackground(.hidden)
                 .athlyTabBarContentClearance()
@@ -108,7 +107,7 @@ struct ProfileView: View {
                         SettingsView(userProfile: userProfile)
                     } label: {
                         Image(systemName: "gearshape")
-                            .font(.system(size: 15, weight: .medium))
+                            .font(.system(size: 17, weight: .medium))
                             .foregroundStyle(AthlyTheme.Color.text2)
                     }
                     .accessibilityLabel(Text("Ajustes"))
@@ -170,128 +169,132 @@ struct ProfileView: View {
 
     // MARK: - Identidade
 
+    private func section<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: AthlyTheme.Space.s3) {
+            AthlySectionHeading(title)
+            content()
+        }
+    }
+
     private var identityHeader: some View {
         VStack(spacing: 0) {
             Button {
                 showEditProfile = true
             } label: {
                 ZStack(alignment: .bottomTrailing) {
-                    Text(initials)
-                        .font(AthlyTheme.Typography.heading(27))
-                        .foregroundStyle(.white)
-                        .frame(width: 74, height: 74)
-                        .background(AthlyTheme.Gradient.grad)
-                        .clipShape(Circle())
+                    AthlyAvatar(name: displayName)
 
                     Image(systemName: "pencil")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(AthlyTheme.Color.primary)
-                        .frame(width: 24, height: 24)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(AthlyTheme.Color.text1)
+                        .frame(width: 26, height: 26)
                         .background(AthlyTheme.Color.card2)
                         .clipShape(Circle())
                         .overlay(Circle().stroke(AthlyTheme.Color.bg, lineWidth: 2))
                         .offset(x: 2, y: 2)
                 }
+                .contentShape(Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text("Editar perfil"))
 
             Text(displayName)
-                .font(AthlyTheme.Typography.heading(19))
+                .font(AthlyTheme.Typography.heading(22))
                 .foregroundStyle(AthlyTheme.Color.text1)
-                .padding(.top, 11)
+                .multilineTextAlignment(.center)
+                .padding(.top, AthlyTheme.Space.s3)
+                .accessibilityAddTraits(.isHeader)
 
             if let email = userProfile?.email {
                 Text(email)
-                    .font(AthlyTheme.Typography.mono(11))
+                    .font(AthlyTheme.Typography.body(14))
                     .foregroundStyle(AthlyTheme.Color.text2)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
                     .padding(.top, 2)
             }
 
-            HStack(spacing: 6) {
-                if let level = levelLabel {
-                    AthlyChip(
-                        text: String(localized: "Nível · \(level)"),
-                        tint: AthlyTheme.Color.primary,
-                        background: AthlyTheme.Color.primarySoft,
-                        border: AthlyTheme.Color.primaryB
-                    )
+            if levelLabel != nil || goalChipLabel != nil {
+                HStack(spacing: AthlyTheme.Space.s2) {
+                    if let level = levelLabel {
+                        AthlyChip(text: String(localized: "Nível · \(level)"))
+                    }
+                    if let goal = goalChipLabel {
+                        AthlyChip(text: String(localized: "Meta · \(goal)"))
+                    }
                 }
-                if let goal = goalChipLabel {
-                    AthlyChip(
-                        text: String(localized: "Meta · \(goal)"),
-                        tint: AthlyTheme.Color.violet,
-                        background: AthlyTheme.Color.violetSoft,
-                        border: AthlyTheme.Color.violetB
-                    )
-                }
+                .padding(.top, AthlyTheme.Space.s3)
             }
-            .padding(.top, 11)
         }
         .frame(maxWidth: .infinity)
-        .padding(.bottom, 4)
     }
 
     // MARK: - Estatísticas
 
-    private var totalDistanceCard: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text("Distância total")
-                .font(AthlyTheme.Typography.semibold(10))
-                .kerning(1.0)
-                .textCase(.uppercase)
-                .foregroundStyle(AthlyTheme.Color.text3)
-
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(LocalizedFormatting.formattedDistanceKm(totalDistance))
-                    .font(AthlyTheme.Typography.mono(30))
-                    .foregroundStyle(AthlyTheme.Color.text1)
-                Text("km")
-                    .font(AthlyTheme.Typography.medium(15))
+    /// Distância total como leitura principal e os demais totais abaixo de uma hairline,
+    /// no mesmo desenho de `RunHeadlineMetrics` do Histórico.
+    private var lifetimeStats: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: AthlyTheme.Space.s1) {
+                HStack(alignment: .firstTextBaseline, spacing: AthlyTheme.Space.s1) {
+                    Text(LocalizedFormatting.formattedDistanceKm(totalDistance))
+                        .font(AthlyTheme.Typography.mono(34))
+                        .foregroundStyle(AthlyTheme.Color.text1)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                    Text(verbatim: "km")
+                        .font(AthlyTheme.Typography.mono(15))
+                        .foregroundStyle(AthlyTheme.Color.text3)
+                }
+                Text("Distância total")
+                    .font(AthlyTheme.Typography.body(13))
+                    .foregroundStyle(AthlyTheme.Color.text3)
+                Text(lastFourWeeksSummary)
+                    .font(AthlyTheme.Typography.body(13))
                     .foregroundStyle(AthlyTheme.Color.text2)
+                    .padding(.top, AthlyTheme.Space.s2)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(AthlyTheme.Space.s4)
+            .accessibilityElement(children: .combine)
 
-            Text(lastFourWeeksSummary)
-                .font(AthlyTheme.Typography.body(11))
-                .foregroundStyle(AthlyTheme.Color.text2)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .athlySurface(border: AthlyTheme.Gradient.grad.opacity(0.5))
-    }
+            Rectangle().fill(AthlyTheme.Color.border).frame(height: 1)
 
-    private var statsGrid: some View {
-        LazyVGrid(
-            columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2),
-            spacing: 8
-        ) {
-            statCell(icon: "figure.run", value: "\(allRuns.count)", caption: String(localized: "Corridas"))
-            statCell(icon: "clock", value: formatDuration(totalTime), caption: String(localized: "Tempo total"))
-            statCell(icon: "speedometer", value: formatPace(averagePace), caption: String(localized: "Pace médio /km"))
-            statCell(icon: "mountain.2", value: formatElevation(totalElevation), caption: String(localized: "Elevação total"))
+            LazyVGrid(
+                columns: Array(repeating: GridItem(.flexible(), spacing: AthlyTheme.Space.s3, alignment: .leading), count: 2),
+                alignment: .leading,
+                spacing: AthlyTheme.Space.s4
+            ) {
+                statCell(icon: "figure.run", value: "\(allRuns.count)", caption: String(localized: "Corridas"))
+                statCell(icon: "clock", value: formatDuration(totalTime), caption: String(localized: "Tempo total"))
+                statCell(icon: "speedometer", value: formatPace(averagePace), caption: String(localized: "Pace médio /km"))
+                statCell(icon: "mountain.2", value: formatElevation(totalElevation), caption: String(localized: "Elevação total"))
+            }
+            .padding(AthlyTheme.Space.s4)
         }
+        .athlyCard()
     }
 
     private func statCell(icon: String, value: String, caption: String) -> some View {
-        HStack(spacing: 9) {
-            AthlyIconTile(systemImage: icon)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(value)
-                    .font(AthlyTheme.Typography.mono(14))
-                    .foregroundStyle(AthlyTheme.Color.text1)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+        VStack(alignment: .leading, spacing: 2) {
+            Text(value)
+                .font(AthlyTheme.Typography.mono(17))
+                .foregroundStyle(AthlyTheme.Color.text1)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+            HStack(alignment: .firstTextBaseline, spacing: AthlyTheme.Space.s1) {
+                Image(systemName: icon)
+                    .font(.system(size: 11, weight: .semibold))
+                    .accessibilityHidden(true)
                 Text(caption)
-                    .font(AthlyTheme.Typography.body(9))
-                    .foregroundStyle(AthlyTheme.Color.text3)
+                    .font(AthlyTheme.Typography.body(13))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .minimumScaleFactor(0.8)
             }
-            Spacer(minLength: 0)
+            .foregroundStyle(AthlyTheme.Color.text3)
         }
-        .padding(.horizontal, 11)
-        .padding(.vertical, 10)
-        .athlySurface(cornerRadius: AthlyTheme.Radius.sm)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - Meta ativa
@@ -345,27 +348,31 @@ struct ProfileView: View {
     }
 
     private func goalCard(_ goal: GoalSnapshot) -> some View {
-        VStack(alignment: .leading, spacing: 11) {
-            HStack(spacing: 8) {
-                AthlyIconTile(systemImage: "target", tint: AthlyTheme.Color.violet, size: 30)
+        VStack(alignment: .leading, spacing: AthlyTheme.Space.s4) {
+            HStack(alignment: .top, spacing: AthlyTheme.Space.s3) {
+                AthlyIconTile(systemImage: "target", tint: AthlyTheme.Color.violetText, background: AthlyTheme.Color.violetSoft, size: 36)
 
-                VStack(alignment: .leading, spacing: 1) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(goal.title)
-                        .font(AthlyTheme.Typography.semibold(13))
+                        .font(AthlyTheme.Typography.semibold(16))
                         .foregroundStyle(AthlyTheme.Color.text1)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(goal.subtitle)
-                        .font(AthlyTheme.Typography.body(9))
+                        .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(AthlyTheme.Color.text2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
-                Spacer(minLength: 4)
+                Spacer(minLength: AthlyTheme.Space.s1)
 
                 if let badge = goal.badge {
                     Text(badge.label)
-                        .font(AthlyTheme.Typography.semibold(9))
+                        .font(AthlyTheme.Typography.mono(11))
+                        .textCase(.uppercase)
                         .foregroundStyle(badge.color)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
+                        .lineLimit(1)
+                        .padding(.horizontal, AthlyTheme.Space.s2)
+                        .frame(height: 22)
                         .background(badge.color.opacity(0.12))
                         .clipShape(Capsule())
                         .overlay(Capsule().stroke(badge.color.opacity(0.25), lineWidth: 1))
@@ -373,96 +380,114 @@ struct ProfileView: View {
             }
 
             if let progress = goal.progress {
-                GeometryReader { proxy in
-                    ZStack(alignment: .leading) {
-                        Capsule()
-                            .fill(AthlyTheme.Color.bgAlt)
-                        Capsule()
-                            .fill(AthlyTheme.Gradient.grad)
-                            .frame(width: max(0, min(1, progress)) * proxy.size.width)
+                VStack(alignment: .leading, spacing: AthlyTheme.Space.s2) {
+                    GeometryReader { proxy in
+                        ZStack(alignment: .leading) {
+                            Capsule()
+                                .fill(AthlyTheme.Color.card2)
+                            Capsule()
+                                .fill(AthlyTheme.Color.primary)
+                                .frame(width: max(0, min(1, progress)) * proxy.size.width)
+                        }
                     }
-                }
-                .frame(height: 6)
+                    .frame(height: 6)
 
-                HStack {
-                    if let weekText = goal.weekText {
-                        Text(weekText)
-                            .font(AthlyTheme.Typography.mono(9))
-                            .foregroundStyle(AthlyTheme.Color.text3)
+                    HStack {
+                        if let weekText = goal.weekText {
+                            Text(weekText)
+                        }
+                        Spacer()
+                        Text(verbatim: "\(Int((progress * 100).rounded()))%")
                     }
-                    Spacer()
-                    Text(verbatim: "\(Int((progress * 100).rounded()))%")
-                        .font(AthlyTheme.Typography.mono(9))
-                        .foregroundStyle(AthlyTheme.Color.text3)
+                    .font(AthlyTheme.Typography.mono(12))
+                    .foregroundStyle(AthlyTheme.Color.text3)
                 }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(goal.weekText ?? ""))
+                .accessibilityValue(Text(verbatim: "\(Int((progress * 100).rounded()))%"))
             }
         }
-        .padding(14)
+        .padding(AthlyTheme.Space.s4)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .athlySurface()
+        .athlyCard()
     }
 
     // MARK: - Dias de treino
 
     private var trainingDaysSection: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 5) {
+        VStack(alignment: .leading, spacing: AthlyTheme.Space.s3) {
+            HStack(spacing: 6) {
                 ForEach(weekdays, id: \.key) { day in
                     dayToggleButton(day)
                 }
             }
+            .disabled(!isProfileLoaded || isSavingDays)
+            .redacted(reason: isProfileLoaded ? [] : .placeholder)
 
-            HStack {
-                Text(String(localized: "\(selectedDays.count) dia selecionado"))
-                    .font(AthlyTheme.Typography.body(11))
-                    .foregroundStyle(AthlyTheme.Color.text2)
-
-                Spacer()
+            HStack(spacing: AthlyTheme.Space.s3) {
+                Group {
+                    if showDaysSaved {
+                        Label {
+                            Text("Dias de treino salvos!")
+                        } icon: {
+                            Image(systemName: "checkmark.circle.fill")
+                        }
+                        .foregroundStyle(AthlyTheme.Color.success)
+                        .transition(.opacity)
+                    } else {
+                        Text(String(localized: "\(selectedDays.count) dia selecionado"))
+                            .foregroundStyle(AthlyTheme.Color.text2)
+                    }
+                }
+                .font(AthlyTheme.Typography.body(14))
+                .frame(maxWidth: .infinity, alignment: .leading)
 
                 if hasUnsavedDays {
                     Button {
                         Task { await saveDays() }
                     } label: {
-                        if isSavingDays {
-                            ProgressView()
-                                .tint(AthlyTheme.Color.primary)
-                                .scaleEffect(0.7)
-                        } else {
-                            Text("Salvar")
-                                .font(AthlyTheme.Typography.semibold(12))
-                                .foregroundStyle(AthlyTheme.Color.primary)
+                        ZStack {
+                            Text("Salvar").opacity(isSavingDays ? 0 : 1)
+                            if isSavingDays {
+                                ProgressView().tint(AthlyTheme.Color.primary)
+                            }
                         }
+                        .font(AthlyTheme.Typography.semibold(15))
+                        .foregroundStyle(AthlyTheme.Color.primary)
+                        .padding(.horizontal, AthlyTheme.Space.s5)
+                        .frame(minHeight: 44)
+                        .background(AthlyTheme.Color.primarySoft)
+                        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
+                                .stroke(AthlyTheme.Color.primaryB, lineWidth: 1)
+                        )
                     }
-                    .disabled(isSavingDays)
-                } else if showDaysSaved {
-                    Label {
-                        Text("Dias de treino salvos!")
-                            .font(AthlyTheme.Typography.body(11))
-                    } icon: {
-                        Image(systemName: "checkmark.circle.fill")
-                    }
-                    .foregroundStyle(AthlyTheme.Color.success)
+                    .buttonStyle(.plain)
+                    .disabled(isSavingDays || selectedDays.isEmpty)
+                    .opacity(selectedDays.isEmpty ? 0.5 : 1)
                     .transition(.opacity)
-                } else {
-                    Text(selectedDaysSummary)
-                        .font(AthlyTheme.Typography.mono(10))
-                        .foregroundStyle(AthlyTheme.Color.text3)
                 }
             }
+            .frame(minHeight: 44)
+            .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dFast), value: hasUnsavedDays)
 
             if let daysError {
                 Text(daysError)
-                    .font(AthlyTheme.Typography.body(11))
+                    .font(AthlyTheme.Typography.body(13))
                     .foregroundStyle(AthlyTheme.Color.dangerInk)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
+        .padding(AthlyTheme.Space.s4)
+        .athlyCard()
     }
 
     private func dayToggleButton(_ day: Weekday) -> some View {
         let isSelected = selectedDays.contains(day.key)
         return Button {
-            withAnimation(.easeInOut(duration: 0.15)) {
+            withAnimation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dFast)) {
                 if isSelected {
                     selectedDays.remove(day.key)
                 } else {
@@ -472,51 +497,54 @@ struct ProfileView: View {
             daysError = nil
             showDaysSaved = false
         } label: {
-            Text(day.initial)
+            Text(day.label)
                 .font(AthlyTheme.Typography.semibold(13))
-                .foregroundStyle(isSelected ? .white : AthlyTheme.Color.text3)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 9)
-                .background(
-                    Group {
-                        if isSelected {
-                            AthlyTheme.Gradient.grad
-                        } else {
-                            AthlyTheme.Color.bgAlt
-                        }
-                    }
-                )
-                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .foregroundStyle(isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.text2)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(isSelected ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.bgAlt)
+                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 9, style: .continuous)
-                        .stroke(isSelected ? Color.clear : AthlyTheme.Color.borderMid, lineWidth: 1)
+                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
+                        .stroke(isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: 1)
                 )
-                .shadow(color: isSelected ? AthlyTheme.Color.primary.opacity(0.35) : .clear, radius: 6, y: 2)
+                .contentShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text(day.label))
+        .accessibilityLabel(Text(day.fullName))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     // MARK: - Recordes
 
-    private func recordRow(_ record: PersonalRecord) -> some View {
-        HStack(spacing: 10) {
-            AthlyIconTile(systemImage: "trophy", tint: Self.recordTint(record.id), size: 26)
+    private var recordsList: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(records.enumerated()), id: \.element.id) { index, record in
+                recordRow(record)
+                if index < records.count - 1 {
+                    AthlyRowDivider()
+                }
+            }
+        }
+        .athlyCard()
+    }
 
-            VStack(alignment: .leading, spacing: 1) {
+    private func recordRow(_ record: PersonalRecord) -> some View {
+        HStack(spacing: AthlyTheme.Space.s3) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(record.label)
-                    .font(AthlyTheme.Typography.semibold(11))
+                    .font(AthlyTheme.Typography.semibold(15))
                     .foregroundStyle(AthlyTheme.Color.text1)
-                Text(record.date.formatted(Date.FormatStyle().day().month(.abbreviated).year()).uppercased())
-                    .font(AthlyTheme.Typography.mono(8))
+                Text(record.date.formatted(Date.FormatStyle().day().month(.abbreviated).year()))
+                    .font(AthlyTheme.Typography.body(13))
                     .foregroundStyle(AthlyTheme.Color.text3)
             }
 
             Spacer(minLength: 0)
 
             Text(record.isEstimated ? "≈ " + record.formattedTime : record.formattedTime)
-                .font(AthlyTheme.Typography.mono(13))
+                .font(AthlyTheme.Typography.mono(17))
                 .foregroundStyle(AthlyTheme.Color.text1)
                 .accessibilityLabel(
                     record.isEstimated
@@ -524,9 +552,10 @@ struct ProfileView: View {
                         : Text(record.formattedTime)
                 )
         }
-        .padding(.horizontal, 11)
-        .padding(.vertical, 9)
-        .athlySurface(cornerRadius: AthlyTheme.Radius.sm)
+        .padding(.horizontal, AthlyTheme.Space.s4)
+        .padding(.vertical, AthlyTheme.Space.s3)
+        .frame(minHeight: 56)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - Ações
@@ -581,20 +610,12 @@ struct ProfileView: View {
 
     private var hasUnsavedDays: Bool { selectedDays != savedDays }
 
+    /// Os dias só ficam editáveis depois que o perfil chega: salvar antes disso apagaria os dias do servidor.
+    private var isProfileLoaded: Bool { userProfile != nil }
+
     private var displayName: String {
         let name = userProfile?.name ?? authViewModel.userName
         return name.isEmpty ? String(localized: "Atleta") : name
-    }
-
-    private var initials: String {
-        let letters = displayName
-            .split(separator: " ")
-            .prefix(2)
-            .compactMap { $0.first }
-            .map(String.init)
-            .joined()
-            .uppercased()
-        return letters.isEmpty ? "A" : letters
     }
 
     private var levelLabel: String? {
@@ -618,11 +639,6 @@ struct ProfileView: View {
             return event
         }
         return nil
-    }
-
-    private var selectedDaysSummary: String {
-        let labels = weekdays.filter { selectedDays.contains($0.key) }.map(\.label)
-        return labels.joined(separator: " · ")
     }
 
     private var planWeekProgress: (current: Int, total: Int)? {
@@ -661,7 +677,7 @@ struct ProfileView: View {
             return String(localized: "Nenhuma corrida nas últimas 4 semanas")
         }
         let formatted = LocalizedFormatting.formattedDistanceKm(distance)
-        return String(localized: "↑ \(formatted) km nas últimas 4 semanas")
+        return String(localized: "\(formatted) km nas últimas 4 semanas")
     }
 
     // MARK: - Formatação
@@ -672,15 +688,6 @@ struct ProfileView: View {
         case "fitness":  return String(localized: "Melhorar fitness")
         case let other?: return other
         case nil:        return String(localized: "Plano de treino")
-        }
-    }
-
-    private static func recordTint(_ recordId: String) -> Color {
-        switch recordId {
-        case "5k":  return AthlyTheme.Color.success
-        case "10k": return AthlyTheme.Color.primary
-        case "21k": return AthlyTheme.Color.violet
-        default:    return AthlyTheme.Color.warn
         }
     }
 
@@ -723,3 +730,4 @@ struct ProfileView: View {
         return value + " m"
     }
 }
+

@@ -13,6 +13,7 @@ struct SettingsView: View {
     @State private var profile: UserProfile?
     @State private var remindersEnabled = true
     @State private var showCustomerCenter = false
+    @State private var showLogoutConfirmation = false
     /// Relógios Garmin pareados; nil enquanto carrega (ou sem rede).
     @State private var garminDevices: [ConnectIqDevice]?
 
@@ -43,7 +44,7 @@ struct SettingsView: View {
             .ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: 6) {
+                VStack(spacing: AthlyTheme.Space.s2) {
                     AthlySectionLabel("Lembretes")
                     remindersGroup
 
@@ -65,9 +66,10 @@ struct SettingsView: View {
                     accountGroup
 
                     logoutButton
-                        .padding(.top, 14)
+                        .padding(.top, AthlyTheme.Space.s5)
                 }
-                .padding(AthlyTheme.Space.s4)
+                .padding(.horizontal, AthlyTheme.Space.s4)
+                .padding(.bottom, AthlyTheme.Space.s4)
             }
             .scrollContentBackground(.hidden)
             .athlyTabBarContentClearance()
@@ -85,6 +87,12 @@ struct SettingsView: View {
         .sheet(isPresented: $showCustomerCenter) {
             CustomerCenterView()
         }
+        .confirmationDialog("Sair da conta", isPresented: $showLogoutConfirmation, titleVisibility: .hidden) {
+            Button("Sair da conta", role: .destructive) {
+                Task { await authViewModel.logout() }
+            }
+            Button("Cancelar", role: .cancel) {}
+        }
     }
 
     // MARK: - Lembretes
@@ -96,9 +104,9 @@ struct SettingsView: View {
                 title: Text("Lembretes de treino"),
                 subtitle: Text("Notificação no dia do treino agendado")
             ) {
-                Toggle("", isOn: $remindersEnabled)
-                    .toggleStyle(AthlyToggleTrackStyle())
-                    .accessibilityLabel(Text("Lembretes de treino"))
+                Toggle("Lembretes de treino", isOn: $remindersEnabled)
+                    .labelsHidden()
+                    .tint(AthlyTheme.Color.primary)
                     .onChange(of: remindersEnabled) { newValue in
                         Task { await NotificationService.shared.setEnabled(newValue, workouts: planVM.allWorkouts) }
                     }
@@ -109,53 +117,44 @@ struct SettingsView: View {
     // MARK: - Assinatura
 
     private var subscriptionCard: some View {
-        VStack(alignment: .leading, spacing: 11) {
-            HStack(spacing: 9) {
-                AthlyIconTile(
-                    systemImage: "crown.fill",
-                    tint: AthlyTheme.Color.violet,
-                    size: 30
-                )
+        VStack(alignment: .leading, spacing: AthlyTheme.Space.s3) {
+            HStack(spacing: AthlyTheme.Space.s3) {
+                AthlyIconTile(systemImage: "crown.fill")
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(subscriptionTitle)
                         .font(AthlyTheme.Typography.semibold(15))
                         .foregroundStyle(AthlyTheme.Color.text1)
 
-                    HStack(spacing: 5) {
+                    HStack(spacing: 6) {
                         Circle()
                             .fill(subscriptionStatusColor)
-                            .frame(width: 5, height: 5)
+                            .frame(width: 6, height: 6)
+                            .accessibilityHidden(true)
                         Text(subscriptionStatus)
-                            .font(AthlyTheme.Typography.semibold(11))
+                            .font(AthlyTheme.Typography.semibold(13))
                             .foregroundStyle(subscriptionStatusColor)
                     }
                 }
 
                 Spacer(minLength: 0)
             }
+            .accessibilityElement(children: .combine)
 
             Text(subscriptionDescription)
-                .font(AthlyTheme.Typography.body(11))
+                .font(AthlyTheme.Typography.body(13))
                 .foregroundStyle(AthlyTheme.Color.text2)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Button {
+            Button("Gerenciar assinatura") {
                 showCustomerCenter = true
-            } label: {
-                Text("Gerenciar assinatura")
-                    .font(AthlyTheme.Typography.semibold(13))
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10)
-                    .background(AthlyTheme.Gradient.grad)
-                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(AthlySecondaryButtonStyle())
+            .padding(.top, AthlyTheme.Space.s1)
         }
-        .padding(14)
+        .padding(AthlyTheme.Space.s4)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .athlySurface(border: AthlyTheme.Gradient.grad.opacity(0.5))
+        .athlySurface()
     }
 
     // MARK: - Integrações
@@ -165,19 +164,20 @@ struct SettingsView: View {
             NavigationLink {
                 HeartRateSettingsView()
             } label: {
-                AthlyListRow(systemImage: "heart.text.clipboard", tint: AthlyTheme.Color.primary,
+                AthlyListRow(systemImage: "heart.text.clipboard",
                              title: Text("Frequência cardíaca"),
                              subtitle: Text("Dados, zonas e guia de esforço")) {
                     AthlyChevron()
                 }
             }
-            Divider().overlay(AthlyTheme.Color.border)
+            .buttonStyle(.plain)
+
+            AthlyRowDivider()
             NavigationLink {
                 HealthKitRunsView(showsPlanTab: false)
             } label: {
                 AthlyListRow(
                     systemImage: "heart.fill",
-                    tint: AthlyTheme.Color.success,
                     title: Text("Apple Health"),
                     subtitle: Text("Importar corridas do Apple Health")
                 ) {
@@ -189,7 +189,7 @@ struct SettingsView: View {
             if FeatureFlags.zeppSync {
                 AthlyRowDivider()
                 NavigationLink { ZeppConnectView() } label: {
-                    AthlyListRow(systemImage: "stopwatch.fill", tint: AthlyTheme.Color.primary,
+                    AthlyListRow(systemImage: "stopwatch.fill",
                                  title: Text("Amazfit / Zepp"), subtitle: Text("Treinos e corridas")) { AthlyChevron() }
                 }.buttonStyle(.plain)
             }
@@ -201,8 +201,7 @@ struct SettingsView: View {
                     GarminConnectView()
                 } label: {
                     AthlyListRow(
-                        systemImage: "stopwatch.fill",
-                        tint: AthlyTheme.Color.primary,
+                        systemImage: "watch.analog",
                         title: Text("Relógio Garmin"),
                         subtitle: Text(garminSummary)
                     ) {
@@ -238,7 +237,8 @@ struct SettingsView: View {
             } label: {
                 AthlyListRow(
                     systemImage: "wrench.and.screwdriver.fill",
-                    tint: AthlyTheme.Color.violet,
+                    tint: AthlyTheme.Color.violetText,
+                    iconBackground: AthlyTheme.Color.violetSoft,
                     title: Text("Relatório de dados/IA"),
                     subtitle: Text("Visível apenas para administradores")
                 ) {
@@ -280,8 +280,9 @@ struct SettingsView: View {
             Link(destination: URL(string: "https://athlyproject.app/terms")!) {
                 AthlyListRow(title: Text("Termos de Uso")) {
                     Image(systemName: "arrow.up.right")
-                        .font(.system(size: 11, weight: .semibold))
+                        .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(AthlyTheme.Color.text3)
+                        .accessibilityHidden(true)
                 }
             }
             .buttonStyle(.plain)
@@ -297,8 +298,6 @@ struct SettingsView: View {
             } label: {
                 AthlyListRow(
                     systemImage: "person.crop.circle",
-                    tint: AthlyTheme.Color.text2,
-                    iconBackground: AthlyTheme.Color.bgAlt,
                     title: Text("Conta"),
                     subtitle: Text("Sessão e exclusão da conta")
                 ) {
@@ -310,11 +309,11 @@ struct SettingsView: View {
     }
 
     private var logoutButton: some View {
-        AthlyWideButton {
-            Task { await authViewModel.logout() }
+        AthlyWideButton(background: AnyShapeStyle(Color.clear)) {
+            showLogoutConfirmation = true
         } label: {
             Image(systemName: "rectangle.portrait.and.arrow.right")
-                .font(.system(size: 13, weight: .semibold))
+                .font(.system(size: 15, weight: .semibold))
             Text("Sair da conta")
         }
     }

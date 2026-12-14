@@ -7,38 +7,45 @@ struct HeartRateZonesCard: View {
     @State private var peakRefreshID = UUID()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: AthlyTheme.Space.s4) {
             HStack {
-                Label("Zonas de frequência cardíaca", systemImage: "heart.fill")
-                    .font(.headline)
+                Text("Zonas de frequência cardíaca")
+                    .font(AthlyTheme.Typography.semibold(17))
+                    .foregroundStyle(AthlyTheme.Color.text1)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
-                if model.isLoading { ProgressView().accessibilityLabel(Text("Atualizando zonas")) }
+                if model.isLoading {
+                    ProgressView()
+                        .tint(AthlyTheme.Color.text3)
+                        .accessibilityLabel(Text("Atualizando zonas"))
+                }
             }
 
             if let result = model.zones {
                 if !result.shouldShowInProfile {
                     Text("Seus treinos usam esforço percebido (RPE).")
-                        .font(.subheadline.weight(.semibold))
+                        .font(AthlyTheme.Typography.semibold(15))
                     if result.trainingGuidance?.reason == "no_recent_heart_rate" {
                         Text("Não há uma corrida com FC medida nos últimos 30 dias. As zonas ficam ocultas no perfil e não são usadas nos novos treinos.")
-                            .font(.footnote)
+                            .font(AthlyTheme.Typography.body(13))
                     } else {
                         Text("Ainda faltam dados para usar zonas de FC nos treinos.")
-                            .font(.footnote)
+                            .font(AthlyTheme.Typography.body(13))
                     }
                 }
                 if result.isEstimated {
                     VStack(alignment: .leading, spacing: 6) {
                         Label("Zonas estimadas", systemImage: "info.circle")
-                            .font(.subheadline.weight(.semibold))
+                            .font(AthlyTheme.Typography.semibold(15))
                         Text("A FC máxima usada nas zonas foi estimada pela sua idade.")
-                            .font(.footnote)
+                            .font(AthlyTheme.Typography.body(13))
                     }
                     .foregroundStyle(AthlyTheme.Color.warn)
                     .fixedSize(horizontal: false, vertical: true)
                 }
                 if result.status == "available" {
-                    ForEach(result.zones) { zone in
+                    VStack(spacing: 0) {
+                    ForEach(Array(result.zones.enumerated()), id: \.element.id) { index, zone in
                         ViewThatFits(in: .horizontal) {
                             HStack {
                                 zoneLabel(zone)
@@ -50,22 +57,27 @@ struct HeartRateZonesCard: View {
                                 zoneRange(zone)
                             }
                         }
+                        .frame(minHeight: 40)
                         .accessibilityElement(children: .combine)
+                        if index < result.zones.count - 1 {
+                            Rectangle().fill(AthlyTheme.Color.border).frame(height: 1)
+                        }
+                    }
                     }
                 } else {
                     Text("Complete os dados abaixo para calcular suas zonas.")
-                        .font(.subheadline)
+                        .font(AthlyTheme.Typography.body(15))
                     if result.missingData.contains("resting_heart_rate") {
                         Text("Falta uma FC de repouso informada ou uma amostra do Apple Health dos últimos 30 dias.")
-                            .font(.footnote)
+                            .font(AthlyTheme.Typography.body(13))
                     }
                     if result.missingData.contains("max_heart_rate") {
                         Text("Informe sua FC máxima ou sua data de nascimento. A estimativa pela idade está disponível para adultos.")
-                            .font(.footnote)
+                            .font(AthlyTheme.Typography.body(13))
                     }
                     if result.missingData.contains("invalid_heart_rate_range") {
                         Text("Revise a FC de repouso e a FC máxima: os valores precisam formar cinco zonas válidas.")
-                            .font(.footnote)
+                            .font(AthlyTheme.Typography.body(13))
                     }
                 }
                 if let value = result.restingHeartRate {
@@ -76,13 +88,15 @@ struct HeartRateZonesCard: View {
                 }
             }
 
-            ObservedHeartRatePeakView(savedMaximum: model.zones?.maxHeartRate?.source == "manual" ? model.zones?.maxHeartRate?.bpm : nil) { editProfile($0) }.id(peakRefreshID)
+            Rectangle().fill(AthlyTheme.Color.border).frame(height: 1)
+
+            ObservedHeartRatePeakView(savedMaximum: model.zones?.maxHeartRate?.source == "manual" ? model.zones?.maxHeartRate?.bpm : nil, boxed: false) { editProfile($0) }.id(peakRefreshID)
 
             if let message = model.syncMessage {
-                Text(message).font(.footnote).foregroundStyle(AthlyTheme.Color.text2)
+                Text(message).font(AthlyTheme.Typography.body(13)).foregroundStyle(AthlyTheme.Color.text2)
             }
             if let message = model.errorMessage {
-                Text(message).font(.footnote).foregroundStyle(AthlyTheme.Color.dangerInk)
+                Text(message).font(AthlyTheme.Typography.body(13)).foregroundStyle(AthlyTheme.Color.dangerInk)
                 Button { Task { await model.refresh() } } label: {
                     Label("Tentar novamente", systemImage: "arrow.clockwise")
                         .fixedSize(horizontal: false, vertical: true)
@@ -91,8 +105,7 @@ struct HeartRateZonesCard: View {
                 .disabled(model.isLoading)
                 .opacity(model.isLoading ? 0.5 : 1)
             }
-            Divider().overlay(AthlyTheme.Color.borderMid)
-            VStack(spacing: 10) {
+            VStack(spacing: AthlyTheme.Space.s3) {
                 Button {
                     Task { await model.refresh(requestAuthorization: true); peakRefreshID = UUID() }
                 } label: {
@@ -120,7 +133,7 @@ struct HeartRateZonesCard: View {
             .multilineTextAlignment(.center)
         }
         .foregroundStyle(AthlyTheme.Color.text1)
-        .padding(14)
+        .padding(AthlyTheme.Space.s4)
         .frame(maxWidth: .infinity, alignment: .leading)
         .athlySurface()
         .onReceive(NotificationCenter.default.publisher(for: .athlyHeartRateChanged)) { _ in
@@ -130,13 +143,14 @@ struct HeartRateZonesCard: View {
 
     private func zoneLabel(_ zone: HeartRateZones.Zone) -> some View {
         Text("Z\(zone.zone) · \(zone.intensity)")
-            .font(.subheadline.weight(.medium))
+            .font(AthlyTheme.Typography.medium(15))
             .fixedSize(horizontal: false, vertical: true)
     }
 
     private func zoneRange(_ zone: HeartRateZones.Zone) -> some View {
         Text("\(zone.minBpm)–\(zone.maxBpm) bpm")
-            .font(.subheadline.monospacedDigit())
+            .font(AthlyTheme.Typography.mono(14))
+            .foregroundStyle(AthlyTheme.Color.text2)
             .fixedSize()
     }
 
@@ -148,7 +162,7 @@ struct HeartRateZonesCard: View {
                 Text(date, format: .dateTime.day().month().year())
             }
         }
-        .font(.footnote)
+        .font(AthlyTheme.Typography.body(13))
         .foregroundStyle(AthlyTheme.Color.text2)
         .accessibilityElement(children: .combine)
     }
@@ -167,7 +181,9 @@ struct HeartRateSettingsView: View {
             HeartRateZonesCard(model: model) { suggestedMaximum = $0; showEditProfile = true }
                 .padding()
         }
-        .background(AthlyTheme.Color.bg)
+        .background(AthlyTheme.Color.bg.ignoresSafeArea())
+        .scrollContentBackground(.hidden)
+        .athlyTabBarContentClearance()
         .navigationTitle("Frequência cardíaca")
         .navigationBarTitleDisplayMode(.inline)
         .task {
@@ -201,6 +217,8 @@ struct ObservedHeartRatePeakView: View {
     var savedMaximum: Int? = nil
     var draftMaximum: Int? = nil
     var isEditing = false
+    /// false quando já está dentro de um cartão (perfil): evita cartão dentro de cartão.
+    var boxed = true
     let onUse: (Int) -> Void
     @StateObject private var model = ObservedHeartRatePeakViewModel()
     @State private var refreshID = UUID()
@@ -208,13 +226,13 @@ struct ObservedHeartRatePeakView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: AthlyTheme.Space.s3) {
             Label("Maior FC observada nos últimos 90 dias", systemImage: "waveform.path.ecg")
-                .font(.subheadline.weight(.semibold))
+                .font(AthlyTheme.Typography.semibold(15))
                 .foregroundStyle(AthlyTheme.Color.text1)
             if let peak = model.peak {
                 Text("\(peak.bpm) bpm")
-                    .font(.title2.weight(.bold).monospacedDigit())
+                    .font(AthlyTheme.Typography.mono(24))
                     .foregroundStyle(AthlyTheme.Color.text1)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(peak.measuredAt, format: .dateTime.day().month().year())
@@ -260,15 +278,15 @@ struct ObservedHeartRatePeakView: View {
             .opacity(model.isLoading ? 0.5 : 1)
             .multilineTextAlignment(.center)
         }
-        .font(.footnote)
+        .font(AthlyTheme.Typography.body(13))
         .foregroundStyle(AthlyTheme.Color.text2)
-        .padding(14)
+        .padding(boxed ? AthlyTheme.Space.s4 : 0)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(AthlyTheme.Color.bgAlt)
+        .background(boxed ? AthlyTheme.Color.surface : .clear)
         .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
-                .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
+                .stroke(boxed ? AthlyTheme.Color.borderMid : .clear, lineWidth: 1)
         }
         .task(id: refreshID) {
             let authorize = requestAuthorization

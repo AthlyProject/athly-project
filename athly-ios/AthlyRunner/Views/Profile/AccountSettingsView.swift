@@ -5,6 +5,7 @@ struct AccountSettingsView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
 
     @State private var showDeleteConfirmation = false
+    @State private var showLogoutConfirmation = false
     @State private var isDeletingAccount = false
     @State private var deleteError: String?
 
@@ -21,16 +22,14 @@ struct AccountSettingsView: View {
             .ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: 6) {
+                VStack(spacing: AthlyTheme.Space.s2) {
                     AthlySectionLabel("Sessão")
                     AthlyListGroup {
                         Button {
-                            Task { await authViewModel.logout() }
+                            showLogoutConfirmation = true
                         } label: {
                             AthlyListRow(
                                 systemImage: "rectangle.portrait.and.arrow.right",
-                                tint: AthlyTheme.Color.text2,
-                                iconBackground: AthlyTheme.Color.bgAlt,
                                 title: Text("Sair da conta"),
                                 subtitle: Text("Encerra a sessão neste dispositivo")
                             )
@@ -39,13 +38,14 @@ struct AccountSettingsView: View {
                     }
 
                     AthlySectionLabel("Zona de risco", color: AthlyTheme.Color.dangerInk)
-                    AthlyListGroup(border: AthlyTheme.Color.danger.opacity(0.22)) {
+                    AthlyListGroup(border: AthlyTheme.Color.dangerB) {
                         Button {
                             showDeleteConfirmation = true
                         } label: {
                             AthlyListRow(
                                 systemImage: "trash",
-                                tint: AthlyTheme.Color.danger,
+                                tint: AthlyTheme.Color.dangerInk,
+                                iconBackground: AthlyTheme.Color.dangerSoft,
                                 title: Text("Excluir conta"),
                                 titleColor: AthlyTheme.Color.dangerInk,
                                 subtitle: Text("Apaga plano, treinos e histórico")
@@ -62,28 +62,35 @@ struct AccountSettingsView: View {
                     }
 
                     Text("A exclusão é permanente e não pode ser desfeita. Todos os seus dados são removidos dos nossos servidores.")
-                        .font(AthlyTheme.Typography.body(11))
+                        .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(AthlyTheme.Color.text3)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 4)
-                        .padding(.top, 6)
+                        .padding(.horizontal, AthlyTheme.Space.s1)
+                        .padding(.top, AthlyTheme.Space.s1)
 
                     if let deleteError {
                         Text(deleteError)
-                            .font(AthlyTheme.Typography.body(11))
+                            .font(AthlyTheme.Typography.body(13))
                             .foregroundStyle(AthlyTheme.Color.dangerInk)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.horizontal, 4)
                     }
                 }
-                .padding(AthlyTheme.Space.s4)
+                .padding(.horizontal, AthlyTheme.Space.s4)
+                .padding(.bottom, AthlyTheme.Space.s4)
             }
             .scrollContentBackground(.hidden)
             .athlyTabBarContentClearance()
         }
         .navigationTitle("Conta")
         .navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog("Sair da conta", isPresented: $showLogoutConfirmation, titleVisibility: .hidden) {
+            Button("Sair da conta", role: .destructive) {
+                Task { await authViewModel.logout() }
+            }
+            Button("Cancelar", role: .cancel) {}
+        }
         .alert("Excluir conta", isPresented: $showDeleteConfirmation) {
             Button("Cancelar", role: .cancel) {}
             Button("Excluir", role: .destructive) {

@@ -2,7 +2,8 @@ import SwiftUI
 
 // Blocos visuais compartilhados pelas telas de Perfil e Ajustes (design v2).
 
-/// Rótulo de seção em caixa alta, com o tracking do design system.
+/// Rótulo de um grupo de linhas (DESIGN.md `label`: JetBrains Mono 700 12, caixa alta, 0.12em).
+/// Nomeia um grupo de ajustes; nunca fica acima de um título ou de um valor.
 struct AthlySectionLabel: View {
     private let key: LocalizedStringKey
     private let color: Color
@@ -14,16 +15,60 @@ struct AthlySectionLabel: View {
 
     var body: some View {
         Text(key)
-            .font(AthlyTheme.Typography.semibold(10))
-            .kerning(1.2)
-            .textCase(.uppercase)
-            .foregroundStyle(color)
+            .athlyLabelStyle(color: color)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.top, 6)
+            .padding(.top, AthlyTheme.Space.s4)
+            .padding(.bottom, AthlyTheme.Space.s1)
+            .padding(.horizontal, AthlyTheme.Space.s1)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
-/// Superfície padrão de cartão: fundo sólido + borda de 1px.
+/// Título de uma seção de conteúdo do Perfil, como `RunDetailSection` no Histórico.
+struct AthlySectionHeading: View {
+    private let key: LocalizedStringKey
+
+    init(_ key: LocalizedStringKey) {
+        self.key = key
+    }
+
+    var body: some View {
+        Text(key)
+            .font(AthlyTheme.Typography.semibold(17))
+            .foregroundStyle(AthlyTheme.Color.text1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// Iniciais do atleta num círculo neutro (`card-2` + hairline). O gradiente fica no botão primário.
+struct AthlyAvatar: View {
+    let name: String
+    var size: CGFloat = 72
+
+    var body: some View {
+        Text(Self.initials(from: name))
+            .font(AthlyTheme.Typography.heading(size * 0.36))
+            .foregroundStyle(AthlyTheme.Color.text1)
+            .frame(width: size, height: size)
+            .background(AthlyTheme.Color.card2)
+            .clipShape(Circle())
+            .overlay(Circle().stroke(AthlyTheme.Color.borderMid, lineWidth: 1))
+    }
+
+    static func initials(from name: String) -> String {
+        let letters = name
+            .split(separator: " ")
+            .prefix(2)
+            .compactMap { $0.first }
+            .map(String.init)
+            .joined()
+            .uppercased()
+        return letters.isEmpty ? "A" : letters
+    }
+}
+
+/// Superfície de cartão (DESIGN.md card): `surface` + hairline `border-mid`, cantos `lg`.
 struct AthlySurface: ViewModifier {
     let cornerRadius: CGFloat
     let border: AnyShapeStyle
@@ -41,11 +86,11 @@ struct AthlySurface: ViewModifier {
 }
 
 extension View {
-    /// Cartão sólido das telas de perfil/ajustes (mais discreto que `athlyCard()`).
+    /// Cartão das telas de perfil/ajustes; os padrões são os do `athlyCard()`.
     func athlySurface(
-        cornerRadius: CGFloat = AthlyTheme.Radius.md,
-        background: Color = AthlyTheme.Color.card,
-        border: some ShapeStyle = AthlyTheme.Color.border
+        cornerRadius: CGFloat = AthlyTheme.Radius.lg,
+        background: Color = AthlyTheme.Color.surface,
+        border: some ShapeStyle = AthlyTheme.Color.borderMid
     ) -> some View {
         modifier(
             AthlySurface(
@@ -57,24 +102,26 @@ extension View {
     }
 }
 
-/// Ícone quadrado colorido usado nas linhas de lista e nas células de estatística.
+/// Ícone quadrado das linhas de lista. Neutro por padrão: cor saturada só quando tem significado
+/// (violeta para IA, vermelho para ações destrutivas).
 struct AthlyIconTile: View {
     let systemImage: String
-    var tint: Color = AthlyTheme.Color.primary
+    var tint: Color = AthlyTheme.Color.text2
     var background: Color?
-    var size: CGFloat = 28
+    var size: CGFloat = 30
 
     var body: some View {
         Image(systemName: systemImage)
-            .font(.system(size: size * 0.5, weight: .medium))
+            .font(.system(size: size * 0.48, weight: .medium))
             .foregroundStyle(tint)
             .frame(width: size, height: size)
-            .background(background ?? tint.opacity(0.12))
-            .clipShape(RoundedRectangle(cornerRadius: size * 0.29, style: .continuous))
+            .background(background ?? (tint == AthlyTheme.Color.text2 ? AthlyTheme.Color.card2 : tint.opacity(0.12)))
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
+            .accessibilityHidden(true)
     }
 }
 
-/// Chip de metadado (nível, meta) exibido sob o nome do atleta.
+/// Badge de metadado (DESIGN.md badge: JetBrains Mono 600 12 em caixa alta, pílula de 28 pt).
 struct AthlyChip: View {
     let text: String
     var tint: Color = AthlyTheme.Color.text2
@@ -83,10 +130,14 @@ struct AthlyChip: View {
 
     var body: some View {
         Text(text)
-            .font(AthlyTheme.Typography.semibold(10))
+            .font(AthlyTheme.Typography.mono(12))
+            .textCase(.uppercase)
+            .tracking(12 * 0.04)
             .foregroundStyle(tint)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 4)
+            .lineLimit(1)
+            .truncationMode(.tail)
+            .padding(.horizontal, AthlyTheme.Space.s3)
+            .frame(height: 28)
             .background(background)
             .clipShape(Capsule())
             .overlay(Capsule().stroke(border, lineWidth: 1))
@@ -109,19 +160,20 @@ struct AthlyListGroup<Content: View>: View {
     }
 }
 
-/// Divisória de 1px entre duas linhas de um `AthlyListGroup`.
+/// Divisória de 1px entre duas linhas de um `AthlyListGroup`, recuada como as listas do iOS.
 struct AthlyRowDivider: View {
     var body: some View {
         Rectangle()
             .fill(AthlyTheme.Color.border)
             .frame(height: 1)
+            .padding(.leading, AthlyTheme.Space.s4)
     }
 }
 
 /// Linha de lista: ícone (opcional) + título/subtítulo + acessório (toggle, valor ou chevron).
 struct AthlyListRow<Accessory: View>: View {
     var systemImage: String?
-    var tint: Color = AthlyTheme.Color.primary
+    var tint: Color = AthlyTheme.Color.text2
     var iconBackground: Color?
     let title: Text
     var titleColor: Color = AthlyTheme.Color.text1
@@ -130,7 +182,7 @@ struct AthlyListRow<Accessory: View>: View {
     @ViewBuilder var accessory: () -> Accessory
 
     var body: some View {
-        HStack(spacing: 11) {
+        HStack(spacing: AthlyTheme.Space.s3) {
             if let systemImage {
                 AthlyIconTile(systemImage: systemImage, tint: tint, background: iconBackground)
             }
@@ -141,7 +193,7 @@ struct AthlyListRow<Accessory: View>: View {
                     .foregroundStyle(titleColor)
                 if let subtitle {
                     subtitle
-                        .font(AthlyTheme.Typography.body(11))
+                        .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(subtitleColor)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -150,8 +202,9 @@ struct AthlyListRow<Accessory: View>: View {
 
             accessory()
         }
-        .padding(.horizontal, 13)
-        .padding(.vertical, 12)
+        .padding(.horizontal, AthlyTheme.Space.s4)
+        .padding(.vertical, AthlyTheme.Space.s3)
+        .frame(minHeight: 52)
         .contentShape(Rectangle())
     }
 }
@@ -159,7 +212,7 @@ struct AthlyListRow<Accessory: View>: View {
 extension AthlyListRow where Accessory == EmptyView {
     init(
         systemImage: String? = nil,
-        tint: Color = AthlyTheme.Color.primary,
+        tint: Color = AthlyTheme.Color.text2,
         iconBackground: Color? = nil,
         title: Text,
         titleColor: Color = AthlyTheme.Color.text1,
@@ -183,8 +236,9 @@ extension AthlyListRow where Accessory == EmptyView {
 struct AthlyChevron: View {
     var body: some View {
         Image(systemName: "chevron.right")
-            .font(.system(size: 12, weight: .semibold))
+            .font(.system(size: 13, weight: .semibold))
             .foregroundStyle(AthlyTheme.Color.text3)
+            .accessibilityHidden(true)
     }
 }
 
@@ -195,41 +249,8 @@ struct AthlyRowValue: View {
 
     var body: some View {
         Text(text)
-            .font(AthlyTheme.Typography.mono(11))
+            .font(AthlyTheme.Typography.mono(13))
             .foregroundStyle(color)
-    }
-}
-
-/// Toggle com o gradiente da marca quando ligado (o `Toggle` nativo só aceita cor sólida).
-/// Renderiza **apenas** o trilho — use como acessório de uma `AthlyListRow`, que já traz o
-/// título/subtítulo; o rótulo do `Toggle` fica vazio e a linha descreve o controle.
-struct AthlyToggleTrackStyle: ToggleStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        Button {
-            withAnimation(.easeInOut(duration: 0.18)) {
-                configuration.isOn.toggle()
-            }
-        } label: {
-            track(isOn: configuration.isOn)
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityValue(Text(configuration.isOn ? "Ativado" : "Desativado"))
-    }
-
-    private func track(isOn: Bool) -> some View {
-        ZStack {
-            Capsule()
-                .fill(isOn ? AnyShapeStyle(AthlyTheme.Gradient.grad) : AnyShapeStyle(AthlyTheme.Color.bgAlt))
-            Capsule()
-                .stroke(isOn ? Color.clear : AthlyTheme.Color.borderMid, lineWidth: 1)
-            Circle()
-                .fill(isOn ? Color.white : AthlyTheme.Color.text2)
-                .frame(width: 18, height: 18)
-                .frame(maxWidth: .infinity, alignment: isOn ? .trailing : .leading)
-                .padding(.horizontal, 3)
-        }
-        .frame(width: 46, height: 26)
     }
 }
 
@@ -243,19 +264,19 @@ struct AthlyWideButton<Label: View>: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 7) {
+            HStack(spacing: AthlyTheme.Space.s2) {
                 label()
             }
-            .font(AthlyTheme.Typography.semibold(13))
+            .font(AthlyTheme.Typography.semibold(16))
             .foregroundStyle(foreground)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 48)
             .background(background)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
                     .stroke(border, lineWidth: 1)
             )
+            .contentShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
         }
         .buttonStyle(.plain)
     }

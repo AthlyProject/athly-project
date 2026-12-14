@@ -25,9 +25,9 @@ struct GarminConnectView: View {
             .ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: 6) {
+                VStack(spacing: AthlyTheme.Space.s2) {
                     Text("Leve os treinos da Athly para o seu Garmin. Corra com o app Athly no relógio: ele mostra o pace de cada tiro, grava a corrida e envia a rota e o resultado de cada passo de volta para a Athly.")
-                        .font(AthlyTheme.Typography.body(12))
+                        .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(AthlyTheme.Color.text2)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -54,14 +54,14 @@ struct GarminConnectView: View {
 
                     if let error = viewModel.errorMessage {
                         Text(error)
-                            .font(AthlyTheme.Typography.body(11))
+                            .font(AthlyTheme.Typography.body(13))
                             .foregroundStyle(AthlyTheme.Color.dangerInk)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.horizontal, 2)
                     }
 
                     Text("Os treinos dos próximos 7 dias sincronizam sempre que você abre o app Athly no relógio. No iPhone, mantenha o Garmin Connect aberto durante a sincronização.")
-                        .font(AthlyTheme.Typography.body(11))
+                        .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(AthlyTheme.Color.text3)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -69,7 +69,7 @@ struct GarminConnectView: View {
                         .padding(.top, 8)
 
                     Text("Depois de salvar a corrida no app Athly do relógio (com o celular por perto), ela aparece aqui para você confirmar o treino.")
-                        .font(AthlyTheme.Typography.body(11))
+                        .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(AthlyTheme.Color.text3)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -122,7 +122,6 @@ struct GarminConnectView: View {
         let status = statusLine(for: device)
         return AthlyListRow(
             systemImage: device.isDataField ? "map.fill" : "stopwatch.fill",
-            tint: AthlyTheme.Color.primary,
             title: device.isDataField ? Text("Campo de dados Athly") : Text("Relógio Garmin"),
             subtitle: Text(status.text),
             subtitleColor: status.color
@@ -136,7 +135,7 @@ struct GarminConnectView: View {
                     deviceToUnpair = device
                 } label: {
                     Text("Desconectar")
-                        .font(AthlyTheme.Typography.semibold(11))
+                        .font(AthlyTheme.Typography.semibold(13))
                         .foregroundStyle(AthlyTheme.Color.dangerInk)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)

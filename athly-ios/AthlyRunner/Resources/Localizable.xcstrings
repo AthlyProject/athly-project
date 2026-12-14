@@ -269,6 +269,29 @@
         }
       }
     },
+    "%@ km nas últimas 4 semanas" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ km in den letzten 4 Wochen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ km in the last 4 weeks"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ km nas últimas 4 semanas"
+          }
+        }
+      }
+    },
     "%@ m" : {
 
     },
@@ -539,29 +562,6 @@
     },
     "• %@" : {
 
-    },
-    "↑ %@ km nas últimas 4 semanas" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "↑ %@ km in den letzten 4 Wochen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "↑ %@ km in the last 4 weeks"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "↑ %@ km nas últimas 4 semanas"
-          }
-        }
-      }
     },
     "↩ %@%%" : {
 
@@ -9340,6 +9340,7 @@
       }
     },
     "Gerenciar assinatura" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13882,7 +13883,6 @@
       }
     },
     "Nome completo" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21706,7 +21706,20 @@
       }
     },
     "Treinos e corridas" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workouts und Läufe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workouts and runs"
+          }
+        }
+      }
     },
     "treinos em sequência" : {
       "comment" : "Plural form, used when streak count is not 1.",

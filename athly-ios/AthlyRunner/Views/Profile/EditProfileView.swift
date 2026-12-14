@@ -17,6 +17,7 @@ struct EditProfileView: View {
     @State private var birthDate: Date?
     @State private var isSaving = false
     @State private var errorMessage: String?
+    @FocusState private var nameFocused: Bool
 
     private let genders: [(value: String, label: LocalizedStringKey)] = [
         ("male",   "Masculino"),
@@ -37,35 +38,50 @@ struct EditProfileView: View {
                 )
                 .ignoresSafeArea()
 
+                VStack(spacing: 0) {
                 ScrollView {
-                    VStack(spacing: 14) {
-                        avatar
+                    VStack(spacing: AthlyTheme.Space.s5) {
+                        AthlyAvatar(name: trimmedName, size: 64)
+                            .padding(.top, AthlyTheme.Space.s1)
+                            .accessibilityHidden(true)
 
                         field("Nome completo") {
                             TextField("", text: $name)
                                 .textContentType(.name)
+                                .textInputAutocapitalization(.words)
+                                .submitLabel(.done)
+                                .focused($nameFocused)
                                 .foregroundStyle(AthlyTheme.Color.text1)
-                                .font(AthlyTheme.Typography.body(13))
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 10)
-                                .background(AthlyTheme.Color.bgAlt)
-                                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
+                                .tint(AthlyTheme.Color.primary)
+                                .font(AthlyTheme.Typography.body(16))
+                                .padding(.horizontal, AthlyTheme.Space.s4)
+                                .frame(height: 52)
+                                .background(AthlyTheme.Color.surface)
+                                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
                                 .overlay(
-                                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
-                                        .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
+                                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
+                                        .stroke(nameFocused ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: 1)
                                 )
+                                .accessibilityLabel(Text("Nome completo"))
                         }
 
                         field("Gênero") {
-                            HStack(spacing: 6) {
+                            HStack(spacing: AthlyTheme.Space.s2) {
                                 ForEach(genders, id: \.value) { option in
                                     genderOption(value: option.value, label: option.label)
                                 }
                             }
                         }
 
-                        field("Peso") {
-                            AthlyStepperField(value: $weightKg, unit: "kg", defaultValue: 70, range: 30...250)
+                        HStack(alignment: .top, spacing: AthlyTheme.Space.s3) {
+                            field("Peso") {
+                                AthlyStepperField(value: $weightKg, unit: "kg", defaultValue: 70, range: 30...250,
+                                                  accessibilityName: String(localized: "Peso"))
+                            }
+                            field("Altura") {
+                                AthlyStepperField(value: $heightCm, unit: "cm", defaultValue: 175, range: 100...250,
+                                                  accessibilityName: String(localized: "Altura"))
+                            }
                         }
 
                         field("Data de nascimento") {
@@ -80,15 +96,12 @@ struct EditProfileView: View {
                                 Button("Informar data de nascimento") {
                                     birthDate = Calendar.current.date(byAdding: .year, value: -25, to: Date())
                                 }
+                                .buttonStyle(AthlyGhostButtonStyle())
                             }
                         }
 
-                        field("Altura") {
-                            AthlyStepperField(value: $heightCm, unit: "cm", defaultValue: 175, range: 100...250)
-                        }
-
                         field("Frequência cardíaca") {
-                            HStack(spacing: 8) {
+                            HStack(spacing: AthlyTheme.Space.s3) {
                                 AthlyStepperField(
                                     value: $restingHeartRate,
                                     unit: String(localized: "rep"),
@@ -104,32 +117,31 @@ struct EditProfileView: View {
                                     accessibilityName: String(localized: "Frequência cardíaca máxima")
                                 )
                             }
-                            ObservedHeartRatePeakView(savedMaximum: profile?.maxHeartRate, draftMaximum: maxHeartRate, isEditing: true) { maxHeartRate = $0 }
                             Text("Valores informados por você têm prioridade. Use o automático para ler o repouso do Apple Health e estimar a FC máxima pela idade.")
-                                .font(.footnote)
+                                .font(AthlyTheme.Typography.body(13))
                                 .foregroundStyle(AthlyTheme.Color.text2)
-                            if restingHeartRate != nil {
-                                Button("Usar FC de repouso automática") { restingHeartRate = nil }
-                                    .font(.subheadline)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if restingHeartRate != nil || maxHeartRate != nil {
+                                VStack(alignment: .leading, spacing: 0) {
+                                    if restingHeartRate != nil {
+                                        linkButton("Usar FC de repouso automática") { restingHeartRate = nil }
+                                    }
+                                    if maxHeartRate != nil {
+                                        linkButton("Usar FC máxima estimada pela idade") { maxHeartRate = nil }
+                                    }
+                                }
                             }
-                            if maxHeartRate != nil {
-                                Button("Usar FC máxima estimada pela idade") { maxHeartRate = nil }
-                                    .font(.subheadline)
-                            }
+                            ObservedHeartRatePeakView(savedMaximum: profile?.maxHeartRate, draftMaximum: maxHeartRate, isEditing: true) { maxHeartRate = $0 }
+                                .padding(.top, AthlyTheme.Space.s1)
                         }
-
-                        if let errorMessage {
-                            Text(errorMessage)
-                                .font(AthlyTheme.Typography.body(12))
-                                .foregroundStyle(AthlyTheme.Color.dangerInk)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-
-                        saveButton
                     }
                     .padding(AthlyTheme.Space.s4)
                 }
                 .scrollContentBackground(.hidden)
+                .scrollDismissesKeyboard(.interactively)
+
+                footer
+                }
             }
             .navigationTitle("Editar perfil")
             .navigationBarTitleDisplayMode(.inline)
@@ -141,35 +153,30 @@ struct EditProfileView: View {
                 }
             }
             .onAppear(perform: hydrate)
+            .interactiveDismissDisabled(isSaving)
         }
     }
 
     // MARK: - Blocos
 
-    private var avatar: some View {
-        Text(initials)
-            .font(AthlyTheme.Typography.heading(23))
-            .foregroundStyle(.white)
-            .frame(width: 64, height: 64)
-            .background(AthlyTheme.Gradient.grad)
-            .clipShape(Circle())
-            .padding(.top, 4)
-            .accessibilityHidden(true)
-    }
-
     private func field<Content: View>(
         _ label: LocalizedStringKey,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: AthlyTheme.Space.s2) {
             Text(label)
-                .font(AthlyTheme.Typography.semibold(10))
-                .kerning(1.0)
-                .textCase(.uppercase)
-                .foregroundStyle(AthlyTheme.Color.text3)
+                .font(AthlyTheme.Typography.medium(14))
+                .foregroundStyle(AthlyTheme.Color.text2)
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func linkButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(title, action: action)
+            .font(AthlyTheme.Typography.semibold(14))
+            .foregroundStyle(AthlyTheme.Color.primaryInk)
+            .frame(minHeight: 44, alignment: .leading)
     }
 
     private func genderOption(value: String, label: LocalizedStringKey) -> some View {
@@ -178,47 +185,56 @@ struct EditProfileView: View {
             gender = value
         } label: {
             Text(label)
-                .font(AthlyTheme.Typography.semibold(11))
-                .foregroundStyle(isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.text2)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 9)
-                .background(isSelected ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.bgAlt)
-                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
+                .font(AthlyTheme.Typography.semibold(15))
+                .foregroundStyle(isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.text1)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity, minHeight: 48)
+                .background(isSelected ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.surface)
+                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
-                        .stroke(isSelected ? AthlyTheme.Color.primaryB : AthlyTheme.Color.borderMid, lineWidth: 1)
+                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
+                        .stroke(isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: 1)
                 )
+                .contentShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
-    private var saveButton: some View {
-        Button {
-            Task { await save() }
-        } label: {
-            HStack(spacing: 7) {
-                if isSaving {
-                    ProgressView()
-                        .tint(.white)
-                        .scaleEffect(0.8)
-                } else {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 13, weight: .bold))
-                }
-                Text("Salvar alterações")
-                    .font(AthlyTheme.Typography.semibold(13))
+    /// Ação primária presa ao rodapé, como no onboarding: o formulário é longo e o salvar fica sempre à mão.
+    private var footer: some View {
+        VStack(spacing: AthlyTheme.Space.s2) {
+            if let errorMessage {
+                Text(errorMessage)
+                    .font(AthlyTheme.Typography.body(13))
+                    .foregroundStyle(AthlyTheme.Color.dangerInk)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 13)
-            .background(AthlyTheme.Gradient.grad)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
+
+            Button {
+                nameFocused = false
+                Task { await save() }
+            } label: {
+                ZStack {
+                    Text("Salvar alterações").opacity(isSaving ? 0 : 1)
+                    if isSaving {
+                        ProgressView().tint(AthlyTheme.Color.onGrad)
+                    }
+                }
+            }
+            .buttonStyle(AthlyPrimaryButtonStyle())
+            .disabled(isSaving || trimmedName.isEmpty)
+            .opacity(trimmedName.isEmpty ? 0.5 : 1)
         }
-        .buttonStyle(.plain)
-        .disabled(isSaving || trimmedName.isEmpty)
-        .opacity(trimmedName.isEmpty ? 0.5 : 1)
-        .padding(.top, 4)
+        .padding(.horizontal, AthlyTheme.Space.s4)
+        .padding(.top, AthlyTheme.Space.s3)
+        .padding(.bottom, AthlyTheme.Space.s2)
+        .background(AthlyTheme.Color.bg.ignoresSafeArea(edges: .bottom))
+        .overlay(alignment: .top) {
+            Rectangle().fill(AthlyTheme.Color.border).frame(height: 1)
+        }
     }
 
     // MARK: - Ações
@@ -285,16 +301,6 @@ struct EditProfileView: View {
         return formatter
     }()
 
-    private var initials: String {
-        let letters = trimmedName
-            .split(separator: " ")
-            .prefix(2)
-            .compactMap { $0.first }
-            .map(String.init)
-            .joined()
-            .uppercased()
-        return letters.isEmpty ? "A" : letters
-    }
 }
 
 /// Stepper "− valor +" do design system. `value == nil` mostra "—" até o primeiro toque.
@@ -310,23 +316,26 @@ struct AthlyStepperField: View {
         HStack(spacing: 0) {
             button(systemImage: "minus", delta: -step, label: String(localized: "Diminuir"))
 
-            HStack(alignment: .firstTextBaseline, spacing: 2) {
+            HStack(alignment: .firstTextBaseline, spacing: 3) {
                 Text(value.map(String.init) ?? "—")
-                    .font(AthlyTheme.Typography.mono(15))
+                    .font(AthlyTheme.Typography.mono(17))
                     .foregroundStyle(AthlyTheme.Color.text1)
+                    .contentTransition(.numericText())
                 Text(unit)
-                    .font(AthlyTheme.Typography.body(10))
+                    .font(AthlyTheme.Typography.mono(12))
                     .foregroundStyle(AthlyTheme.Color.text3)
             }
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity)
 
             button(systemImage: "plus", delta: step, label: String(localized: "Aumentar"))
         }
-        .frame(height: 40)
-        .background(AthlyTheme.Color.bgAlt)
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
+        .frame(height: 52)
+        .background(AthlyTheme.Color.surface)
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
                 .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
         )
         .accessibilityValue(Text(value.map(String.init) ?? "—"))
@@ -339,9 +348,9 @@ struct AthlyStepperField: View {
             value = min(max(next, range.lowerBound), range.upperBound)
         } label: {
             Image(systemName: systemImage)
-                .font(.system(size: 13, weight: .medium))
+                .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(AthlyTheme.Color.text2)
-                .frame(width: 42, height: 40)
+                .frame(width: 44, height: 52)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
