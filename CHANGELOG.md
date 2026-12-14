@@ -1,3 +1,10 @@
+## [1.22.7](https://github.com/AthlyProject/athly-project/compare/v1.22.6...v1.22.7) (2026-12-14)
+
+
+### Bug Fixes
+
+* profile screen ([1edbf86](https://github.com/AthlyProject/athly-project/commit/1edbf86323e1546fe9531014faa705d6f5d0ada4))
+
 ## [1.22.6](https://github.com/AthlyProject/athly-project/compare/v1.22.5...v1.22.6) (2026-12-13)
 
 
