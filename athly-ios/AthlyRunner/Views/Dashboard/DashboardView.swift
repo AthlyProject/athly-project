@@ -46,45 +46,36 @@ struct DashboardView: View {
                     ProgressView()
                         .tint(AthlyTheme.Color.primary)
                 } else {
-                    // A largura vem do GeometryReader arredondada para baixo: o SwiftUI pode propor
-                    // 390,333 pt num ScrollView de 390 pt (iPhone 17e) e esse 1/3 de ponto deixava o
-                    // feed vertical rolar e quicar para o lado.
-                    GeometryReader { proxy in
-                        ScrollView {
-                            VStack(spacing: AthlyTheme.Space.s3) {
-                                greetingSection
+                    AthlyVerticalScrollView(tabBarClearance: true) {
+                        VStack(spacing: AthlyTheme.Space.s3) {
+                            greetingSection
 
-                                if let workout = planVM.todayWorkout {
-                                    todayCard(workout)
-                                } else {
-                                    restDayCard
-                                }
-
-                                if !todayFreeRuns.isEmpty {
-                                    freeRunsCard
-                                }
-
-                                weeklyCard
-
-                                if let plan = planVM.trainingPlanResponse {
-                                    planCard(plan)
-                                }
-
-                                if let insight = insightText {
-                                    insightCard(insight)
-                                }
-
-                                GeneralProgressCard(
-                                    streak: planVM.currentStreak,
-                                    achievements: planVM.achievementCount
-                                )
+                            if let workout = planVM.todayWorkout {
+                                todayCard(workout)
+                            } else {
+                                restDayCard
                             }
-                            .padding(AthlyTheme.Space.s4)
-                            .frame(width: floor(proxy.size.width))
+
+                            if !todayFreeRuns.isEmpty {
+                                freeRunsCard
+                            }
+
+                            weeklyCard
+
+                            if let plan = planVM.trainingPlanResponse {
+                                planCard(plan)
+                            }
+
+                            if let insight = insightText {
+                                insightCard(insight)
+                            }
+
+                            GeneralProgressCard(
+                                streak: planVM.currentStreak,
+                                achievements: planVM.achievementCount
+                            )
                         }
-                        .athlyTabBarContentClearance()
-                        .scrollContentBackground(.hidden)
-                        .modifier(VerticalOnlyBounce())
+                        .padding(AthlyTheme.Space.s4)
                     }
                 }
             }
@@ -697,17 +688,6 @@ struct DashboardView: View {
         case 1...3: return AthlyTheme.Color.success
         case 4...6: return AthlyTheme.Color.warn
         default: return AthlyTheme.Color.dangerInk
-        }
-    }
-}
-
-/// Feed vertical: sem arrasto/bounce lateral quando o conteúdo cabe na largura (iOS 16.4+).
-private struct VerticalOnlyBounce: ViewModifier {
-    func body(content: Content) -> some View {
-        if #available(iOS 16.4, *) {
-            content.scrollBounceBehavior(.basedOnSize, axes: .horizontal)
-        } else {
-            content
         }
     }
 }

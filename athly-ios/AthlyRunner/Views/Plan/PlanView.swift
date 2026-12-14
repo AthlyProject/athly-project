@@ -151,15 +151,13 @@ struct PlanView: View {
                 .padding(.bottom, 4)
                 .background(AthlyTheme.Color.bg)
 
-                ScrollView {
+                AthlyVerticalScrollView(tabBarClearance: true) {
                     VStack(spacing: 12) {
                         dayList
                     }
                     .padding(.horizontal, AthlyTheme.Space.s4)
                     .padding(.top, 8)
                 }
-                .athlyTabBarContentClearance()
-                .scrollContentBackground(.hidden)
             }
         }
     }

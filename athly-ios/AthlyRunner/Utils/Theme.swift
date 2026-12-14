@@ -116,6 +116,50 @@ struct AthlyLabelStyle: ViewModifier {
     }
 }
 
+/// Vertical-only `ScrollView` for feeds. SwiftUI can propose a fractional width (390.333 pt on a
+/// 390 pt iPhone 17e) that UIKit rounds down for the scroll view's bounds; content that 1/3 pt wider
+/// makes a vertical feed pan and rubber-band sideways. The content is laid out at the width the
+/// GeometryReader reports on every layout pass, rounded down — never a stored value, which goes stale
+/// in tabs that are laid out off-screen — and horizontal bounce is off whenever it fits.
+/// Tab-bar clearance is applied to the inner ScrollView so content still scrolls under the bar.
+struct AthlyVerticalScrollView<Content: View>: View {
+    private let showsIndicators: Bool
+    private let tabBarClearance: Bool
+    private let content: Content
+
+    init(showsIndicators: Bool = true, tabBarClearance: Bool = false, @ViewBuilder content: () -> Content) {
+        self.showsIndicators = showsIndicators
+        self.tabBarClearance = tabBarClearance
+        self.content = content()
+    }
+
+    var body: some View {
+        GeometryReader { proxy in
+            let scroll = ScrollView(.vertical, showsIndicators: showsIndicators) {
+                content.frame(width: floor(proxy.size.width))
+            }
+            .scrollContentBackground(.hidden)
+            .modifier(HorizontalBounceOnlyWhenNeeded())
+
+            if tabBarClearance {
+                scroll.athlyTabBarContentClearance()
+            } else {
+                scroll
+            }
+        }
+    }
+}
+
+private struct HorizontalBounceOnlyWhenNeeded: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 16.4, *) {
+            content.scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        } else {
+            content
+        }
+    }
+}
+
 struct AthlyTabBarContentClearanceModifier: ViewModifier {
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {

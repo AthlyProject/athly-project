@@ -11,7 +11,7 @@ struct TrainingPlanDetailView: View {
         ZStack {
             AthlyTheme.Color.bg.ignoresSafeArea()
 
-            ScrollView {
+            AthlyVerticalScrollView(tabBarClearance: true) {
                 VStack(spacing: AthlyTheme.Space.s4) {
                     if let plan = planVM.trainingPlanResponse {
                         summaryCard(plan)
@@ -29,8 +29,6 @@ struct TrainingPlanDetailView: View {
                 }
                 .padding(AthlyTheme.Space.s4)
             }
-            .athlyTabBarContentClearance()
-            .scrollContentBackground(.hidden)
         }
         .navigationTitle("Plano de Treino")
         .navigationBarTitleDisplayMode(.inline)
