@@ -10,7 +10,17 @@ enum Entitlements {
 /// Plano exibido no paywall, já resolvido a partir da offering do RevenueCat. A UI nunca toca
 /// em tipos do SDK — é o que permite testar o paywall com um `PurchaseManager` falso.
 struct PaywallPlan: Identifiable, Equatable, Sendable {
-    enum Period: Sendable { case annual, monthly, other }
+    enum Period: String, Sendable {
+        case annual, monthly, other
+
+        init(_ type: PackageType) {
+            switch type {
+            case .annual: self = .annual
+            case .monthly: self = .monthly
+            default: self = .other
+            }
+        }
+    }
 
     /// Identificador do pacote na offering (ex.: `$rc_annual`).
     let id: String
@@ -62,23 +72,18 @@ struct RevenueCatPurchaseManager: PurchaseManager {
         let monthly = packages.first { $0.packageType == .monthly }
         return packages.map { package in
             let product = package.storeProduct
-            switch package.packageType {
-            case .annual:
-                return PaywallPlan(
-                    id: package.identifier,
-                    period: .annual,
-                    priceText: package.localizedPriceString,
-                    monthlyEquivalentText: product.localizedPricePerMonth,
-                    savingsPercent: monthly.flatMap { Self.savings(annual: product.price, monthly: $0.storeProduct.price) },
-                    fallbackTitle: product.localizedTitle
-                )
-            case .monthly:
-                return PaywallPlan(id: package.identifier, period: .monthly, priceText: package.localizedPriceString,
-                                   monthlyEquivalentText: nil, savingsPercent: nil, fallbackTitle: product.localizedTitle)
-            default:
-                return PaywallPlan(id: package.identifier, period: .other, priceText: package.localizedPriceString,
-                                   monthlyEquivalentText: nil, savingsPercent: nil, fallbackTitle: product.localizedTitle)
-            }
+            let period = PaywallPlan.Period(package.packageType)
+            let isAnnual = period == .annual
+            return PaywallPlan(
+                id: package.identifier,
+                period: period,
+                priceText: package.localizedPriceString,
+                monthlyEquivalentText: isAnnual ? product.localizedPricePerMonth : nil,
+                savingsPercent: isAnnual
+                    ? monthly.flatMap { Self.savings(annual: product.price, monthly: $0.storeProduct.price) }
+                    : nil,
+                fallbackTitle: product.localizedTitle
+            )
         }
     }
 

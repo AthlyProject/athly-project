@@ -14,6 +14,7 @@ import Foundation
 /// - `-uiTestCachedEntitlement entitled|blocked`  (cache local de uma sessão anterior)
 /// - `-uiTestCachedPlan yes`                      (semana planejada no cache, para o paywall exibir)
 /// - `-uiTestLockAfter <segundos>`                (trial expira no meio da sessão)
+/// - `-uiTestWebhook delayed`                    (compra ativa no RevenueCat, backend ainda sem webhook)
 /// - `-uiTestLockSignal 403`                      (o entitlement só revela o bloqueio depois de um
 ///                                                 403 — prova que o app reage ao 403 sozinho)
 enum UITestHarness {
@@ -31,6 +32,7 @@ enum UITestHarness {
         var cachedPlan = false
         var lockAfter: TimeInterval?
         var lockSignalOnly403 = false
+        var webhookDelayed = false
     }
 
     static let userId = "ui-test-user"
@@ -52,6 +54,7 @@ enum UITestHarness {
         config.cachedPlan = value("-uiTestCachedPlan") == "yes"
         config.lockAfter = value("-uiTestLockAfter").flatMap(TimeInterval.init)
         config.lockSignalOnly403 = value("-uiTestLockSignal") == "403"
+        config.webhookDelayed = value("-uiTestWebhook") == "delayed"
         return config
     }()
 
@@ -139,14 +142,22 @@ actor UITestBackend {
     private let launchedAt = Date()
     private var subscribed: Bool
     private var served403 = false
+    /// Entitlement no RevenueCat (lado do device), independente do webhook no backend.
+    private var revenueCatActive: Bool
 
     init(config: UITestHarness.Config) {
         self.config = config
         self.subscribed = config.account == .subscribed
+        self.revenueCatActive = config.account == .subscribed
     }
 
-    func markSubscribed() { subscribed = true }
-    func isSubscribed() -> Bool { subscribed }
+    /// Compra/restauração concluída: o RevenueCat ativa na hora; o webhook chega ao backend
+    /// junto, a não ser que o cenário o atrase.
+    func markPurchased() {
+        revenueCatActive = true
+        if !config.webhookDelayed { subscribed = true }
+    }
+    func isRevenueCatActive() -> Bool { revenueCatActive }
 
     private var lockedMidSession: Bool {
         guard let lockAfter = config.lockAfter else { return false }
@@ -168,6 +179,17 @@ actor UITestBackend {
         !paywallEnabled || isAdmin || (config.account == .trial && !trialOver) || subscribed
     }
 
+    /// O backend real responde `entitled: true` com o kill switch desligado. O dublê responde
+    /// `false` (e um trial) de propósito: o teste só passa se o app obedecer `paywallEnabled`.
+    private var entitlementBody: String {
+        if !paywallEnabled {
+            return #"{"paywallEnabled":false,"entitled":false,"isAdmin":false,"isFounderEligible":false,"trialEndsAt":null,"trialDaysRemaining":5}"#
+        }
+        let inTrial = config.account == .trial && reportedEntitled
+        let trialDays = inTrial && !subscribed ? "5" : "null"
+        return #"{"paywallEnabled":true,"entitled":\#(reportedEntitled),"isAdmin":\#(isAdmin),"isFounderEligible":\#(config.account == .founder),"trialEndsAt":null,"trialDaysRemaining":\#(trialDays)}"#
+    }
+
     func handle(_ request: URLRequest) async throws -> (Data, URLResponse) {
         let path = request.url?.path ?? ""
         if config.offline { throw URLError(.notConnectedToInternet) }
@@ -179,9 +201,7 @@ actor UITestBackend {
         case "/users/me":
             return respond(request, 200, #"{"id":"\#(UITestHarness.userId)","email":"runner@athly.test","name":"Corredor Teste","weight":70,"height":175,"assessmentCompleted":true,"legalConsentRequired":false}"#)
         case "/billing/entitlement":
-            let inTrial = config.account == .trial && reportedEntitled
-            let trialDays = inTrial && !subscribed ? "5" : "null"
-            return respond(request, 200, #"{"paywallEnabled":\#(paywallEnabled),"entitled":\#(reportedEntitled),"isAdmin":\#(isAdmin),"isFounderEligible":\#(config.account == .founder),"trialEndsAt":null,"trialDaysRemaining":\#(trialDays)}"#)
+            return respond(request, 200, entitlementBody)
         default:
             break
         }
@@ -206,7 +226,7 @@ struct ScriptedPurchaseManager: PurchaseManager {
     let config: UITestHarness.Config
     let backend: UITestBackend
 
-    func hasActiveEntitlement() async -> Bool { await backend.isSubscribed() }
+    func hasActiveEntitlement() async -> Bool { await backend.isRevenueCatActive() }
 
     func loadPlans(founder: Bool) async throws -> [PaywallPlan] {
         try await Task.sleep(nanoseconds: 300_000_000)
@@ -222,7 +242,7 @@ struct ScriptedPurchaseManager: PurchaseManager {
         try await Task.sleep(nanoseconds: 300_000_000)
         switch config.purchase {
         case .success:
-            await backend.markSubscribed()
+            await backend.markPurchased()
             return .purchased
         case .cancel:
             return .cancelled
@@ -235,7 +255,7 @@ struct ScriptedPurchaseManager: PurchaseManager {
         try await Task.sleep(nanoseconds: 300_000_000)
         switch config.restore {
         case .active:
-            await backend.markSubscribed()
+            await backend.markPurchased()
             return true
         case .none:
             return false

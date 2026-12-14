@@ -157,7 +157,7 @@ struct SettingsView: View {
                 Button("Ver planos") {
                     showPaywall = true
                 }
-                .buttonStyle(AthlyPrimaryButtonStyle())
+                .buttonStyle(AthlySecondaryButtonStyle())
                 .padding(.top, AthlyTheme.Space.s1)
                 .accessibilityIdentifier("settings.subscribe")
             }

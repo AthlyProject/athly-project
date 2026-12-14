@@ -118,7 +118,7 @@ struct AthlyPaywallView: View {
             if entitlementManager.isFounderEligible {
                 Text("Preço Founder: você entrou na lista de espera.")
                     .font(AthlyTheme.Typography.semibold(13))
-                    .foregroundStyle(AthlyTheme.Color.violetText)
+                    .foregroundStyle(AthlyTheme.Color.text1)
                     .accessibilityIdentifier("paywall.founder")
             }
 
@@ -290,7 +290,7 @@ struct AthlyPaywallView: View {
         .padding(.top, AthlyTheme.Space.s4)
         .padding(.bottom, AthlyTheme.Space.s2)
         .background(
-            AthlyTheme.Color.surface
+            AthlyTheme.Color.bgAlt
                 .overlay(alignment: .top) {
                     Rectangle().fill(AthlyTheme.Color.borderMid).frame(height: 1)
                 }
@@ -324,13 +324,15 @@ struct AthlyPaywallView: View {
                             .font(AthlyTheme.Typography.semibold(16))
                             .foregroundStyle(AthlyTheme.Color.text1)
                         if let savings = plan.savingsPercent {
+                            // DESIGN.md §Badges: mono 600 12, pill de 28 pt, 12% tint + 25% borda.
                             Text("−\(savings)%")
-                                .font(AthlyTheme.Typography.mono(11))
+                                .font(AthlyTheme.Typography.mono(12).weight(.semibold))
                                 .foregroundStyle(AthlyTheme.Color.success)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
+                                .padding(.horizontal, 12)
+                                .frame(height: 28)
                                 .background(AthlyTheme.Color.successSoft)
                                 .clipShape(Capsule())
+                                .overlay(Capsule().stroke(AthlyTheme.Color.successB, lineWidth: 1))
                                 .accessibilityLabel(Text("Economia de \(savings)%"))
                         }
                     }
@@ -361,18 +363,18 @@ struct AthlyPaywallView: View {
             .padding(.horizontal, AthlyTheme.Space.s4)
             .padding(.vertical, AthlyTheme.Space.s3)
             .frame(minHeight: 64)
-            .background(selected ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.card)
+            .background(selected ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.surface)
             .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
-                    .stroke(selected ? AthlyTheme.Color.primary : AthlyTheme.Color.border, lineWidth: selected ? 1.5 : 1)
+                    .stroke(selected ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: selected ? 1.5 : 1)
             )
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(isPurchasing || isRestoring)
         .accessibilityAddTraits(selected ? .isSelected : [])
-        .accessibilityIdentifier(plan.period == .annual ? "paywall.plan.annual" : plan.period == .monthly ? "paywall.plan.monthly" : "paywall.plan.\(plan.id)")
+        .accessibilityIdentifier("paywall.plan.\(plan.period == .other ? plan.id : plan.period.rawValue)")
     }
 
     @ViewBuilder

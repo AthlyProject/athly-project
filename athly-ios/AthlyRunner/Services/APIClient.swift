@@ -686,17 +686,19 @@ actor APIClient {
             if Self.backendCode(from: data) == BackendErrorCode.legalConsentRequired {
                 throw APIError.legalConsentRequired
             }
-            if httpResponse.statusCode == 403,
-               Self.backendCode(from: data) == BackendErrorCode.billingSubscriptionRequired {
-                // Trial acabou/assinatura expirou no meio da sessão: o EntitlementManager re-checa
-                // e o RootView troca o app pelo paywall.
-                NotificationCenter.default.post(name: .athlySubscriptionRequired, object: nil)
-            }
+            Self.notifyIfSubscriptionRequired(status: httpResponse.statusCode, data: data)
             let message = Self.backendMessage(from: data)
                 ?? String(data: data, encoding: .utf8)
                 ?? String(localized: "Unknown error")
             throw APIError.serverError(httpResponse.statusCode, message)
         }
+    }
+
+    /// Trial acabou/assinatura expirou no meio da sessão (403 do `SubscriptionGuard`): o
+    /// EntitlementManager re-checa e o RootView troca o app pelo paywall.
+    private static func notifyIfSubscriptionRequired(status: Int, data: Data) {
+        guard status == 403, backendCode(from: data) == BackendErrorCode.billingSubscriptionRequired else { return }
+        NotificationCenter.default.post(name: .athlySubscriptionRequired, object: nil)
     }
 
     /// Versão do execute que retorna nil em vez de throw para 404 e resposta vazia.
@@ -716,12 +718,7 @@ actor APIClient {
             if Self.backendCode(from: data) == BackendErrorCode.legalConsentRequired {
                 throw APIError.legalConsentRequired
             }
-            if httpResponse.statusCode == 403,
-               Self.backendCode(from: data) == BackendErrorCode.billingSubscriptionRequired {
-                // Trial acabou/assinatura expirou no meio da sessão: o EntitlementManager re-checa
-                // e o RootView troca o app pelo paywall.
-                NotificationCenter.default.post(name: .athlySubscriptionRequired, object: nil)
-            }
+            Self.notifyIfSubscriptionRequired(status: httpResponse.statusCode, data: data)
             let message = Self.backendMessage(from: data)
                 ?? String(data: data, encoding: .utf8)
                 ?? String(localized: "Unknown error")

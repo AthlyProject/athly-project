@@ -20,9 +20,6 @@ struct EntitlementCache: @unchecked Sendable {
         defaults.set(data, forKey: key(userId))
     }
 
-    func clear(userId: String) {
-        defaults.removeObject(forKey: key(userId))
-    }
 }
 
 /// Fonte única de verdade do acesso pago no app.
@@ -49,6 +46,9 @@ final class EntitlementManager: ObservableObject {
     private let fetchEntitlement: @Sendable () async throws -> EntitlementResponse
     private let currentUserId: @Sendable () async -> String?
     private var observers: [NSObjectProtocol] = []
+    /// Refreshes concorrentes (login, foreground, 403, compra) podem terminar fora de ordem:
+    /// só o mais recente aplica, para um snapshot velho não desfazer um bloqueio/compra novo.
+    private var refreshGeneration = 0
 
     init(
         purchaseManager: PurchaseManager = RevenueCatPurchaseManager(),
@@ -71,9 +71,6 @@ final class EntitlementManager: ObservableObject {
         }
         observeAppEvents()
     }
-
-    /// True se o usuário pode usar recursos pagos agora (ou se o paywall está desligado).
-    var canUsePremium: Bool { !isBlocked }
 
     /// Re-checa no login/logout, ao voltar para o app e quando qualquer chamada leva 403 de assinatura.
     private func observeAppEvents() {
@@ -98,8 +95,10 @@ final class EntitlementManager: ObservableObject {
     }
 
     func refresh() async {
+        refreshGeneration += 1
+        let generation = refreshGeneration
         guard let userId = await currentUserId() else {
-            apply(nil, rcActive: false)
+            if generation == refreshGeneration { apply(nil, rcActive: false) }
             return
         }
         async let rcActive = purchaseManager.hasActiveEntitlement()
@@ -110,7 +109,9 @@ final class EntitlementManager: ObservableObject {
         } else {
             snapshot = cache.load(userId: userId)
         }
-        apply(snapshot, rcActive: await rcActive)
+        let active = await rcActive
+        guard generation == refreshGeneration else { return }
+        apply(snapshot, rcActive: active)
     }
 
     /// `nil` = sem informação nenhuma (deslogado, ou offline sem cache): libera.
@@ -133,6 +134,9 @@ final class EntitlementManager: ObservableObject {
 
     /// Liga o RevenueCat ao id do usuário Athly (app_user_id = id Athly, para casar com o webhook).
     func identify(_ userId: String) async {
+        // Aplica o último valor conhecido na hora: um usuário bloqueado não vê o app piscar
+        // enquanto o backend responde.
+        if let cached = cache.load(userId: userId) { apply(cached, rcActive: false) }
         await purchaseManager.identify(appUserId: userId)
         await refresh()
         let profile = try? await APIClient.shared.getUserProfile()
@@ -173,11 +177,9 @@ final class EntitlementManager: ObservableObject {
     /// na hora; se desativou, re-checa o backend (mantém o override de admin).
     private func observeEntitlementUpdates() async {
         for await active in purchaseManager.entitlementUpdates() {
-            if active {
-                isEntitled = true
-            } else {
-                await refresh()
-            }
+            // Ativou: libera na hora; o refresh em seguida acerta banner de trial e afins.
+            if active { isEntitled = true }
+            await refresh()
         }
     }
 }

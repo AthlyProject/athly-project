@@ -631,7 +631,8 @@ struct PlanView: View {
             } label: {
                 Text("Assinar")
                     .font(AthlyTheme.Typography.semibold(14))
-                    .foregroundStyle(AthlyTheme.Color.primaryInk)
+                    .foregroundStyle(AthlyTheme.Color.text1)
+                    .underline()
                     .frame(minHeight: 44)
                     .padding(.horizontal, AthlyTheme.Space.s1)
             }

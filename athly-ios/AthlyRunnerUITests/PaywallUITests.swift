@@ -87,10 +87,15 @@ final class PaywallUITests: XCTestCase {
         assertMainApp(app)
     }
 
+    /// O dublê responde `entitled:false` + trial com o switch desligado: só passa se o app
+    /// obedecer `paywallEnabled` (sem paywall e sem banner de trial).
     @MainActor
-    func testServerKillSwitchHidesPaywall() {
+    func testServerKillSwitchHidesPaywallAndTrialBanner() {
         let app = launch(["uiTestAccount": "paywallOff"])
         assertMainApp(app)
+        selectTab(app, "tab.plan")
+        XCTAssertFalse(element(app, "trialBanner").waitForExistence(timeout: 3))
+        XCTAssertFalse(element(app, "paywall.blocking").exists)
     }
 
     // MARK: - Content
@@ -140,8 +145,9 @@ final class PaywallUITests: XCTestCase {
     func testBlockingPaywallKeepsLegalAndAccountExits() {
         let app = launch(["uiTestAccount": "expired"])
         assertBlocked(app)
+        waitForPlans(app)
         for id in ["paywall.restore", "paywall.terms", "paywall.privacy", "paywall.signOut", "paywall.deleteAccount"] {
-            XCTAssertTrue(element(app, id).exists, "\(id) must be reachable while blocked")
+            XCTAssertTrue(element(app, id).isHittable, "\(id) must be tappable while blocked")
         }
     }
 
@@ -150,6 +156,16 @@ final class PaywallUITests: XCTestCase {
     @MainActor
     func testPurchaseUnlocksApp() {
         let app = launch(["uiTestAccount": "expired", "uiTestPurchase": "success"])
+        assertBlocked(app)
+        waitForPlans(app)
+        element(app, "paywall.cta").tap()
+        assertMainApp(app)
+    }
+
+    /// RevenueCat ativo libera antes do webhook chegar ao backend.
+    @MainActor
+    func testPurchaseUnlocksBeforeWebhookArrives() {
+        let app = launch(["uiTestAccount": "expired", "uiTestPurchase": "success", "uiTestWebhook": "delayed"])
         assertBlocked(app)
         waitForPlans(app)
         element(app, "paywall.cta").tap()
