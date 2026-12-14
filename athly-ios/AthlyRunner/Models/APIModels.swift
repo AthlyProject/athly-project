@@ -16,16 +16,16 @@ enum SportType: String, Codable, CaseIterable, Sendable {
 
     var label: String {
         switch self {
-        case .running: return "Corrida"
-        case .cycling: return "Ciclismo"
-        case .swimming: return "Natação"
-        case .strength: return "Força"
-        case .crossfit: return "CrossFit"
-        case .triathlon: return "Triathlon"
-        case .duathlon: return "Duathlon"
-        case .yoga: return "Yoga"
-        case .walking: return "Caminhada"
-        case .other: return "Outro"
+        case .running: return String(localized: "Corrida")
+        case .cycling: return String(localized: "Ciclismo")
+        case .swimming: return String(localized: "Natação")
+        case .strength: return String(localized: "Força")
+        case .crossfit: return String(localized: "CrossFit")
+        case .triathlon: return String(localized: "Triathlon")
+        case .duathlon: return String(localized: "Duathlon")
+        case .yoga: return String(localized: "Yoga")
+        case .walking: return String(localized: "Caminhada")
+        case .other: return String(localized: "Outro")
         }
     }
 

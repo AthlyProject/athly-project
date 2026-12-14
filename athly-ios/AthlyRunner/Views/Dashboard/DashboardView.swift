@@ -48,37 +48,39 @@ struct DashboardView: View {
                 } else {
                     ScrollView {
                         VStack(spacing: AthlyTheme.Space.s3) {
-                            greetingSection
+                            greetingSection.modifier(DBGWidthProbe(name: "greeting"))
 
                             if let workout = planVM.todayWorkout {
-                                todayCard(workout)
+                                todayCard(workout).modifier(DBGWidthProbe(name: "today"))
                             } else {
-                                restDayCard
+                                restDayCard.modifier(DBGWidthProbe(name: "rest"))
                             }
 
                             if !todayFreeRuns.isEmpty {
                                 freeRunsCard
                             }
 
-                            weeklyCard
+                            weeklyCard.modifier(DBGWidthProbe(name: "weekly"))
 
                             if let plan = planVM.trainingPlanResponse {
-                                planCard(plan)
+                                planCard(plan).modifier(DBGWidthProbe(name: "plan"))
                             }
 
                             if let insight = insightText {
-                                insightCard(insight)
+                                insightCard(insight).modifier(DBGWidthProbe(name: "insight"))
                             }
 
                             GeneralProgressCard(
                                 streak: planVM.currentStreak,
                                 achievements: planVM.achievementCount
-                            )
+                            ).modifier(DBGWidthProbe(name: "progress"))
                         }
                         .padding(AthlyTheme.Space.s4)
+                        .modifier(DBGWidthProbe(name: "stack"))
                     }
                     .athlyTabBarContentClearance()
                     .scrollContentBackground(.hidden)
+                    .modifier(DBGScrollProbe())
                 }
             }
             .navigationTitle("Athly")
@@ -134,7 +136,9 @@ struct DashboardView: View {
     }
 
     private var todayLongDate: String {
-        Date().formatted(Date.FormatStyle().weekday(.wide).day().month(.abbreviated)).capitalized
+        // Só a primeira letra: `.capitalized` viraria "Domingo, 13 De Dez." em pt-BR.
+        let text = Date().formatted(Date.FormatStyle().weekday(.wide).day().month(.abbreviated))
+        return text.prefix(1).uppercased() + text.dropFirst()
     }
 
     private var greetingPrefix: String {
@@ -149,8 +153,7 @@ struct DashboardView: View {
 
     private func todayCard(_ workout: WorkoutModel) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            // Title (tap → detail) com o badge do dia ao lado, nunca acima do título.
-            HStack(alignment: .top, spacing: AthlyTheme.Space.s3) {
+            // Título (toque → detalhe) com largura total; dia e modalidade ficam abaixo, nunca acima.
             NavigationLink {
                 WorkoutDetailView(
                     workout: workout,
@@ -160,34 +163,33 @@ struct DashboardView: View {
                 )
                 .environmentObject(planVM)
             } label: {
-                HStack(alignment: .firstTextBaseline, spacing: AthlyTheme.Space.s1) {
-                    Text(workout.title)
-                        .font(AthlyTheme.Typography.heading(20))
-                        .foregroundStyle(AthlyTheme.Color.text1)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(AthlyTheme.Color.text3)
-                        .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: AthlyTheme.Space.s1) {
+                    HStack(alignment: .top, spacing: AthlyTheme.Space.s3) {
+                        Text(workout.title)
+                            .font(AthlyTheme.Typography.heading(20))
+                            .foregroundStyle(AthlyTheme.Color.text1)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityAddTraits(.isHeader)
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(AthlyTheme.Color.text3)
+                            .padding(.top, 5)
+                            .accessibilityHidden(true)
+                    }
+                    Text("Hoje · \(workout.sportType.label)")
+                        .font(AthlyTheme.Typography.mono(12))
+                        .textCase(.uppercase)
+                        .kerning(0.5)
+                        .foregroundStyle(AthlyTheme.Color.text2)
+                        .lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-
-                Text("Hoje · \(workout.sportType.label)")
-                    .font(AthlyTheme.Typography.mono(12))
-                    .textCase(.uppercase)
-                    .foregroundStyle(AthlyTheme.Color.text2)
-                    .lineLimit(1)
-                    .padding(.horizontal, AthlyTheme.Space.s3)
-                    .frame(height: 28)
-                    .background(AthlyTheme.Color.card)
-                    .clipShape(Capsule())
-                    .overlay(Capsule().stroke(AthlyTheme.Color.borderMid, lineWidth: 1))
-            }
-            .padding(.bottom, AthlyTheme.Space.s4)
+            .padding(.bottom, AthlyTheme.Space.s5)
 
             // Stats
             HStack(spacing: 0) {
@@ -378,6 +380,9 @@ struct DashboardView: View {
                                     ? AthlyTheme.Color.primary : AthlyTheme.Color.text3)
                         }
                         .frame(maxWidth: .infinity)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text(weekDays[idx].formatted(.dateTime.weekday(.wide))))
+                        .accessibilityValue(Text(dayStateSpoken(state)))
                     }
                 }
 
@@ -390,11 +395,7 @@ struct DashboardView: View {
                         value: planVM.lastAnalysis?.avgPace ?? "—",
                         label: "Pace méd."
                     )
-                    weekChip(
-                        value: evolutionValue,
-                        label: "Evolução",
-                        color: evolutionColor
-                    )
+                    trendChip
                 }
             }
             .padding(AthlyTheme.Space.s4)
@@ -427,6 +428,16 @@ struct DashboardView: View {
             if isToday { return .today }
             if dayWorkouts.isEmpty { return .rest }
             return .upcoming
+        }
+    }
+
+    private func dayStateSpoken(_ state: DayState) -> String {
+        switch state {
+        case .done: return String(localized: "Concluído")
+        case .freeRun: return String(localized: "Corrida livre")
+        case .today: return String(localized: "Hoje")
+        case .rest: return String(localized: "Descanso")
+        case .upcoming: return String(localized: "Planejado")
         }
     }
 
@@ -474,6 +485,7 @@ struct DashboardView: View {
                 .foregroundStyle(color)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
+                .frame(height: 20, alignment: .leading)
             Text(label)
                 .font(AthlyTheme.Typography.label())
                 .textCase(.uppercase)
@@ -496,12 +508,51 @@ struct DashboardView: View {
             .reduce(0.0) { $0 + $1.distanceKm }
     }
 
-    private var evolutionValue: String {
-        guard let trend = planVM.lastAnalysis?.trend else { return "—" }
-        switch trend {
-        case "improving": return "↑"
-        case "declining": return "↓"
-        default: return "→"
+    /// Mesmo desenho do `weekChip`, com a tendência como SF Symbol (nunca um glifo unicode).
+    private var trendChip: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Group {
+                if let symbol = evolutionSymbol {
+                    Image(systemName: symbol)
+                        .font(.system(size: 14, weight: .bold))
+                } else {
+                    Text(verbatim: "—")
+                        .font(AthlyTheme.Typography.mono(15))
+                }
+            }
+            .foregroundStyle(evolutionColor)
+            .frame(height: 20, alignment: .leading)
+            Text("Evolução")
+                .font(AthlyTheme.Typography.label())
+                .textCase(.uppercase)
+                .kerning(0.4)
+                .foregroundStyle(AthlyTheme.Color.text3)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, AthlyTheme.Space.s3)
+        .padding(.vertical, AthlyTheme.Space.s2)
+        .background(AthlyTheme.Color.card)
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Evolução"))
+        .accessibilityValue(Text(evolutionSpoken))
+    }
+
+    private var evolutionSymbol: String? {
+        switch planVM.lastAnalysis?.trend {
+        case nil: return nil
+        case "improving": return "arrow.up.right"
+        case "declining": return "arrow.down.right"
+        default: return "arrow.right"
+        }
+    }
+
+    private var evolutionSpoken: String {
+        switch planVM.lastAnalysis?.trend {
+        case nil: return String(localized: "Sem dados")
+        case "improving": return String(localized: "Melhorando")
+        case "declining": return String(localized: "Em queda")
+        default: return String(localized: "Estável")
         }
     }
 
@@ -531,7 +582,7 @@ struct DashboardView: View {
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: AthlyTheme.Space.s1) {
-                Text("✦ IA Athly")
+                Text("IA Athly")
                     .athlyLabelStyle(color: AthlyTheme.Color.violetText)
                 Text(text)
                     .font(AthlyTheme.Typography.body(15))
@@ -569,20 +620,28 @@ struct DashboardView: View {
                 HStack(spacing: AthlyTheme.Space.s2) {
                     if let status = plan.status {
                         let (label, color) = planStatusInfo(status)
+                        // Mesmo desenho do StatusBadgeView (DESIGN.md › Badges).
                         Text(label)
-                            .font(AthlyTheme.Typography.mono(11))
+                            .font(.custom("JetBrainsMono-SemiBold", size: 12))
                             .textCase(.uppercase)
+                            .tracking(0.6)
+                            .lineLimit(1)
                             .foregroundStyle(color)
-                            .padding(.horizontal, AthlyTheme.Space.s2)
-                            .frame(height: 22)
+                            .padding(.horizontal, AthlyTheme.Space.s3)
+                            .frame(minHeight: 28)
                             .background(color.opacity(0.12))
                             .clipShape(Capsule())
                             .overlay(Capsule().stroke(color.opacity(0.25), lineWidth: 1))
                     }
-                    Text(String(localized: "\(planVM.weeks.count) semanas"))
-                        .font(AthlyTheme.Typography.mono(13))
-                        .foregroundStyle(AthlyTheme.Color.text2)
-                    Text("· desde \(shortDate(plan.startDate))")
+                    if !planVM.weeks.isEmpty {
+                        Text(String(localized: "\(planVM.weeks.count) semanas"))
+                            .font(AthlyTheme.Typography.mono(13))
+                            .foregroundStyle(AthlyTheme.Color.text2)
+                            .lineLimit(1)
+                    }
+                    Text(planVM.weeks.isEmpty
+                         ? "Desde \(shortDate(plan.startDate))"
+                         : "· desde \(shortDate(plan.startDate))")
                         .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(AthlyTheme.Color.text3)
                         .lineLimit(1)
@@ -632,3 +691,74 @@ struct DashboardView: View {
         }
     }
 }
+
+// TEMP-STUB-HARNESS (remove before commit)
+#if DEBUG
+struct DBGScrollProbe: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.onScrollGeometryChange(for: String.self) { g in
+                "content=\(g.contentSize) container=\(g.containerSize) offset=\(g.contentOffset) insets=\(g.contentInsets)"
+            } action: { _, v in NSLog("DBGPROBE %@", v) }
+        } else { content }
+    }
+}
+
+struct DBGWidthProbe: ViewModifier {
+    let name: String
+    func body(content: Content) -> some View {
+        content.background(GeometryReader { g in
+            SwiftUI.Color.clear.onAppear { NSLog("DBGPROBE %@ width=%.1f minX=%.1f", name, g.size.width, g.frame(in: .global).minX) }
+        })
+    }
+}
+
+struct DashboardStubHarness: View {
+    @StateObject private var planVM = TrainingPlanViewModel()
+    @StateObject private var authVM = AuthViewModel()
+    @StateObject private var runStore = RunStore()
+    @State private var tab: AppTab = .dashboard
+    @State private var pending: WorkoutModel?
+    @State private var ready = false
+    let variant: String
+
+    var body: some View {
+        Group {
+            if ready {
+                DashboardView(selectedTab: $tab, pendingWorkout: $pending)
+                    .environment(\.isAppTabActive, false)
+                    .environmentObject(planVM).environmentObject(authVM).environmentObject(runStore)
+            } else { SwiftUI.Color.black }
+        }
+        .preferredColorScheme(.dark)
+        .onAppear { seed(); ready = true }
+    }
+
+    private func iso(_ offset: Int) -> String {
+        let d = Calendar.current.date(byAdding: .day, value: offset, to: Date())!
+        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; return f.string(from: d) + "T12:00:00.000Z"
+    }
+
+    private func seed() {
+        authVM.userName = "Gabriel Ulbrich"
+        func w(_ id: String, _ off: Int, _ title: String, _ status: String, _ int: Int) -> String {
+            """
+            {"id":"\(id)","date":"\(iso(off))","sportType":"running","title":"\(title)","description":null,
+             "blocks":[{"type":"warmup","duration":10,"distance":1.5},{"type":"main","duration":25,"distance":5.2}],
+             "segments":null,"status":"\(status)","trainingPlanId":"p","weeklyGoalId":null,"intensity":\(int),
+             "isGoalAttempt":false,"actualDistanceMeters":null,"actualDurationSeconds":null,"stravaActivityId":null,"appleHealthWorkoutUUID":null}
+            """
+        }
+        let items = [w("a", -2, "Rodagem leve", "done", 3), w("b", -1, "Intervalado 6x400m", "done", 7), w("t", 0, "Tempo run 5 km", "scheduled", 6)]
+        planVM.allWorkouts = try! JSONDecoder().decode([WorkoutModel].self, from: Data(("[" + items.joined(separator: ",") + "]").utf8))
+        planVM.refreshCalendar()
+        planVM.achievementCount = 4
+        let planJSON = """
+        {"id":"p","startDate":"\(iso(-20))","objective":"Meia maratona em 1h55","targetDate":null,"sports":["running"],"autoGenerate":true,"status":"ACTIVE","createdAt":"x","updatedAt":"x"}
+        """
+        planVM.trainingPlanResponse = try! JSONDecoder().decode(TrainingPlanResponse.self, from: Data(planJSON.utf8))
+        planVM.lastAnalysis = RunAnalysis(title: nil, runsAnalyzed: 5, period: "7d", avgDistanceKm: 6, avgPace: "5:42", avgHeartRate: nil, totalDistanceKm: 18, trend: "improving",
+            fitnessInsights: "Seu pace médio caiu 8 s/km nas últimas duas semanas. Mantenha o longão leve no domingo para consolidar o ganho.")
+    }
+}
+#endif

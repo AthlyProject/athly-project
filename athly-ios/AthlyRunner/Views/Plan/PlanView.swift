@@ -456,7 +456,7 @@ struct PlanView: View {
                         .lineLimit(2)
 
                     HStack(spacing: AthlyTheme.Space.s2) {
-                        Text(LocalizedStringKey(workout.sportType.label))
+                        Text(workout.sportType.label)
                             .font(AthlyTheme.Typography.medium(13))
                         if let minutes = workout.totalDurationMinutes {
                             Circle()

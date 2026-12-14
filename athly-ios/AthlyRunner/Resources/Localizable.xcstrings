@@ -117,6 +117,7 @@
     },
     "· desde %@" : {
       "comment" : "Appended after plan duration, e.g. \"12 semanas · desde 3 mar\"",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -495,21 +496,57 @@
       "extractionState" : "stale",
       "localizations" : {
         "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld Wochen"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Woche"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Wochen"
+                }
+              }
+            }
           }
         },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld weeks"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld week"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weeks"
+                }
+              }
+            }
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld semanas"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld semana"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld semanas"
+                }
+              }
+            }
           }
         }
       }
@@ -644,29 +681,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "✓ Senha com pelo menos 8 caracteres"
-          }
-        }
-      }
-    },
-    "✦ IA Athly" : {
-      "comment" : "AI insight card eyebrow label",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✦ Athly KI"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✦ Athly AI"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✦ IA Athly"
           }
         }
       }
@@ -4657,6 +4671,7 @@
       }
     },
     "CONSISTÊNCIA" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6127,6 +6142,30 @@
         }
       }
     },
+    "Desde %@" : {
+      "comment" : "Plan start date on the dashboard plan card when the week count is unknown",
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seit %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Since %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde %@"
+          }
+        }
+      }
+    },
     "Desvincular" : {
       "localizations" : {
         "de" : {
@@ -7070,6 +7109,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Em baixa"
+          }
+        }
+      }
+    },
+    "Em queda" : {
+      "comment" : "VoiceOver value for a declining weekly trend",
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rückläufig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Declining"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em queda"
           }
         }
       }
@@ -8186,7 +8249,6 @@
       }
     },
     "Evolução" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9767,6 +9829,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "IA"
+          }
+        }
+      }
+    },
+    "IA Athly" : {
+      "comment" : "Label of the AI insight card on the dashboard",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Athly KI"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Athly AI"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IA Athly"
           }
         }
       }
@@ -11769,6 +11854,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Melhor valor"
+          }
+        }
+      }
+    },
+    "Melhorando" : {
+      "comment" : "VoiceOver value for an improving weekly trend",
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbessert sich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Improving"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melhorando"
           }
         }
       }
@@ -16014,6 +16123,7 @@
     },
     "PLANO ATIVO" : {
       "comment" : "All-caps eyebrow label on the active plan card",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -16538,6 +16648,7 @@
       }
     },
     "PROGRESSO GERAL" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18621,6 +18732,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem assinatura ativa"
+          }
+        }
+      }
+    },
+    "Sem dados" : {
+      "comment" : "VoiceOver value when there is no trend yet",
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Daten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No data"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem dados"
           }
         }
       }
