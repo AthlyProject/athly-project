@@ -1,6 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
 
 export class EntitlementModel {
+  @ApiProperty({
+    description:
+      'Kill switch do servidor (PAYWALL_ENABLED). Quando false, os apps nunca mostram o paywall.',
+  })
+  paywallEnabled: boolean;
+
   @ApiProperty({ description: 'Se o usuário pode usar recursos pagos agora.' })
   entitled: boolean;
 

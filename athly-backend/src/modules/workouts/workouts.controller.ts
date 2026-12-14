@@ -5,6 +5,7 @@ import { WorkoutsService } from './workouts.service';
 import { SubmitWorkoutFeedbackDto } from './dto/submit-workout-feedback.dto';
 import { CompleteWorkoutDto } from './dto/complete-workout.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { SubscriptionGuard } from '../billing/subscription.guard';
 import { CurrentUser } from '../auth/decorators/current-user-rest.decorator';
 import { UserModel } from '../users/models/user.model';
 import { UpdateWorkoutDto } from './dto/workout-update.dto';
@@ -14,7 +15,7 @@ import { WorkoutModel, WorkoutFeedbackModel } from './models/workout.model';
 @ApiTags('workouts')
 @ApiBearerAuth()
 @Controller('workouts')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, SubscriptionGuard)
 export class WorkoutsController {
   constructor(private readonly workoutsService: WorkoutsService) {}
 

@@ -4,6 +4,7 @@ import { TrainingPlansService } from './training-plans.service';
 import { CreateTrainingPlanDto } from './dto/create-training-plan.dto';
 import { UpdateTrainingPlanDto } from './dto/update-training-plan.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { SubscriptionGuard } from '../billing/subscription.guard';
 import { CurrentUser } from '../auth/decorators/current-user-rest.decorator';
 import { UserModel } from '../users/models/user.model';
 import { TrainingPlanModel } from './models/training-plan.model';
@@ -11,7 +12,7 @@ import { TrainingPlanModel } from './models/training-plan.model';
 @ApiTags('training-plans')
 @ApiBearerAuth()
 @Controller('training-plans')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, SubscriptionGuard)
 export class TrainingPlansController {
   constructor(private readonly trainingPlansService: TrainingPlansService) {}
 

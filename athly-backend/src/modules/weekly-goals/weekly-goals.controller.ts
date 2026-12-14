@@ -4,6 +4,7 @@ import { WeeklyGoalsService } from './weekly-goals.service';
 import { CreateWeeklyGoalDto } from './dto/create-weekly-goal.dto';
 import { UpdateWeeklyGoalDto } from './dto/update-weekly-goal.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { SubscriptionGuard } from '../billing/subscription.guard';
 import { AdminEmailGuard } from '../auth/guards/admin-email.guard';
 import { CurrentUser } from '../auth/decorators/current-user-rest.decorator';
 import { UserModel } from '../users/models/user.model';
@@ -13,7 +14,7 @@ import { AdminWeeklyReportModel } from './models/admin-weekly-report.model';
 @ApiTags('weekly-goals')
 @ApiBearerAuth()
 @Controller('weekly-goals')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, SubscriptionGuard)
 export class WeeklyGoalsController {
   constructor(private readonly weeklyGoalsService: WeeklyGoalsService) {}
 
