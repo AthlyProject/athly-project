@@ -69,20 +69,16 @@ struct PlanView: View {
                                 .padding(.top, AthlyTheme.Space.s2)
                         }
 
-                        if planVM.trainingPlanResponse == nil {
-                            if planVM.isGeneratingInBackground {
-                                firstPlanGeneratingState
-                            } else {
-                                noGoalState
-                            }
+                        // Gerando uma semana (a primeira ou a próxima): estado de carregamento em tela
+                        // cheia, em vez de um banner sobre uma semana vazia de "Descanso".
+                        if planVM.isGeneratingInBackground {
+                            planGeneratingState
+                                .transition(.opacity)
+                        } else if planVM.trainingPlanResponse == nil {
+                            noGoalState
                         } else {
-                            if planVM.isGeneratingInBackground {
-                                PlanGeneratingBanner()
-                                    .padding(.horizontal, AthlyTheme.Space.s4)
-                                    .padding(.top, AthlyTheme.Space.s2)
-                                    .transition(.opacity.combined(with: .move(edge: .top)))
-                            }
                             planContent
+                                .transition(.opacity)
                         }
                     }
                     .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dMed), value: planVM.isGeneratingInBackground)
@@ -509,11 +505,11 @@ struct PlanView: View {
     }
 
 
-    // MARK: - First plan generating (no plan yet)
+    // MARK: - Plan generating
 
-    /// The first week is on its way: the screen keeps its shape (dimmed strip) and says why it is empty,
-    /// instead of a banner over a blank page.
-    private var firstPlanGeneratingState: some View {
+    /// A week (the first or the next one) is on its way: the screen keeps its shape (dimmed strip)
+    /// and says why there is nothing to show yet, instead of a banner over a week of rest days.
+    private var planGeneratingState: some View {
         VStack(spacing: 0) {
             weekStrip(interactive: false) { _ in }
                 .padding(.horizontal, AthlyTheme.Space.s4)
@@ -746,29 +742,6 @@ struct PlanGeneratingMark: View {
                     breathing = true
                 }
             }
-    }
-}
-
-/// Shown above the week while the next week is generated and the current plan stays usable.
-struct PlanGeneratingBanner: View {
-    var body: some View {
-        HStack(alignment: .top, spacing: AthlyTheme.Space.s3) {
-            PlanGeneratingMark(size: 36)
-            VStack(alignment: .leading, spacing: AthlyTheme.Space.s1) {
-                Text("Seu treino está sendo preparado")
-                    .font(AthlyTheme.Typography.semibold(15))
-                    .foregroundStyle(AthlyTheme.Color.text1)
-                Text("Isso pode levar até 3 minutos. Você será notificado quando estiver pronto.")
-                    .font(AthlyTheme.Typography.body(13))
-                    .foregroundStyle(AthlyTheme.Color.text2)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(AthlyTheme.Space.s4)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .athlyInsightCard()
-        .accessibilityElement(children: .combine)
     }
 }
 

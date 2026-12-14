@@ -46,39 +46,46 @@ struct DashboardView: View {
                     ProgressView()
                         .tint(AthlyTheme.Color.primary)
                 } else {
-                    ScrollView {
-                        VStack(spacing: AthlyTheme.Space.s3) {
-                            greetingSection
+                    // A largura vem do GeometryReader arredondada para baixo: o SwiftUI pode propor
+                    // 390,333 pt num ScrollView de 390 pt (iPhone 17e) e esse 1/3 de ponto deixava o
+                    // feed vertical rolar e quicar para o lado.
+                    GeometryReader { proxy in
+                        ScrollView {
+                            VStack(spacing: AthlyTheme.Space.s3) {
+                                greetingSection
 
-                            if let workout = planVM.todayWorkout {
-                                todayCard(workout)
-                            } else {
-                                restDayCard
+                                if let workout = planVM.todayWorkout {
+                                    todayCard(workout)
+                                } else {
+                                    restDayCard
+                                }
+
+                                if !todayFreeRuns.isEmpty {
+                                    freeRunsCard
+                                }
+
+                                weeklyCard
+
+                                if let plan = planVM.trainingPlanResponse {
+                                    planCard(plan)
+                                }
+
+                                if let insight = insightText {
+                                    insightCard(insight)
+                                }
+
+                                GeneralProgressCard(
+                                    streak: planVM.currentStreak,
+                                    achievements: planVM.achievementCount
+                                )
                             }
-
-                            if !todayFreeRuns.isEmpty {
-                                freeRunsCard
-                            }
-
-                            weeklyCard
-
-                            if let plan = planVM.trainingPlanResponse {
-                                planCard(plan)
-                            }
-
-                            if let insight = insightText {
-                                insightCard(insight)
-                            }
-
-                            GeneralProgressCard(
-                                streak: planVM.currentStreak,
-                                achievements: planVM.achievementCount
-                            )
+                            .padding(AthlyTheme.Space.s4)
+                            .frame(width: floor(proxy.size.width))
                         }
-                        .padding(AthlyTheme.Space.s4)
+                        .athlyTabBarContentClearance()
+                        .scrollContentBackground(.hidden)
+                        .modifier(VerticalOnlyBounce())
                     }
-                    .athlyTabBarContentClearance()
-                    .scrollContentBackground(.hidden)
                 }
             }
             .navigationTitle("Athly")
@@ -489,6 +496,8 @@ struct DashboardView: View {
                 .textCase(.uppercase)
                 .kerning(0.4)
                 .foregroundStyle(AthlyTheme.Color.text3)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, AthlyTheme.Space.s3)
@@ -525,6 +534,8 @@ struct DashboardView: View {
                 .textCase(.uppercase)
                 .kerning(0.4)
                 .foregroundStyle(AthlyTheme.Color.text3)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, AthlyTheme.Space.s3)
@@ -686,6 +697,17 @@ struct DashboardView: View {
         case 1...3: return AthlyTheme.Color.success
         case 4...6: return AthlyTheme.Color.warn
         default: return AthlyTheme.Color.dangerInk
+        }
+    }
+}
+
+/// Feed vertical: sem arrasto/bounce lateral quando o conteúdo cabe na largura (iOS 16.4+).
+private struct VerticalOnlyBounce: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 16.4, *) {
+            content.scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        } else {
+            content
         }
     }
 }
