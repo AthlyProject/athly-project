@@ -48,39 +48,37 @@ struct DashboardView: View {
                 } else {
                     ScrollView {
                         VStack(spacing: AthlyTheme.Space.s3) {
-                            greetingSection.modifier(DBGWidthProbe(name: "greeting"))
+                            greetingSection
 
                             if let workout = planVM.todayWorkout {
-                                todayCard(workout).modifier(DBGWidthProbe(name: "today"))
+                                todayCard(workout)
                             } else {
-                                restDayCard.modifier(DBGWidthProbe(name: "rest"))
+                                restDayCard
                             }
 
                             if !todayFreeRuns.isEmpty {
                                 freeRunsCard
                             }
 
-                            weeklyCard.modifier(DBGWidthProbe(name: "weekly"))
+                            weeklyCard
 
                             if let plan = planVM.trainingPlanResponse {
-                                planCard(plan).modifier(DBGWidthProbe(name: "plan"))
+                                planCard(plan)
                             }
 
                             if let insight = insightText {
-                                insightCard(insight).modifier(DBGWidthProbe(name: "insight"))
+                                insightCard(insight)
                             }
 
                             GeneralProgressCard(
                                 streak: planVM.currentStreak,
                                 achievements: planVM.achievementCount
-                            ).modifier(DBGWidthProbe(name: "progress"))
+                            )
                         }
                         .padding(AthlyTheme.Space.s4)
-                        .modifier(DBGWidthProbe(name: "stack"))
                     }
                     .athlyTabBarContentClearance()
                     .scrollContentBackground(.hidden)
-                    .modifier(DBGScrollProbe())
                 }
             }
             .navigationTitle("Athly")
@@ -691,74 +689,3 @@ struct DashboardView: View {
         }
     }
 }
-
-// TEMP-STUB-HARNESS (remove before commit)
-#if DEBUG
-struct DBGScrollProbe: ViewModifier {
-    func body(content: Content) -> some View {
-        if #available(iOS 18.0, *) {
-            content.onScrollGeometryChange(for: String.self) { g in
-                "content=\(g.contentSize) container=\(g.containerSize) offset=\(g.contentOffset) insets=\(g.contentInsets)"
-            } action: { _, v in NSLog("DBGPROBE %@", v) }
-        } else { content }
-    }
-}
-
-struct DBGWidthProbe: ViewModifier {
-    let name: String
-    func body(content: Content) -> some View {
-        content.background(GeometryReader { g in
-            SwiftUI.Color.clear.onAppear { NSLog("DBGPROBE %@ width=%.1f minX=%.1f", name, g.size.width, g.frame(in: .global).minX) }
-        })
-    }
-}
-
-struct DashboardStubHarness: View {
-    @StateObject private var planVM = TrainingPlanViewModel()
-    @StateObject private var authVM = AuthViewModel()
-    @StateObject private var runStore = RunStore()
-    @State private var tab: AppTab = .dashboard
-    @State private var pending: WorkoutModel?
-    @State private var ready = false
-    let variant: String
-
-    var body: some View {
-        Group {
-            if ready {
-                DashboardView(selectedTab: $tab, pendingWorkout: $pending)
-                    .environment(\.isAppTabActive, false)
-                    .environmentObject(planVM).environmentObject(authVM).environmentObject(runStore)
-            } else { SwiftUI.Color.black }
-        }
-        .preferredColorScheme(.dark)
-        .onAppear { seed(); ready = true }
-    }
-
-    private func iso(_ offset: Int) -> String {
-        let d = Calendar.current.date(byAdding: .day, value: offset, to: Date())!
-        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; return f.string(from: d) + "T12:00:00.000Z"
-    }
-
-    private func seed() {
-        authVM.userName = "Gabriel Ulbrich"
-        func w(_ id: String, _ off: Int, _ title: String, _ status: String, _ int: Int) -> String {
-            """
-            {"id":"\(id)","date":"\(iso(off))","sportType":"running","title":"\(title)","description":null,
-             "blocks":[{"type":"warmup","duration":10,"distance":1.5},{"type":"main","duration":25,"distance":5.2}],
-             "segments":null,"status":"\(status)","trainingPlanId":"p","weeklyGoalId":null,"intensity":\(int),
-             "isGoalAttempt":false,"actualDistanceMeters":null,"actualDurationSeconds":null,"stravaActivityId":null,"appleHealthWorkoutUUID":null}
-            """
-        }
-        let items = [w("a", -2, "Rodagem leve", "done", 3), w("b", -1, "Intervalado 6x400m", "done", 7), w("t", 0, "Tempo run 5 km", "scheduled", 6)]
-        planVM.allWorkouts = try! JSONDecoder().decode([WorkoutModel].self, from: Data(("[" + items.joined(separator: ",") + "]").utf8))
-        planVM.refreshCalendar()
-        planVM.achievementCount = 4
-        let planJSON = """
-        {"id":"p","startDate":"\(iso(-20))","objective":"Meia maratona em 1h55","targetDate":null,"sports":["running"],"autoGenerate":true,"status":"ACTIVE","createdAt":"x","updatedAt":"x"}
-        """
-        planVM.trainingPlanResponse = try! JSONDecoder().decode(TrainingPlanResponse.self, from: Data(planJSON.utf8))
-        planVM.lastAnalysis = RunAnalysis(title: nil, runsAnalyzed: 5, period: "7d", avgDistanceKm: 6, avgPace: "5:42", avgHeartRate: nil, totalDistanceKm: 18, trend: "improving",
-            fitnessInsights: "Seu pace médio caiu 8 s/km nas últimas duas semanas. Mantenha o longão leve no domingo para consolidar o ganho.")
-    }
-}
-#endif
