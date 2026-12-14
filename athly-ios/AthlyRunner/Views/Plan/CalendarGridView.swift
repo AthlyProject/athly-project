@@ -67,11 +67,12 @@ struct CalendarGridView: View {
 
         return HStack(spacing: 6) {
             Image(systemName: "sparkles")
-                .font(.system(size: 10))
-                .foregroundStyle(AthlyTheme.Color.primary)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(AthlyTheme.Color.violetText)
+                .accessibilityHidden(true)
 
             Text(insight.isEmpty ? String(localized: "Meta da semana") : insight)
-                .font(AthlyTheme.Typography.body(11))
+                .font(AthlyTheme.Typography.body(13))
                 .foregroundStyle(AthlyTheme.Color.text2)
                 .lineLimit(1)
                 .truncationMode(.tail)
@@ -80,19 +81,19 @@ struct CalendarGridView: View {
 
             if hasPrevious, let rate = goal.previousWeekAnalysis?.completionRate {
                 let pct = Int(rate * 100)
-                let color: Color = rate >= 0.8 ? AthlyTheme.Color.success : (rate >= 0.5 ? AthlyTheme.Color.warn : AthlyTheme.Color.danger)
+                let color: Color = rate >= 0.8 ? AthlyTheme.Color.success : (rate >= 0.5 ? AthlyTheme.Color.warn : AthlyTheme.Color.dangerInk)
                 Text("↩ \(pct)%")
-                    .font(AthlyTheme.Typography.semibold(10))
+                    .font(AthlyTheme.Typography.mono(12))
                     .foregroundStyle(color)
             }
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .background(AthlyTheme.Color.primary.opacity(0.08))
-        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .padding(.horizontal, AthlyTheme.Space.s2)
+        .padding(.vertical, 6)
+        .background(AthlyTheme.Color.violetSoft)
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                .stroke(AthlyTheme.Color.primary.opacity(0.2), lineWidth: 1)
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
+                .stroke(AthlyTheme.Color.violetB, lineWidth: 1)
         )
     }
 

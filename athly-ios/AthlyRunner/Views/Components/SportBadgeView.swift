@@ -6,22 +6,20 @@ struct SportBadgeView: View {
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: sport.sfSymbol)
-                .font(.caption)
-                .padding(5)
-                .background(AthlyTheme.Color.primary.opacity(0.1))
-                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                .font(.system(size: 12, weight: .semibold))
+                .accessibilityHidden(true)
 
             Text(sport.label)
-                .font(AthlyTheme.Typography.medium(12))
+                .font(AthlyTheme.Typography.medium(13))
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 4)
-        .background(AthlyTheme.Color.primarySoft)
-        .foregroundStyle(AthlyTheme.Color.primary)
+        .padding(.horizontal, AthlyTheme.Space.s3)
+        .frame(height: 28)
+        .background(AthlyTheme.Color.card)
+        .foregroundStyle(AthlyTheme.Color.text2)
         .clipShape(Capsule())
         .overlay(
             Capsule()
-                .stroke(AthlyTheme.Color.primary.opacity(0.3), lineWidth: 1)
+                .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
         )
     }
 }

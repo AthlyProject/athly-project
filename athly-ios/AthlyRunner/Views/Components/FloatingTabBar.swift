@@ -61,21 +61,21 @@ struct FloatingTabBar: View {
                             : Color.clear
                     )
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .animation(.easeInOut(duration: 0.18), value: isActive)
+                    .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dFast), value: isActive)
                 }
+                .accessibilityAddTraits(isActive ? .isSelected : [])
             }
         }
         .padding(7)
         .background(
             ZStack {
-                Color(hex: "#0D1321").opacity(0.95)
-                Color.black.opacity(0.05)
+                AthlyTheme.Color.bgAlt.opacity(0.95)
             }
         )
         .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
                 .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
         )
         .shadow(color: .black.opacity(0.35), radius: 14, y: 5)

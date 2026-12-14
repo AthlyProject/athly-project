@@ -20,27 +20,10 @@ struct GeneralProgressCard: View {
     }
 
     private var header: some View {
-        HStack(spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(AthlyTheme.Color.primary.opacity(0.14))
-                    .frame(width: 42, height: 42)
-                Image(systemName: "figure.run.circle")
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(AthlyTheme.Color.primary)
-            }
-
-            VStack(alignment: .leading, spacing: 3) {
-                Text("PROGRESSO GERAL")
-                    .font(AthlyTheme.Typography.label())
-                    .foregroundStyle(AthlyTheme.Color.primary)
-                Text("Sua evolução acumulada")
-                    .font(AthlyTheme.Typography.semibold(18))
-                    .foregroundStyle(AthlyTheme.Color.text1)
-            }
-
-            Spacer()
-        }
+        Text("Sua evolução acumulada")
+            .font(AthlyTheme.Typography.semibold(17))
+            .foregroundStyle(AthlyTheme.Color.text1)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private var metricsRow: some View {
@@ -60,7 +43,7 @@ struct GeneralProgressCard: View {
                 icon: "trophy.fill",
                 value: "\(achievements)",
                 label: achievements == 1 ? String(localized: "conquista") : String(localized: "conquistas"),
-                tint: AthlyTheme.Color.violet
+                tint: AthlyTheme.Color.text2
             )
         }
     }
@@ -71,36 +54,34 @@ struct GeneralProgressCard: View {
                 .font(.system(size: 18, weight: .semibold))
                 .foregroundStyle(tint)
                 .frame(width: 26)
+                .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(value)
-                    .font(AthlyTheme.Typography.heading(24).monospacedDigit())
+                    .font(AthlyTheme.Typography.mono(24))
                     .foregroundStyle(AthlyTheme.Color.text1)
                 Text(label)
-                    .font(AthlyTheme.Typography.body(12))
+                    .font(AthlyTheme.Typography.body(13))
                     .foregroundStyle(AthlyTheme.Color.text3)
                     .lineLimit(2)
                     .minimumScaleFactor(0.85)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 
     private var consistencySection: some View {
         HStack(alignment: .top, spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(AthlyTheme.Color.success.opacity(0.14))
-                    .frame(width: 38, height: 38)
-                Image(systemName: "checkmark.shield.fill")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(AthlyTheme.Color.success)
-            }
+            Image(systemName: "checkmark.shield.fill")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(AthlyTheme.Color.text2)
+                .frame(width: 36, height: 36)
+                .background(AthlyTheme.Color.card2)
+                .clipShape(Circle())
+                .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 5) {
-                Text("CONSISTÊNCIA")
-                    .font(AthlyTheme.Typography.label())
-                    .foregroundStyle(AthlyTheme.Color.text3)
+            VStack(alignment: .leading, spacing: AthlyTheme.Space.s1) {
                 Text("Progresso sem pressa")
                     .font(AthlyTheme.Typography.semibold(16))
                     .foregroundStyle(AthlyTheme.Color.text1)

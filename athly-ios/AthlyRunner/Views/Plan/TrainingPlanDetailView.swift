@@ -97,14 +97,15 @@ struct TrainingPlanDetailView: View {
         return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 6) {
                 Image(systemName: icon)
-                    .font(.caption)
+                    .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(color)
+                    .accessibilityHidden(true)
                 Text("Viabilidade vs. objetivo")
                     .font(AthlyTheme.Typography.semibold(15))
                     .foregroundStyle(AthlyTheme.Color.text1)
                 Spacer()
                 Text(label)
-                    .font(AthlyTheme.Typography.semibold(11))
+                    .font(AthlyTheme.Typography.semibold(12))
                     .foregroundStyle(color)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
@@ -174,11 +175,9 @@ struct TrainingPlanDetailView: View {
             if !analyzed.isEmpty {
                 VStack(alignment: .leading, spacing: AthlyTheme.Space.s4) {
                     Text("ANÁLISE SEMANAL DA IA")
-                        .font(AthlyTheme.Typography.body(11))
-                        .fontWeight(.bold)
-                        .foregroundStyle(AthlyTheme.Color.text3)
-                        .tracking(2)
-                        .padding(.top, 4)
+                        .athlyLabelStyle(color: AthlyTheme.Color.text3)
+                        .accessibilityAddTraits(.isHeader)
+                        .padding(.top, AthlyTheme.Space.s1)
 
                     ForEach(analyzed) { goal in
                         let weekNumber = allWeeksSorted.firstIndex(where: { $0.id == goal.id }).map { $0 + 1 }
@@ -254,7 +253,7 @@ struct TrainingPlanDetailView: View {
                 .foregroundStyle(AthlyTheme.Color.text3)
             Spacer()
             Text(value)
-                .font(AthlyTheme.Typography.semibold(14))
+                .font(AthlyTheme.Typography.mono(15))
                 .foregroundStyle(AthlyTheme.Color.text1)
                 .multilineTextAlignment(.trailing)
         }
@@ -263,12 +262,12 @@ struct TrainingPlanDetailView: View {
     private func metricChip(label: LocalizedStringKey, value: String, accentColor: Color? = nil) -> some View {
         VStack(spacing: 2) {
             Text(value)
-                .font(AthlyTheme.Typography.semibold(14))
+                .font(AthlyTheme.Typography.mono(15))
                 .foregroundStyle(accentColor ?? AthlyTheme.Color.text1)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(label)
-                .font(AthlyTheme.Typography.body(10))
+                .font(AthlyTheme.Typography.body(12))
                 .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)

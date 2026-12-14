@@ -4,7 +4,7 @@ import SwiftUI
 // O `statCell` existe para não abrir uma quinta cópia da mesma célula de métrica
 // (WorkoutDetailView, WorkoutCompletionSheet, TrainingPlanDetailView, DashboardView).
 
-/// Célula de métrica com valor monoespaçado e rótulo em caixa alta.
+/// Célula de métrica: valor monoespaçado com o rótulo embaixo (como `RunHeadlineMetrics`).
 struct DetectedRunStatCell: View {
     let value: String
     let unit: String?
@@ -17,14 +17,14 @@ struct DetectedRunStatCell: View {
     }
 
     var body: some View {
-        VStack(spacing: 3) {
+        VStack(spacing: AthlyTheme.Space.s1) {
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text(value)
-                    .font(AthlyTheme.Typography.mono(15))
+                    .font(AthlyTheme.Typography.mono(17))
                     .foregroundStyle(AthlyTheme.Color.text1)
                 if let unit {
                     Text(unit)
-                        .font(AthlyTheme.Typography.body(9))
+                        .font(AthlyTheme.Typography.mono(12))
                         .foregroundStyle(AthlyTheme.Color.text3)
                 }
             }
@@ -32,14 +32,15 @@ struct DetectedRunStatCell: View {
             .minimumScaleFactor(0.7)
 
             Text(key)
-                .font(AthlyTheme.Typography.body(9))
-                .textCase(.uppercase)
-                .tracking(0.5)
+                .font(AthlyTheme.Typography.body(12))
                 .foregroundStyle(AthlyTheme.Color.text3)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 10)
-        .padding(.horizontal, 4)
+        .padding(.vertical, AthlyTheme.Space.s3)
+        .padding(.horizontal, AthlyTheme.Space.s1)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -51,12 +52,7 @@ struct DetectedRunStatsRow<Content: View>: View {
         HStack(spacing: 0) {
             content
         }
-        .background(AthlyTheme.Color.card)
-        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
-                .stroke(AthlyTheme.Color.border, lineWidth: 1)
-        )
+        .athlyCard()
     }
 }
 
@@ -64,7 +60,7 @@ struct DetectedRunStatDivider: View {
     var body: some View {
         Rectangle()
             .fill(AthlyTheme.Color.border)
-            .frame(width: 1, height: 34)
+            .frame(width: 1, height: 40)
     }
 }
 
@@ -81,24 +77,21 @@ struct DetectedRunOptionCard: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 12) {
+            HStack(spacing: AthlyTheme.Space.s3) {
                 Image(systemName: systemImage)
-                    .font(.system(size: 20, weight: .medium))
+                    .font(.system(size: 18, weight: .medium))
                     .foregroundStyle(iconTint)
-                    .frame(width: 44, height: 44)
-                    .background(AthlyTheme.Color.bgAlt)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
-                    )
+                    .frame(width: 40, height: 40)
+                    .background(AthlyTheme.Color.card2)
+                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
+                    .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
-                        .font(AthlyTheme.Typography.semibold(13))
+                        .font(AthlyTheme.Typography.semibold(16))
                         .foregroundStyle(AthlyTheme.Color.text1)
                     Text(subtitle)
-                        .font(AthlyTheme.Typography.body(10))
+                        .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(AthlyTheme.Color.text2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -107,23 +100,23 @@ struct DetectedRunOptionCard: View {
                 if showsChevron {
                     Image(systemName: "chevron.right")
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(AthlyTheme.Color.text3)
+                        .foregroundStyle(isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.text3)
+                        .accessibilityHidden(true)
                 } else {
-                    DetectedRunCheckCircle(isSelected: isSelected, size: 20)
+                    DetectedRunCheckCircle(isSelected: isSelected, size: 22)
                 }
             }
-            .padding(12)
-            .background(isSelected ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.card)
+            .padding(AthlyTheme.Space.s3)
+            .background(isSelected ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.surface)
             .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
-                    .stroke(
-                        isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.border,
-                        lineWidth: 1.5
-                    )
+                    .stroke(isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: 1)
             )
+            .contentShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
@@ -145,6 +138,7 @@ struct DetectedRunCheckCircle: View {
             }
         }
         .frame(width: size, height: size)
-        .animation(.easeOut(duration: 0.15), value: isSelected)
+        .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dFast), value: isSelected)
+        .accessibilityHidden(true)
     }
 }

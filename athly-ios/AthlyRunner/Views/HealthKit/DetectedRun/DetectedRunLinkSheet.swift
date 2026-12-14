@@ -34,9 +34,10 @@ struct DetectedRunLinkSheet: View {
                 headerBar
                 weekNav
                 weekStrip
-                Divider()
-                    .background(AthlyTheme.Color.border)
-                    .padding(.top, 8)
+                Rectangle()
+                    .fill(AthlyTheme.Color.border)
+                    .frame(height: 1)
+                    .padding(.top, AthlyTheme.Space.s2)
                 workoutList
                 footer
             }
@@ -50,26 +51,28 @@ struct DetectedRunLinkSheet: View {
     private var headerBar: some View {
         HStack {
             Text("Calendário")
-                .font(AthlyTheme.Typography.heading(18))
+                .font(AthlyTheme.Typography.heading(22))
                 .foregroundStyle(AthlyTheme.Color.text1)
+                .accessibilityAddTraits(.isHeader)
             Spacer()
             Button {
                 dismiss()
             } label: {
                 Image(systemName: "xmark")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(AthlyTheme.Color.text2)
-                    .frame(width: 28, height: 28)
-                    .background(AthlyTheme.Color.bgAlt)
+                    .frame(width: 32, height: 32)
+                    .background(AthlyTheme.Color.card2)
                     .clipShape(Circle())
-                    .overlay(Circle().stroke(AthlyTheme.Color.borderMid, lineWidth: 1))
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text("Fechar"))
         }
-        .padding(.horizontal, 18)
-        .padding(.top, 12)
-        .padding(.bottom, 8)
+        .padding(.leading, AthlyTheme.Space.s4)
+        .padding(.trailing, AthlyTheme.Space.s2)
+        .padding(.top, AthlyTheme.Space.s3)
     }
 
     private var weekNav: some View {
@@ -78,28 +81,30 @@ struct DetectedRunLinkSheet: View {
                 .accessibilityLabel(Text("Semana anterior"))
             Spacer()
             Text(weekLabel)
-                .font(AthlyTheme.Typography.semibold(13))
+                .font(AthlyTheme.Typography.semibold(15))
                 .foregroundStyle(AthlyTheme.Color.text1)
             Spacer()
             navButton(icon: "chevron.right") { shiftWeek(by: 1) }
                 .accessibilityLabel(Text("Próxima semana"))
         }
-        .padding(.horizontal, 18)
-        .padding(.bottom, 12)
+        .padding(.horizontal, AthlyTheme.Space.s2)
+        .padding(.bottom, AthlyTheme.Space.s2)
     }
 
     private func navButton(icon: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 12, weight: .semibold))
+                .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(AthlyTheme.Color.text2)
-                .frame(width: 28, height: 28)
-                .background(AthlyTheme.Color.bgAlt)
-                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .frame(width: 32, height: 32)
+                .background(AthlyTheme.Color.card)
+                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
                         .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
                 )
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
@@ -118,9 +123,9 @@ struct DetectedRunLinkSheet: View {
                     viewModel.selectedDay = cal.startOfDay(for: day)
                     viewModel.selectedWorkout = nil
                 } label: {
-                    VStack(spacing: 5) {
+                    VStack(spacing: AthlyTheme.Space.s1) {
                         Text(weekdayLabel(day))
-                            .font(AthlyTheme.Typography.semibold(8))
+                            .font(AthlyTheme.Typography.mono(11))
                             .textCase(.uppercase)
                             .foregroundStyle(isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.text3)
                         Text("\(cal.component(.day, from: day))")
@@ -133,18 +138,22 @@ struct DetectedRunLinkSheet: View {
                             .frame(width: 6, height: 6)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, AthlyTheme.Space.s2)
                     .background(isSelected ? AthlyTheme.Color.primarySoft : Color.clear)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .stroke(isSelected ? AthlyTheme.Color.primary : Color.clear, lineWidth: 1.5)
+                        RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
+                            .stroke(isSelected ? AthlyTheme.Color.primary : Color.clear, lineWidth: 1)
                     )
+                    .contentShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
                 }
                 .buttonStyle(.plain)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(day.formatted(.dateTime.weekday(.wide).day().month(.wide))))
+                .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
             }
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, AthlyTheme.Space.s3)
     }
 
     // MARK: - Treinos do dia
@@ -153,21 +162,20 @@ struct DetectedRunLinkSheet: View {
         let candidates = viewModel.candidateWorkouts(from: planVM.allWorkouts, on: viewModel.selectedDay)
 
         return ScrollView {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: AthlyTheme.Space.s2) {
                 Text(selectedDayLabel)
-                    .font(AthlyTheme.Typography.semibold(9))
-                    .textCase(.uppercase)
-                    .tracking(1)
-                    .foregroundStyle(AthlyTheme.Color.text3)
-                    .padding(.top, 12)
+                    .font(AthlyTheme.Typography.semibold(17))
+                    .foregroundStyle(AthlyTheme.Color.text1)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.top, AthlyTheme.Space.s4)
+                    .padding(.bottom, AthlyTheme.Space.s1)
 
                 if candidates.isEmpty {
                     Text("Sem treino planejado neste dia")
-                        .font(AthlyTheme.Typography.semibold(13))
-                        .foregroundStyle(AthlyTheme.Color.text1)
-                        .padding(.top, 4)
+                        .font(AthlyTheme.Typography.medium(15))
+                        .foregroundStyle(AthlyTheme.Color.text2)
                     Text("Escolha outro dia na faixa acima para ver os treinos planejados.")
-                        .font(AthlyTheme.Typography.body(11))
+                        .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(AthlyTheme.Color.text3)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
@@ -178,10 +186,10 @@ struct DetectedRunLinkSheet: View {
 
                 if let errorMessage = viewModel.errorMessage {
                     Text(errorMessage)
-                        .font(AthlyTheme.Typography.body(12))
+                        .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(AthlyTheme.Color.dangerInk)
                         .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, 4)
+                        .padding(.top, AthlyTheme.Space.s1)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -196,39 +204,40 @@ struct DetectedRunLinkSheet: View {
         return Button {
             viewModel.selectedWorkout = workout
         } label: {
-            HStack(spacing: 11) {
-                RoundedRectangle(cornerRadius: 2, style: .continuous)
+            HStack(spacing: AthlyTheme.Space.s3) {
+                Circle()
                     .fill(workout.accentColor)
-                    .frame(width: 4, height: 34)
+                    .frame(width: 10, height: 10)
+                    .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(workout.title)
-                        .font(AthlyTheme.Typography.semibold(12))
+                        .font(AthlyTheme.Typography.semibold(15))
                         .foregroundStyle(AthlyTheme.Color.text1)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
                     if let meta = workoutMeta(workout) {
                         Text(meta)
-                            .font(AthlyTheme.Typography.mono(9))
+                            .font(AthlyTheme.Typography.mono(12))
                             .foregroundStyle(AthlyTheme.Color.text2)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                DetectedRunCheckCircle(isSelected: isSelected, size: 18)
+                DetectedRunCheckCircle(isSelected: isSelected, size: 22)
             }
-            .padding(11)
+            .padding(AthlyTheme.Space.s3)
+            .frame(minHeight: 56)
             .background(isSelected ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.card)
             .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
-                    .stroke(
-                        isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.border,
-                        lineWidth: 1.5
-                    )
+                    .stroke(isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: 1)
             )
+            .contentShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private var footer: some View {

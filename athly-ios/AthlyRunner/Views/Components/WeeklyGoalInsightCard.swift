@@ -14,13 +14,14 @@ struct WeeklyGoalInsightCard: View {
         return AnyView(
             VStack(alignment: .leading, spacing: 10) {
                 Text(weekChipLabel)
-                    .font(AthlyTheme.Typography.body(10))
+                    .font(AthlyTheme.Typography.body(12))
                     .foregroundStyle(AthlyTheme.Color.text3)
 
                 HStack(spacing: 6) {
                     Image(systemName: "plus.circle")
-                        .font(.caption)
-                        .foregroundStyle(AthlyTheme.Color.primary)
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(AthlyTheme.Color.violetText)
+                        .accessibilityHidden(true)
                     Text("Meta da Semana")
                         .font(AthlyTheme.Typography.semibold(15))
                         .foregroundStyle(AthlyTheme.Color.text1)
@@ -121,12 +122,12 @@ struct WeeklyGoalInsightCard: View {
     private func metricChip(label: LocalizedStringKey, value: String) -> some View {
         VStack(spacing: 2) {
             Text(value)
-                .font(AthlyTheme.Typography.semibold(13))
+                .font(AthlyTheme.Typography.mono(15))
                 .foregroundStyle(AthlyTheme.Color.text1)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(label)
-                .font(AthlyTheme.Typography.body(10))
+                .font(AthlyTheme.Typography.body(12))
                 .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)

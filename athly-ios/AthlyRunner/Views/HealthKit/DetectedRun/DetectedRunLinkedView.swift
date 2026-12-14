@@ -14,13 +14,15 @@ struct DetectedRunLinkedView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     successHero
-                    if let suggestion = heartRateSuggestion {
-                        WorkoutHeartRateSuggestionCard(suggestion: suggestion).padding()
-                    }
                     if let workout {
                         comparisonCard(workout)
                             .padding(.horizontal, AthlyTheme.Space.s4)
-                            .padding(.top, 16)
+                            .padding(.top, AthlyTheme.Space.s6)
+                    }
+                    if let suggestion = heartRateSuggestion {
+                        WorkoutHeartRateSuggestionCard(suggestion: suggestion)
+                            .padding(.horizontal, AthlyTheme.Space.s4)
+                            .padding(.top, AthlyTheme.Space.s3)
                     }
                 }
                 .padding(.bottom, AthlyTheme.Space.s4)
@@ -44,28 +46,31 @@ struct DetectedRunLinkedView: View {
                     .font(.system(size: 30, weight: .semibold))
                     .foregroundStyle(AthlyTheme.Color.success)
             }
-            .frame(width: 70, height: 70)
-            .shadow(color: AthlyTheme.Color.success.opacity(0.3), radius: 14)
+            .frame(width: 72, height: 72)
+            .accessibilityHidden(true)
 
             Text("Treino vinculado!")
-                .font(AthlyTheme.Typography.heading(19))
+                .font(AthlyTheme.Typography.heading(22))
                 .foregroundStyle(AthlyTheme.Color.text1)
-                .padding(.top, 14)
+                .padding(.top, AthlyTheme.Space.s4)
+                .accessibilityAddTraits(.isHeader)
 
             if let workout {
                 // Dois Text (e não um ternário de String) para as duas frases continuarem traduzíveis.
                 (isFromGarmin
                     ? Text("Sua corrida do Garmin foi atribuída ao treino \(workout.title).")
                     : Text("Sua corrida do Apple Saúde foi atribuída ao treino \(workout.title)."))
-                    .font(AthlyTheme.Typography.body(11))
+                    .font(AthlyTheme.Typography.body(15))
                     .foregroundStyle(AthlyTheme.Color.text2)
                     .multilineTextAlignment(.center)
-                    .frame(maxWidth: 250)
-                    .padding(.top, 5)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: 300)
+                    .padding(.top, AthlyTheme.Space.s2)
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 20)
+        .padding(.horizontal, AthlyTheme.Space.s4)
+        .padding(.top, AthlyTheme.Space.s6)
     }
 
     // MARK: - Planejado × realizado
@@ -73,15 +78,15 @@ struct DetectedRunLinkedView: View {
     private func comparisonCard(_ workout: WorkoutModel) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(workout.title)
-                .font(AthlyTheme.Typography.semibold(13))
+                .font(AthlyTheme.Typography.semibold(16))
                 .foregroundStyle(AthlyTheme.Color.text1)
 
             Text(linkedMeta(workout))
-                .font(AthlyTheme.Typography.mono(9))
+                .font(AthlyTheme.Typography.body(13))
                 .foregroundStyle(AthlyTheme.Color.text2)
                 .padding(.top, 2)
 
-            HStack(alignment: .top, spacing: 8) {
+            HStack(alignment: .top, spacing: AthlyTheme.Space.s2) {
                 comparisonColumn(
                     title: "Planejado",
                     isActual: false,
@@ -93,30 +98,32 @@ struct DetectedRunLinkedView: View {
                     rows: actualRows()
                 )
             }
-            .padding(.top, 12)
+            .padding(.top, AthlyTheme.Space.s4)
 
             if let verdict = verdictText(workout) {
-                HStack(spacing: 6) {
-                    Image(systemName: "bell.fill")
-                        .font(.system(size: 11))
-                    Text(verdict)
-                        .font(AthlyTheme.Typography.semibold(10))
+                let tint = verdict.met ? AthlyTheme.Color.success : AthlyTheme.Color.warn
+                HStack(alignment: .firstTextBaseline, spacing: AthlyTheme.Space.s2) {
+                    Image(systemName: verdict.met ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
+                        .font(.system(size: 13, weight: .semibold))
+                        .accessibilityHidden(true)
+                    Text(verdict.text)
+                        .font(AthlyTheme.Typography.semibold(13))
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .foregroundStyle(AthlyTheme.Color.success)
+                .foregroundStyle(tint)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 11)
-                .padding(.vertical, 9)
-                .background(AthlyTheme.Color.success.opacity(0.10))
+                .padding(.horizontal, AthlyTheme.Space.s3)
+                .padding(.vertical, AthlyTheme.Space.s3)
+                .background(tint.opacity(0.12))
                 .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
-                        .stroke(AthlyTheme.Color.success.opacity(0.22), lineWidth: 1)
+                        .stroke(tint.opacity(0.25), lineWidth: 1)
                 )
-                .padding(.top, 12)
+                .padding(.top, AthlyTheme.Space.s3)
             }
         }
-        .padding(14)
+        .padding(AthlyTheme.Space.s4)
         .athlyCard()
     }
 
@@ -127,27 +134,29 @@ struct DetectedRunLinkedView: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(title)
-                .font(AthlyTheme.Typography.semibold(8))
-                .textCase(.uppercase)
-                .tracking(1)
-                .foregroundStyle(isActual ? AthlyTheme.Color.primary : AthlyTheme.Color.text3)
-                .padding(.bottom, 8)
+                .athlyLabelStyle(color: isActual ? AthlyTheme.Color.primary : AthlyTheme.Color.text3)
+                .padding(.bottom, AthlyTheme.Space.s2)
 
             ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
                 HStack(alignment: .firstTextBaseline) {
                     Text(row.0)
-                        .font(AthlyTheme.Typography.body(9))
+                        .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(AthlyTheme.Color.text2)
-                    Spacer(minLength: 4)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Spacer(minLength: AthlyTheme.Space.s1)
                     Text(row.1)
-                        .font(AthlyTheme.Typography.mono(11))
+                        .font(AthlyTheme.Typography.mono(14))
                         .foregroundStyle(AthlyTheme.Color.text1)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
-                .padding(.vertical, 3)
+                .padding(.vertical, AthlyTheme.Space.s1)
+                .accessibilityElement(children: .combine)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(10)
+        .padding(AthlyTheme.Space.s3)
         .background(isActual ? AthlyTheme.Color.primarySoft : Color.clear)
         .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
         .overlay(
@@ -190,20 +199,21 @@ struct DetectedRunLinkedView: View {
     }
 
     /// Só afirma "meta cumprida" quando há distância planejada para comparar.
-    private func verdictText(_ workout: WorkoutModel) -> String? {
+    /// `met` decide a cor: verde só quando a meta foi cumprida, âmbar quando ficou abaixo.
+    private func verdictText(_ workout: WorkoutModel) -> (text: String, met: Bool)? {
         guard let plannedKm = workout.totalDistanceKm, plannedKm > 0 else { return nil }
         let actualKm = run.distanceKm
         let delta = (actualKm - plannedKm) / plannedKm * 100
         let rounded = abs(delta).rounded()
         if delta >= -5 {
             if rounded < 1 {
-                return String(localized: "Meta cumprida — distância planejada atingida.")
+                return (String(localized: "Meta cumprida — distância planejada atingida."), true)
             }
             return delta >= 0
-                ? String(localized: "Meta cumprida — \(Int(rounded))% acima da distância planejada.")
-                : String(localized: "Meta cumprida — \(Int(rounded))% abaixo da distância planejada.")
+                ? (String(localized: "Meta cumprida — \(Int(rounded))% acima da distância planejada."), true)
+                : (String(localized: "Meta cumprida — \(Int(rounded))% abaixo da distância planejada."), true)
         }
-        return String(localized: "\(Int(rounded))% abaixo da distância planejada.")
+        return (String(localized: "\(Int(rounded))% abaixo da distância planejada."), false)
     }
 
     private func linkedMeta(_ workout: WorkoutModel) -> String {
@@ -216,7 +226,7 @@ struct DetectedRunLinkedView: View {
     // MARK: - Footer
 
     private var footer: some View {
-        VStack(spacing: 11) {
+        VStack(spacing: AthlyTheme.Space.s1) {
             Button("Ver treino no plano") { onOpenPlan() }
                 .buttonStyle(AthlyGradientButtonStyle())
 
@@ -224,14 +234,18 @@ struct DetectedRunLinkedView: View {
                 onDismiss()
             } label: {
                 Text("Voltar ao início")
-                    .font(AthlyTheme.Typography.semibold(11))
-                    .underline()
+                    .font(AthlyTheme.Typography.semibold(15))
                     .foregroundStyle(AthlyTheme.Color.text2)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
         }
         .padding(.horizontal, AthlyTheme.Space.s4)
-        .padding(.top, 14)
-        .padding(.bottom, 14)
+        .padding(.top, AthlyTheme.Space.s3)
+        .padding(.bottom, AthlyTheme.Space.s2)
+        .overlay(alignment: .top) {
+            Rectangle().fill(AthlyTheme.Color.border).frame(height: 1)
+        }
     }
 }

@@ -71,7 +71,7 @@ struct DetectedRunView: View {
                         .padding(.horizontal, AthlyTheme.Space.s4)
                     stats
                         .padding(.horizontal, AthlyTheme.Space.s4)
-                        .padding(.top, 12)
+                        .padding(.top, AthlyTheme.Space.s3)
                     question
                     options
                     if let errorMessage = viewModel.errorMessage {
@@ -92,29 +92,21 @@ struct DetectedRunView: View {
     }
 
     private var header: some View {
-        VStack(spacing: 4) {
-            HStack(spacing: 5) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 10, weight: .semibold))
-                Text("Athly detectou")
-                    .font(AthlyTheme.Typography.semibold(9))
-                    .textCase(.uppercase)
-                    .tracking(1)
-            }
-            .foregroundStyle(AthlyTheme.Color.primary)
-
+        VStack(spacing: AthlyTheme.Space.s1) {
             Text("Nova atividade encontrada")
-                .font(AthlyTheme.Typography.heading(17))
+                .font(AthlyTheme.Typography.heading(22))
                 .foregroundStyle(AthlyTheme.Color.text1)
+                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
 
             Text(formattedRunDate)
-                .font(AthlyTheme.Typography.mono(10))
+                .font(AthlyTheme.Typography.body(14))
                 .foregroundStyle(AthlyTheme.Color.text2)
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, AthlyTheme.Space.s4)
-        .padding(.top, 8)
-        .padding(.bottom, 12)
+        .padding(.top, AthlyTheme.Space.s3)
+        .padding(.bottom, AthlyTheme.Space.s4)
     }
 
     private var hero: some View {
@@ -146,19 +138,20 @@ struct DetectedRunView: View {
                 Spacer()
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Corrida ao ar livre")
-                            .font(AthlyTheme.Typography.semibold(9))
-                            .textCase(.uppercase)
-                            .tracking(1)
-                            .foregroundStyle(AthlyTheme.Color.primary)
                         Text(runTitle)
                             .font(AthlyTheme.Typography.heading(20))
                             .foregroundStyle(AthlyTheme.Color.text1)
+                        // Só afirma "ao ar livre" quando há rota: esteira e relógios sem GPS não têm.
+                        if routeCoordinates != nil {
+                            Text("Corrida ao ar livre")
+                                .font(AthlyTheme.Typography.body(13))
+                                .foregroundStyle(AthlyTheme.Color.text2)
+                        }
                     }
                     Spacer()
                 }
             }
-            .padding(12)
+            .padding(AthlyTheme.Space.s3)
         }
         .frame(height: 186)
         .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
@@ -171,15 +164,7 @@ struct DetectedRunView: View {
     /// Fundo usado quando a corrida não tem rota (esteira, Garmin/Nike sem GPS exportado).
     private var heroPlaceholder: some View {
         ZStack {
-            LinearGradient(
-                colors: [
-                    Color(hex: "#0B2740"),
-                    Color(hex: "#12143A"),
-                    Color(hex: "#2A1250")
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            AthlyTheme.Color.surface
 
             GeometryReader { geo in
                 Path { path in
@@ -197,59 +182,55 @@ struct DetectedRunView: View {
                         y += step
                     }
                 }
-                .stroke(Color.white.opacity(0.05), lineWidth: 1)
+                .stroke(AthlyTheme.Color.border, lineWidth: 1)
             }
 
             if viewModel.isLoadingDetail {
                 ProgressView()
-                    .tint(AthlyTheme.Color.primary)
+                    .tint(AthlyTheme.Color.text3)
             } else {
                 Image(systemName: "figure.run")
                     .font(.system(size: 40, weight: .light))
-                    .foregroundStyle(Color.white.opacity(0.18))
+                    .foregroundStyle(AthlyTheme.Color.text3.opacity(0.5))
+                    .accessibilityHidden(true)
             }
         }
     }
 
     private var sourceBadge: some View {
-        HStack(spacing: 5) {
+        HStack(spacing: 6) {
             if viewModel.garmin != nil {
-                Image(systemName: "applewatch.side.right")
-                    .font(.system(size: 9))
-                    .foregroundStyle(AthlyTheme.Color.primary)
+                Image(systemName: "watch.analog")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(AthlyTheme.Color.text2)
                 Text(verbatim: "Garmin")
-                    .font(AthlyTheme.Typography.semibold(9))
-                    .foregroundStyle(AthlyTheme.Color.text1)
             } else {
                 Image(systemName: "heart.fill")
-                    .font(.system(size: 9))
-                    .foregroundStyle(Color(hex: "#FF4B5C"))
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(AthlyTheme.Color.text2)
                 Text("Apple Saúde")
-                    .font(AthlyTheme.Typography.semibold(9))
-                    .foregroundStyle(AthlyTheme.Color.text1)
             }
         }
-        .padding(.horizontal, 9)
-        .padding(.vertical, 4)
-        .background(AthlyTheme.Color.bg.opacity(0.62))
+        .font(AthlyTheme.Typography.semibold(13))
+        .foregroundStyle(AthlyTheme.Color.text1)
+        .padding(.horizontal, AthlyTheme.Space.s3)
+        .frame(height: 28)
+        .background(AthlyTheme.Color.bg.opacity(0.72))
         .clipShape(Capsule())
         .overlay(Capsule().stroke(AthlyTheme.Color.borderMid, lineWidth: 1))
     }
 
     private var detectedBadge: some View {
-        HStack(spacing: 4) {
-            Circle()
-                .fill(AthlyTheme.Color.success)
-                .frame(width: 5, height: 5)
-            Text("Detectada")
-                .font(AthlyTheme.Typography.semibold(9))
-        }
-        .foregroundStyle(AthlyTheme.Color.success)
-        .padding(.horizontal, 9)
-        .padding(.vertical, 4)
-        .background(AthlyTheme.Color.success.opacity(0.16))
-        .clipShape(Capsule())
-        .overlay(Capsule().stroke(AthlyTheme.Color.success.opacity(0.22), lineWidth: 1))
+        Text("Detectada")
+            .font(AthlyTheme.Typography.mono(12))
+            .textCase(.uppercase)
+            .foregroundStyle(AthlyTheme.Color.success)
+            .padding(.horizontal, AthlyTheme.Space.s3)
+            .frame(height: 28)
+            .background(AthlyTheme.Color.successSoft)
+            .background(AthlyTheme.Color.bg.opacity(0.72))
+            .clipShape(Capsule())
+            .overlay(Capsule().stroke(AthlyTheme.Color.successB, lineWidth: 1))
     }
 
     private var stats: some View {
@@ -268,26 +249,26 @@ struct DetectedRunView: View {
     }
 
     private var question: some View {
-        VStack(alignment: .leading, spacing: 3) {
+        VStack(alignment: .leading, spacing: AthlyTheme.Space.s1) {
             Text("Este treino estava no seu plano?")
-                .font(AthlyTheme.Typography.semibold(12))
-                .textCase(.uppercase)
-                .tracking(0.5)
-                .foregroundStyle(AthlyTheme.Color.text2)
+                .font(AthlyTheme.Typography.semibold(17))
+                .foregroundStyle(AthlyTheme.Color.text1)
+                .accessibilityAddTraits(.isHeader)
             Text("Vincule a um treino planejado ou marque como corrida livre.")
-                .font(AthlyTheme.Typography.body(10))
-                .foregroundStyle(AthlyTheme.Color.text3)
+                .font(AthlyTheme.Typography.body(14))
+                .foregroundStyle(AthlyTheme.Color.text2)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, AthlyTheme.Space.s4)
-        .padding(.top, 18)
+        .padding(.top, AthlyTheme.Space.s6)
     }
 
     private var options: some View {
-        VStack(spacing: 9) {
+        VStack(spacing: AthlyTheme.Space.s2) {
             DetectedRunOptionCard(
-                systemImage: "heart.fill",
-                iconTint: AthlyTheme.Color.warn,
+                systemImage: "figure.run",
+                iconTint: AthlyTheme.Color.text2,
                 title: "Corri por conta própria",
                 subtitle: "Fora do plano — mas todo quilômetro conta pra sua evolução.",
                 isSelected: viewModel.choice == .freeRun,
@@ -297,7 +278,7 @@ struct DetectedRunView: View {
 
             DetectedRunOptionCard(
                 systemImage: "calendar",
-                iconTint: AthlyTheme.Color.primary,
+                iconTint: AthlyTheme.Color.text2,
                 title: "Vincular a um treino",
                 subtitle: "Escolha o treino planejado no calendário.",
                 isSelected: viewModel.choice == .linkToWorkout,
@@ -309,11 +290,11 @@ struct DetectedRunView: View {
             )
         }
         .padding(.horizontal, AthlyTheme.Space.s4)
-        .padding(.top, 12)
+        .padding(.top, AthlyTheme.Space.s3)
     }
 
     private var footer: some View {
-        VStack(spacing: 11) {
+        VStack(spacing: AthlyTheme.Space.s1) {
             Button {
                 Task { await primaryAction() }
             } label: {
@@ -333,17 +314,21 @@ struct DetectedRunView: View {
                 onFinish()
             } label: {
                 Text("Ignorar esta atividade")
-                    .font(AthlyTheme.Typography.semibold(11))
-                    .underline()
+                    .font(AthlyTheme.Typography.semibold(15))
                     .foregroundStyle(AthlyTheme.Color.text2)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .disabled(viewModel.isSubmitting)
         }
         .padding(.horizontal, AthlyTheme.Space.s4)
-        .padding(.top, 14)
-        .padding(.bottom, 14)
+        .padding(.top, AthlyTheme.Space.s3)
+        .padding(.bottom, AthlyTheme.Space.s2)
         .background(AthlyTheme.Color.bg)
+        .overlay(alignment: .top) {
+            Rectangle().fill(AthlyTheme.Color.border).frame(height: 1)
+        }
     }
 
     // MARK: - Ações

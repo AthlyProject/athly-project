@@ -9,8 +9,9 @@ struct AnalysisSummaryCard: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 Image(systemName: "sparkles")
-                    .font(.caption)
-                    .foregroundStyle(AthlyTheme.Color.primary)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(AthlyTheme.Color.violetText)
+                    .accessibilityHidden(true)
                 Text("Análise dos seus treinos")
                     .font(AthlyTheme.Typography.semibold(17))
                     .foregroundStyle(AthlyTheme.Color.text1)
@@ -94,12 +95,12 @@ struct AnalysisSummaryCard: View {
     private func metricChip(label: LocalizedStringKey, value: String) -> some View {
         VStack(spacing: 2) {
             Text(value)
-                .font(AthlyTheme.Typography.semibold(13))
+                .font(AthlyTheme.Typography.mono(15))
                 .foregroundStyle(AthlyTheme.Color.text1)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(label)
-                .font(AthlyTheme.Typography.body(10))
+                .font(AthlyTheme.Typography.body(12))
                 .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)

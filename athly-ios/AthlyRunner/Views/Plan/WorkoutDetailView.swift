@@ -136,16 +136,18 @@ struct WorkoutDetailView: View {
         VStack(alignment: .leading, spacing: 12) {
             if currentWorkout.isGoalAttempt == true {
                 HStack(spacing: 6) {
-                    Text("🎯")
+                    Image(systemName: "target")
+                        .font(.system(size: 12, weight: .semibold))
+                        .accessibilityHidden(true)
                     Text("Treino-alvo")
-                        .font(AthlyTheme.Typography.label())
+                        .font(AthlyTheme.Typography.mono(12))
                         .textCase(.uppercase)
-                        .foregroundStyle(AthlyTheme.Color.text1)
                 }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 4)
-                .background(AthlyTheme.Color.primary.opacity(0.18))
-                .overlay(Capsule().stroke(AthlyTheme.Color.primary, lineWidth: 1))
+                .foregroundStyle(AthlyTheme.Color.primary)
+                .padding(.horizontal, AthlyTheme.Space.s3)
+                .frame(height: 28)
+                .background(AthlyTheme.Color.primarySoft)
+                .overlay(Capsule().stroke(AthlyTheme.Color.primaryB, lineWidth: 1))
                 .clipShape(Capsule())
             }
             HStack {
@@ -159,22 +161,25 @@ struct WorkoutDetailView: View {
             if let intensity = currentWorkout.intensity {
                 HStack(spacing: 8) {
                     Image(systemName: "star.fill")
-                        .font(.system(size: 8))
+                        .font(.system(size: 11))
                         .foregroundStyle(AthlyTheme.Color.warn)
+                        .accessibilityHidden(true)
                     Text("Intensidade")
                         .font(AthlyTheme.Typography.body(13))
                         .foregroundStyle(AthlyTheme.Color.text2)
                     HStack(spacing: 3) {
                         ForEach(1...10, id: \.self) { i in
                             RoundedRectangle(cornerRadius: 2)
-                                .fill(i <= Int(intensity) ? AthlyTheme.Color.warn : Color.white.opacity(0.08))
+                                .fill(i <= Int(intensity) ? AthlyTheme.Color.warn : AthlyTheme.Color.card2)
                                 .frame(width: 16, height: 5)
                         }
                     }
+                    .accessibilityHidden(true)
                     Text("\(Int(intensity))/10")
-                        .font(AthlyTheme.Typography.mono(9))
+                        .font(AthlyTheme.Typography.mono(13))
                         .foregroundStyle(AthlyTheme.Color.warn)
                 }
+                .accessibilityElement(children: .combine)
             }
         }
         .padding(AthlyTheme.Space.s4)
@@ -203,7 +208,7 @@ struct WorkoutDetailView: View {
                 .textCase(.uppercase)
                 .foregroundStyle(AthlyTheme.Color.success)
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                runStatCell(value: String(format: "%.1f km", distanceM / 1000), key: "Distância", valueColor: AthlyTheme.Color.primary)
+                runStatCell(value: String(format: "%.1f km", distanceM / 1000), key: "Distância")
                 runStatCell(value: formatRunDuration(durationSec), key: "Duração")
                 if distanceM > 0 {
                     runStatCell(value: formatPaceStat(durationSec: durationSec, distanceM: distanceM), key: "Pace /km")
@@ -223,7 +228,7 @@ struct WorkoutDetailView: View {
     private func runStatCell(value: String, key: LocalizedStringKey, valueColor: Color = AthlyTheme.Color.text1) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(value)
-                .font(AthlyTheme.Typography.mono(15))
+                .font(AthlyTheme.Typography.mono(17))
                 .foregroundStyle(valueColor)
             Text(key)
                 .font(AthlyTheme.Typography.label())
@@ -231,12 +236,12 @@ struct WorkoutDetailView: View {
                 .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 9)
-        .background(Color.white.opacity(0.03))
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(.horizontal, AthlyTheme.Space.s3)
+        .padding(.vertical, AthlyTheme.Space.s2)
+        .background(AthlyTheme.Color.card)
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.sm, style: .continuous)
                 .stroke(AthlyTheme.Color.border, lineWidth: 1)
         )
     }
@@ -319,23 +324,25 @@ private struct SegmentNodeView: View {
             Button { expanded.toggle() } label: {
                 HStack(spacing: 8) {
                     Text("\(segment.repetitions ?? 1)×")
-                        .font(.custom("SpaceGrotesk-Bold", size: 18))
+                        .font(AthlyTheme.Typography.mono(18))
                         .foregroundStyle(AthlyTheme.Color.primary)
                     Text(segment.label ?? String(localized: "Série"))
                         .font(AthlyTheme.Typography.semibold(15))
                         .foregroundStyle(AthlyTheme.Color.text1)
                     Spacer()
                     Image(systemName: expanded ? "chevron.up" : "chevron.down")
-                        .font(.caption)
+                        .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(AthlyTheme.Color.text3)
+                        .accessibilityHidden(true)
                 }
                 .padding(AthlyTheme.Space.s4)
                 .background(AthlyTheme.Color.card)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .stroke(AthlyTheme.Color.primary.opacity(0.3), lineWidth: 1)
+                    RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
+                        .stroke(AthlyTheme.Color.primaryB, lineWidth: 1)
                 )
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
 
@@ -354,20 +361,20 @@ private struct SegmentNodeView: View {
 
     private var leafView: some View {
         HStack(alignment: .top, spacing: 0) {
-            RoundedRectangle(cornerRadius: 2)
-                .fill(kindColor)
-                .frame(width: 4)
-
             VStack(alignment: .leading, spacing: 4) {
-                HStack {
+                HStack(spacing: AthlyTheme.Space.s2) {
+                    Circle()
+                        .fill(kindColor)
+                        .frame(width: 8, height: 8)
+                        .accessibilityHidden(true)
                     Text(segment.label ?? kindLabel)
-                        .font(AthlyTheme.Typography.semibold(14))
-                        .foregroundStyle(kindColor)
+                        .font(AthlyTheme.Typography.semibold(15))
+                        .foregroundStyle(AthlyTheme.Color.text1)
                     Spacer()
                     if let end = segment.end {
                         Text(formatEnd(end))
-                            .font(.custom("SpaceGrotesk-Bold", size: 14).monospacedDigit())
-                            .foregroundStyle(kindColor)
+                            .font(AthlyTheme.Typography.mono(15))
+                            .foregroundStyle(AthlyTheme.Color.text1)
                     }
                 }
 
@@ -382,7 +389,11 @@ private struct SegmentNodeView: View {
             .padding(AthlyTheme.Space.s4)
         }
         .background(AthlyTheme.Color.card)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
+                .stroke(AthlyTheme.Color.border, lineWidth: 1)
+        )
     }
 
     @ViewBuilder

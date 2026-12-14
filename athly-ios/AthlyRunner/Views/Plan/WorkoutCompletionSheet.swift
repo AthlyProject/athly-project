@@ -100,11 +100,15 @@ struct WorkoutCompletionSheet: View {
 
                 if step == .completed {
                     ScrollView {
-                        VStack(spacing: 20) {
-                            Label("Treino concluído", systemImage: "checkmark.circle.fill").font(.title2)
+                        VStack(spacing: AthlyTheme.Space.s5) {
+                            Label("Treino concluído", systemImage: "checkmark.circle.fill")
+                                .font(AthlyTheme.Typography.heading(22))
+                                .foregroundStyle(AthlyTheme.Color.text1)
+                                .padding(.top, AthlyTheme.Space.s5)
+                                .accessibilityAddTraits(.isHeader)
                             if let suggestion = heartRateSuggestion { WorkoutHeartRateSuggestionCard(suggestion: suggestion) }
                             Button("Concluir", action: onDismiss).buttonStyle(AthlyPrimaryButtonStyle())
-                        }.padding()
+                        }.padding(AthlyTheme.Space.s4)
                     }
                 } else if step == .healthKit {
                     healthKitContent
@@ -201,7 +205,7 @@ struct WorkoutCompletionSheet: View {
                 if isLoading {
                     ProgressView("Buscando no Apple Health…").padding(.horizontal, AthlyTheme.Space.s4)
                 } else if let error = loadError {
-                    Text(error).font(.footnote).foregroundStyle(AthlyTheme.Color.text2)
+                    Text(error).font(AthlyTheme.Typography.body(13)).foregroundStyle(AthlyTheme.Color.text2)
                         .padding(.horizontal, AthlyTheme.Space.s4)
                 }
                 if !visibleHealthRuns.isEmpty {
@@ -218,15 +222,15 @@ struct WorkoutCompletionSheet: View {
                 }
                 if zeppConnected && zeppLoading && zeppRuns.isEmpty {
                     ProgressView("Buscando no Zepp…")
-                        .font(.footnote).padding(.horizontal, AthlyTheme.Space.s4)
+                        .font(AthlyTheme.Typography.body(13)).padding(.horizontal, AthlyTheme.Space.s4)
                 }
                 if let zeppError, zeppConnected {
-                    Text(zeppError).font(.footnote).foregroundStyle(AthlyTheme.Color.text2)
+                    Text(zeppError).font(AthlyTheme.Typography.body(13)).foregroundStyle(AthlyTheme.Color.text2)
                         .padding(.horizontal, AthlyTheme.Space.s4)
                 }
                 if !isLoading && !zeppLoading && visibleHealthRuns.isEmpty && visibleZeppRuns.isEmpty {
                     VStack(spacing: 10) {
-                        Image(systemName: "figure.run").font(.title)
+                        Image(systemName: "figure.run").font(.system(size: 30, weight: .light)).accessibilityHidden(true)
                         Text("Nenhuma corrida disponível neste período")
                             .font(AthlyTheme.Typography.semibold(16))
                         Text("Buscamos no dia planejado e nos dois dias seguintes. Sincronize o relógio ou importe um arquivo em Mais opções.")
@@ -234,7 +238,7 @@ struct WorkoutCompletionSheet: View {
                     }.foregroundStyle(AthlyTheme.Color.text2).padding()
                 }
                 if isImportingFile { ProgressView("Lendo atividade…").padding() }
-                if let importError { Text(importError).font(.footnote).foregroundStyle(AthlyTheme.Color.dangerInk).padding() }
+                if let importError { Text(importError).font(AthlyTheme.Typography.body(13)).foregroundStyle(AthlyTheme.Color.dangerInk).padding() }
                 if importedCandidates.count > 1 {
                     sourceHeading(String(localized: "Atividades do arquivo"))
                     ForEach(importedCandidates) { imported in
@@ -353,10 +357,10 @@ struct WorkoutCompletionSheet: View {
                 .foregroundStyle(AthlyTheme.Color.text1)
 
             HStack(spacing: 12) {
-                completionButton(label: "Sim", emoji: "✓", selected: completed) {
+                completionButton(label: "Sim", systemImage: "checkmark", selected: completed) {
                     completed = true
                 }
-                completionButton(label: "Não", emoji: "✗", selected: !completed) {
+                completionButton(label: "Não", systemImage: "xmark", selected: !completed) {
                     completed = false
                 }
             }
@@ -366,31 +370,30 @@ struct WorkoutCompletionSheet: View {
         .padding(.horizontal, AthlyTheme.Space.s4)
     }
 
-    private func completionButton(label: LocalizedStringKey, emoji: String, selected: Bool, action: @escaping () -> Void) -> some View {
+    /// Escolha Sim/Não no padrão de choice row do DESIGN.md: `primary-soft` + borda `primary` quando marcada.
+    private func completionButton(label: LocalizedStringKey, systemImage: String, selected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(spacing: 6) {
-                Text(emoji)
-                    .font(.system(size: 28))
+            VStack(spacing: AthlyTheme.Space.s2) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 22, weight: .semibold))
+                    .accessibilityHidden(true)
                 Text(label)
-                    .font(AthlyTheme.Typography.semibold(15))
+                    .font(AthlyTheme.Typography.semibold(16))
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 16)
-            .background(
-                selected
-                    ? AthlyTheme.Gradient.grad
-                    : LinearGradient(colors: [AthlyTheme.Color.surface], startPoint: .leading, endPoint: .trailing)
-            )
-            .foregroundStyle(selected ? Color.white : AthlyTheme.Color.text2)
-            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
+            .padding(.vertical, AthlyTheme.Space.s4)
+            .background(selected ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.surface)
+            .foregroundStyle(selected ? AthlyTheme.Color.primary : AthlyTheme.Color.text2)
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
-                    .stroke(selected ? Color.clear : AthlyTheme.Color.border, lineWidth: 1)
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
+                    .stroke(selected ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: 1)
             )
-            .scaleEffect(selected ? 1.03 : 1.0)
-            .animation(.spring(response: 0.3), value: selected)
+            .contentShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
+            .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dFast), value: selected)
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     // MARK: - Effort Card
@@ -424,7 +427,7 @@ struct WorkoutCompletionSheet: View {
                     Spacer()
                     Text("Intenso")
                 }
-                .font(AthlyTheme.Typography.body(11))
+                .font(AthlyTheme.Typography.body(12))
                 .foregroundStyle(AthlyTheme.Color.text3)
             }
         }
@@ -464,7 +467,7 @@ struct WorkoutCompletionSheet: View {
                     Spacer()
                     Text("Exausto")
                 }
-                .font(AthlyTheme.Typography.body(11))
+                .font(AthlyTheme.Typography.body(12))
                 .foregroundStyle(AthlyTheme.Color.text3)
             }
         }
@@ -556,7 +559,7 @@ struct WorkoutCompletionSheet: View {
                 .font(.custom("SpaceGrotesk-Bold", size: 16).monospacedDigit())
                 .foregroundStyle(AthlyTheme.Color.text1)
             Text(label)
-                .font(AthlyTheme.Typography.body(11))
+                .font(AthlyTheme.Typography.body(12))
                 .foregroundStyle(AthlyTheme.Color.text3)
         }
         .frame(maxWidth: .infinity)
@@ -634,14 +637,14 @@ struct WorkoutCompletionSheet: View {
                 } else if previewCoordinates.count >= 2 {
                     SummaryMapView(coordinates: previewCoordinates)
                         .allowsHitTesting(false).frame(height: 210)
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
                 } else {
                     Label(previewRouteUnavailableText, systemImage: "map")
                         .font(AthlyTheme.Typography.body(14))
                         .foregroundStyle(AthlyTheme.Color.text2)
                         .frame(maxWidth: .infinity, minHeight: 100)
                         .background(AthlyTheme.Color.card)
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
                 }
                 HStack(spacing: 0) {
                     metricCell(value: previewHealthRun?.formattedDistance ?? LocalizedFormatting.formattedDistanceKm((selectedImportedWorkout?.distanceMeters ?? 0) / 1_000), label: "km")
@@ -676,12 +679,12 @@ struct WorkoutCompletionSheet: View {
                             .font(AthlyTheme.Typography.body(14)).tint(AthlyTheme.Color.primary)
                     }
                     ForEach(imported.warnings, id: \.self) { warning in
-                        Label(warning, systemImage: "exclamationmark.triangle").font(.footnote)
+                        Label(warning, systemImage: "exclamationmark.triangle").font(AthlyTheme.Typography.body(13))
                             .foregroundStyle(AthlyTheme.Color.warn)
                     }
                 }
                 if let submitError {
-                    Text(submitError).font(.footnote).foregroundStyle(AthlyTheme.Color.dangerInk)
+                    Text(submitError).font(AthlyTheme.Typography.body(13)).foregroundStyle(AthlyTheme.Color.dangerInk)
                 }
                 Button { requestPreviewConfirmation() } label: {
                     Text(isEnrichment ? String(localized: "Adicionar dados ao treino") : previewHasHeartRate ? String(localized: "Vincular e concluir") : String(localized: "Continuar"))

@@ -451,15 +451,15 @@ struct RunPaceElevationChart: View {
         let paceSteps = Int((pMax - pMin) / 60)
         let stride = max(1, paceSteps / 3)
         for minute in Swift.stride(from: Int(pMin / 60), through: Int(pMax / 60), by: stride) {
-            let text = Text("\(minute):00").font(AthlyTheme.Typography.mono(10)).foregroundColor(labelColor)
+            let text = Text("\(minute):00").font(AthlyTheme.Typography.mono(11)).foregroundColor(labelColor)
             context.draw(text, at: CGPoint(x: left - 6, y: yPace(Double(minute * 60))), anchor: .trailing)
         }
-        let altHigh = Text("\(Int(aMax.rounded())) m").font(AthlyTheme.Typography.mono(9)).foregroundColor(labelColor)
-        let altLow = Text("\(Int(aMin.rounded())) m").font(AthlyTheme.Typography.mono(9)).foregroundColor(labelColor)
+        let altHigh = Text("\(Int(aMax.rounded())) m").font(AthlyTheme.Typography.mono(11)).foregroundColor(labelColor)
+        let altLow = Text("\(Int(aMin.rounded())) m").font(AthlyTheme.Typography.mono(11)).foregroundColor(labelColor)
         context.draw(altHigh, at: CGPoint(x: left + plotW + 4, y: top + 4), anchor: .leading)
         context.draw(altLow, at: CGPoint(x: left + plotW + 4, y: top + plotH - 4), anchor: .leading)
-        let start = Text("0:00").font(AthlyTheme.Typography.mono(10)).foregroundColor(labelColor)
-        let end = Text(PlanVsRunMetric.clock(duration)).font(AthlyTheme.Typography.mono(10)).foregroundColor(labelColor)
+        let start = Text("0:00").font(AthlyTheme.Typography.mono(11)).foregroundColor(labelColor)
+        let end = Text(PlanVsRunMetric.clock(duration)).font(AthlyTheme.Typography.mono(11)).foregroundColor(labelColor)
         context.draw(start, at: CGPoint(x: left, y: size.height - 2), anchor: .bottomLeading)
         context.draw(end, at: CGPoint(x: left + plotW, y: size.height - 2), anchor: .bottomTrailing)
     }
@@ -573,7 +573,7 @@ struct RunExecutedSegmentsSection: View {
 
     private func sourceBadge(_ text: String, highlighted: Bool) -> some View {
         Text(text)
-            .font(AthlyTheme.Typography.medium(10))
+            .font(AthlyTheme.Typography.medium(11))
             .foregroundStyle(highlighted ? AthlyTheme.Color.primary : AthlyTheme.Color.text2)
             .padding(.horizontal, 8)
             .padding(.vertical, 5)

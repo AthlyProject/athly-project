@@ -424,23 +424,23 @@ private struct BuildingRing: View {
 
 private extension AssessmentView {
     struct LevelItem {
-        let color: Color; let name: String; let desc: String; let value: String
+        let rank: Int; let name: String; let desc: String; let value: String
     }
 
     static let levelItems: [LevelItem] = [
-        .init(color: Color(hex: "#94A3B8"), name: String(localized: "Começando"),     desc: String(localized: "Nunca corri de forma consistente"),       value: "beginning"),
-        .init(color: Color(hex: "#10B981"), name: String(localized: "Iniciante"),     desc: String(localized: "Consigo correr até 5 km"),                value: "beginner"),
-        .init(color: Color(hex: "#0EA5E9"), name: String(localized: "Hobby"),         desc: String(localized: "Corro 10 km sem problema"),               value: "hobby"),
-        .init(color: Color(hex: "#7C3AED"), name: String(localized: "Intermediário"), desc: String(localized: "Participo de provas com preparação"),     value: "intermediate"),
-        .init(color: Color(hex: "#EC4899"), name: String(localized: "Avançado"),      desc: String(localized: "Treino estruturado, meia-maratona+"),     value: "advanced"),
-        .init(color: Color(hex: "#F59E0B"), name: String(localized: "Pro"),           desc: String(localized: "Corrida é meu esporte principal"),        value: "pro"),
+        .init(rank: 1, name: String(localized: "Começando"),     desc: String(localized: "Nunca corri de forma consistente"),       value: "beginning"),
+        .init(rank: 2, name: String(localized: "Iniciante"),     desc: String(localized: "Consigo correr até 5 km"),                value: "beginner"),
+        .init(rank: 3, name: String(localized: "Hobby"),         desc: String(localized: "Corro 10 km sem problema"),               value: "hobby"),
+        .init(rank: 4, name: String(localized: "Intermediário"), desc: String(localized: "Participo de provas com preparação"),     value: "intermediate"),
+        .init(rank: 5, name: String(localized: "Avançado"),      desc: String(localized: "Treino estruturado, meia-maratona+"),     value: "advanced"),
+        .init(rank: 6, name: String(localized: "Pro"),           desc: String(localized: "Corrida é meu esporte principal"),        value: "pro"),
     ]
 
     var step4: some View {
         VStack(spacing: 8) {
             ForEach(Self.levelItems, id: \.value) { item in
                 OBOptionRow(title: item.name, detail: item.desc, selected: fitnessLevel == item.value) {
-                    Circle().fill(item.color).frame(width: 12, height: 12)
+                    LevelMeter(rank: item.rank, isSelected: fitnessLevel == item.value)
                 } action: {
                     fitnessLevel = item.value
                 }
@@ -535,14 +535,14 @@ private extension AssessmentView {
     }
 
     static let objectiveCards: [ObjectiveCard] = [
-        .init(icon: "target", iconColor: Color(hex: "#38BDF8"),
+        .init(icon: "target", iconColor: AthlyTheme.Color.primaryInk,
               title: String(localized: "Objetivo pessoal"),
               subtitle: String(localized: "Definido por mim mesmo"),
-              value: "personal", iconBg: Color(hex: "#0EA5E9").opacity(0.12)),
-        .init(icon: "chart.line.uptrend.xyaxis", iconColor: Color(hex: "#34D399"),
+              value: "personal", iconBg: AthlyTheme.Color.primarySoft),
+        .init(icon: "chart.line.uptrend.xyaxis", iconColor: AthlyTheme.Color.success,
               title: String(localized: "Melhorar fitness e endurance"),
               subtitle: String(localized: "Evoluir sem meta específica"),
-              value: "fitness",  iconBg: Color(hex: "#10B981").opacity(0.12)),
+              value: "fitness",  iconBg: AthlyTheme.Color.successSoft),
     ]
 
     var step6: some View {
@@ -634,14 +634,14 @@ private extension AssessmentView {
     }
 
     static let objectiveTypeItems: [ObjectiveTypeItem] = [
-        .init(icon: "sparkles", iconColor: Color(hex: "#A78BFA"),
+        .init(icon: "sparkles", iconColor: AthlyTheme.Color.violetText,
               title: String(localized: "Workload adaptado pela IA"),
               description: String(localized: "A IA define a carga com base na sua evolução"),
-              value: "workload", iconBg: Color(hex: "#7C3AED").opacity(0.16)),
-        .init(icon: "stopwatch", iconColor: Color(hex: "#FBBF24"),
+              value: "workload", iconBg: AthlyTheme.Color.violetSoft),
+        .init(icon: "stopwatch", iconColor: AthlyTheme.Color.warn,
               title: String(localized: "Tempo alvo"),
               description: String(localized: "Defina um tempo e a IA cria um plano para você bater"),
-              value: "target_time", iconBg: Color(hex: "#F59E0B").opacity(0.14)),
+              value: "target_time", iconBg: AthlyTheme.Color.warnSoft),
     ]
 
     var stepTipo: some View {
@@ -1029,5 +1029,25 @@ private struct CustomGoalEditor: View {
             let response = try await APIClient.shared.interpretGoal(text)
             draft = response.goal; warnings = response.warnings; interpretedText = text; interpreted = true
         } catch { errorMessage = error.localizedDescription }
+    }
+}
+
+/// Medidor de 6 barras crescentes: mostra a ordem dos níveis sem gastar uma cor por nível.
+private struct LevelMeter: View {
+    let rank: Int
+    let isSelected: Bool
+
+    var body: some View {
+        HStack(alignment: .bottom, spacing: 2) {
+            ForEach(1...6, id: \.self) { step in
+                Capsule()
+                    .fill(step <= rank
+                          ? (isSelected ? AthlyTheme.Color.primary : AthlyTheme.Color.text2)
+                          : AthlyTheme.Color.card2)
+                    .frame(width: 3, height: CGFloat(4 + step * 2))
+            }
+        }
+        .frame(width: 28, height: 16, alignment: .bottom)
+        .accessibilityHidden(true)
     }
 }
