@@ -1,3 +1,10 @@
+## [1.22.9](https://github.com/AthlyProject/athly-project/compare/v1.22.8...v1.22.9) (2026-12-14)
+
+
+### Bug Fixes
+
+* Start screen ([fb2350b](https://github.com/AthlyProject/athly-project/commit/fb2350ba24f2651a7ed8fdfae5e45d17611fb46f))
+
 ## [1.22.8](https://github.com/AthlyProject/athly-project/compare/v1.22.7...v1.22.8) (2026-12-14)
 
 
