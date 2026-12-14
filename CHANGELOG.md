@@ -1,3 +1,10 @@
+## [1.22.12](https://github.com/AthlyProject/athly-project/compare/v1.22.11...v1.22.12) (2026-12-14)
+
+
+### Bug Fixes
+
+* horizontally dragging ([6ee12c7](https://github.com/AthlyProject/athly-project/commit/6ee12c7ba71046b3e33febd4b6def3bce87471e9))
+
 ## [1.22.11](https://github.com/AthlyProject/athly-project/compare/v1.22.10...v1.22.11) (2026-12-14)
 
 
