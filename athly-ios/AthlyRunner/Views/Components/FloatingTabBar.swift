@@ -64,6 +64,7 @@ struct FloatingTabBar: View {
                     .animation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dFast), value: isActive)
                 }
                 .accessibilityAddTraits(isActive ? .isSelected : [])
+                .accessibilityIdentifier("tab.\(tab)")
             }
         }
         .padding(7)

@@ -5,6 +5,7 @@
    <BuildAction
       parallelizeBuildables = "YES"
       buildImplicitDependencies = "YES"
+      buildArchitectures = "Automatic"
       runPostActionsOnFailure = "NO">
       <BuildActionEntries>
          <BuildActionEntry
@@ -35,6 +36,20 @@
                ReferencedContainer = "container:AthlyRunner.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "43BAD31E39FFE25090618921"
+               BuildableName = "AthlyRunnerUITests.xctest"
+               BlueprintName = "AthlyRunnerUITests"
+               ReferencedContainer = "container:AthlyRunner.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -61,6 +76,17 @@
                BlueprintIdentifier = "F92BA06724E8DB6D602E67D8"
                BuildableName = "AthlyRunnerTests.xctest"
                BlueprintName = "AthlyRunnerTests"
+               ReferencedContainer = "container:AthlyRunner.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "43BAD31E39FFE25090618921"
+               BuildableName = "AthlyRunnerUITests.xctest"
+               BlueprintName = "AthlyRunnerUITests"
                ReferencedContainer = "container:AthlyRunner.xcodeproj">
             </BuildableReference>
          </TestableReference>

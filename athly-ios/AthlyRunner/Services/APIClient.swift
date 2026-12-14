@@ -9,10 +9,18 @@ extension Notification.Name {
     static let athlyAuthChanged = Notification.Name("athlyAuthChanged")
     /// Emitida pelo AppDelegate quando um push de geração concluída chega ou é aberto.
     static let athlyPlanGenerationPush = Notification.Name("athlyPlanGenerationPush")
+    /// Emitida pelo `APIClient` num 403 `BILLING_SUBSCRIPTION_REQUIRED`. O `EntitlementManager`
+    /// re-checa o entitlement e, se o usuário perdeu o acesso, o `RootView` mostra o paywall.
+    static let athlySubscriptionRequired = Notification.Name("athlySubscriptionRequired")
 }
 
 actor APIClient {
-    static let shared = APIClient()
+    static let shared: APIClient = {
+        #if DEBUG
+        if let harnessed = UITestHarness.makeAPIClient() { return harnessed }
+        #endif
+        return APIClient()
+    }()
 
     private var baseURL: String = {
         #if DEBUG
@@ -678,6 +686,12 @@ actor APIClient {
             if Self.backendCode(from: data) == BackendErrorCode.legalConsentRequired {
                 throw APIError.legalConsentRequired
             }
+            if httpResponse.statusCode == 403,
+               Self.backendCode(from: data) == BackendErrorCode.billingSubscriptionRequired {
+                // Trial acabou/assinatura expirou no meio da sessão: o EntitlementManager re-checa
+                // e o RootView troca o app pelo paywall.
+                NotificationCenter.default.post(name: .athlySubscriptionRequired, object: nil)
+            }
             let message = Self.backendMessage(from: data)
                 ?? String(data: data, encoding: .utf8)
                 ?? String(localized: "Unknown error")
@@ -701,6 +715,12 @@ actor APIClient {
         default:
             if Self.backendCode(from: data) == BackendErrorCode.legalConsentRequired {
                 throw APIError.legalConsentRequired
+            }
+            if httpResponse.statusCode == 403,
+               Self.backendCode(from: data) == BackendErrorCode.billingSubscriptionRequired {
+                // Trial acabou/assinatura expirou no meio da sessão: o EntitlementManager re-checa
+                // e o RootView troca o app pelo paywall.
+                NotificationCenter.default.post(name: .athlySubscriptionRequired, object: nil)
             }
             let message = Self.backendMessage(from: data)
                 ?? String(data: data, encoding: .utf8)
@@ -833,7 +853,9 @@ struct AssessmentSubmissionRequest: Encodable, Sendable {
     var termsAccepted: Bool = true
 }
 
-struct EntitlementResponse: Decodable, Sendable {
+struct EntitlementResponse: Codable, Equatable, Sendable {
+    /// Kill switch do servidor (PAYWALL_ENABLED). Backend antigo sem o campo → nil.
+    var paywallEnabled: Bool? = nil
     let entitled: Bool
     let isAdmin: Bool
     let isFounderEligible: Bool?

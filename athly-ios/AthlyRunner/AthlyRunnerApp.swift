@@ -58,9 +58,17 @@ struct AthlyRunnerApp: App {
     @StateObject private var locationManager = LocationManager()
     @StateObject private var planViewModel = TrainingPlanViewModel()
     @StateObject private var runStore = RunStore()
-    @StateObject private var entitlementManager = EntitlementManager()
+    @StateObject private var entitlementManager: EntitlementManager = {
+        #if DEBUG
+        if let harnessed = UITestHarness.makeEntitlementManager() { return harnessed }
+        #endif
+        return EntitlementManager()
+    }()
 
     init() {
+        #if DEBUG
+        UITestHarness.prepare()
+        #endif
         OTelClient.start()
         configureRevenueCat()
         configureGoogleSignIn()
@@ -81,6 +89,8 @@ struct AthlyRunnerApp: App {
     private func configureRevenueCat() {
         #if DEBUG
         Purchases.logLevel = .debug
+        // Testes de UI usam o PurchaseManager roteirizado: nada de SDK/App Store.
+        if UITestHarness.isActive { return }
         #endif
         guard let key = Bundle.main.object(forInfoDictionaryKey: "REVENUECAT_API_KEY") as? String,
               !key.isEmpty else { return }

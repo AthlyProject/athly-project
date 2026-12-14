@@ -1,0 +1,114 @@
+{
+  "identifier": "6F1E2D3C",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "",
+    "_developerTeamID": "8C9GB8F87Q",
+    "_failTransactionsEnabled": false,
+    "_locale": "pt_BR",
+    "_storefront": "BRA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "A7E1B0C2",
+      "localizations": [],
+      "name": "Athly Basic",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "199.90",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "C7388662-7DEC-516B-A5F3-F3240553B597",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Athly Basic anual",
+              "displayName": "Athly Basic anual",
+              "locale": "pt_BR"
+            }
+          ],
+          "productID": "com.athly.runner.basic.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Athly Basic anual",
+          "subscriptionGroupID": "A7E1B0C2",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "149.90",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "8E726A53-8645-5EBE-9038-177C6D17C5C8",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Athly Founder anual",
+              "displayName": "Athly Founder anual",
+              "locale": "pt_BR"
+            }
+          ],
+          "productID": "com.athly.runner.founder.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Athly Founder anual",
+          "subscriptionGroupID": "A7E1B0C2",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "29.90",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "D75EEBF9-9BF1-5BF9-B9DF-B8D7D4AFEBF9",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Athly Basic mensal",
+              "displayName": "Athly Basic mensal",
+              "locale": "pt_BR"
+            }
+          ],
+          "productID": "com.athly.runner.basic.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Athly Basic mensal",
+          "subscriptionGroupID": "A7E1B0C2",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "24.90",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "10E175C1-A6AF-5DE3-84E9-5365507298C5",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Athly Founder mensal",
+              "displayName": "Athly Founder mensal",
+              "locale": "pt_BR"
+            }
+          ],
+          "productID": "com.athly.runner.founder.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Athly Founder mensal",
+          "subscriptionGroupID": "A7E1B0C2",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

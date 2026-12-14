@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RootView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
+    @EnvironmentObject var entitlementManager: EntitlementManager
     @State private var showLaunchSplash = true
     @State private var animateLaunchSplash = false
     @State private var hasMetMinimumSplashTime = false
@@ -25,11 +26,18 @@ struct RootView: View {
                         // Contas sociais nascem sem data de nascimento/peso/altura: completa o
                         // perfil antes de entrar no app.
                         ProfileCompletionView()
+                    } else if entitlementManager.isBlocked {
+                        // Trial acabou e não há assinatura: o app inteiro fica atrás do paywall.
+                        // Só restaurar, sair e excluir a conta continuam acessíveis.
+                        AthlyPaywallView(mode: .blocking)
+                            .transition(.opacity)
                     } else {
                         MainTabView()
                     }
                 } else {
                     AuthWelcomeView()
+                        .accessibilityElement(children: .contain)
+                        .accessibilityIdentifier("authWelcome")
                 }
             }
             .opacity(showLaunchSplash ? 0 : 1)
@@ -44,6 +52,7 @@ struct RootView: View {
         .animation(.easeInOut(duration: 0.35), value: authViewModel.isAuthenticated)
         .animation(.easeInOut(duration: 0.35), value: authViewModel.needsProfileCompletion)
         .animation(.easeInOut(duration: 0.35), value: authViewModel.needsLegalConsent)
+        .animation(.easeInOut(duration: 0.35), value: entitlementManager.isBlocked)
         .animation(.easeInOut(duration: 0.3), value: showLaunchSplash)
         .task {
             guard showLaunchSplash else { return }

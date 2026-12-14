@@ -180,12 +180,31 @@ targets:
       - package: FITSwiftSDK
         product: FITSwiftSDK
 
+  # E2E do paywall: lança o app com `-uiTest` (ver AthlyRunner/Services/UITestHarness.swift),
+  # que troca a rede e o RevenueCat por dublês roteirizados. Só funciona em build Debug.
+  AthlyRunnerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "16.1"
+    sources:
+      - path: AthlyRunnerUITests
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.athly.runner.uitests
+        TEST_TARGET_NAME: AthlyRunner
+    dependencies:
+      - target: AthlyRunner
+
 schemes:
   AthlyRunner:
     build:
       targets:
         AthlyRunner: all
         AthlyRunnerTests: [test]
+        AthlyRunnerUITests: [test]
     test:
       targets:
         - AthlyRunnerTests
+        - AthlyRunnerUITests

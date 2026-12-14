@@ -13,6 +13,7 @@ struct SettingsView: View {
     @State private var profile: UserProfile?
     @State private var remindersEnabled = true
     @State private var showCustomerCenter = false
+    @State private var showPaywall = false
     @State private var showLogoutConfirmation = false
     /// Relógios Garmin pareados; nil enquanto carrega (ou sem rede).
     @State private var garminDevices: [ConnectIqDevice]?
@@ -87,6 +88,11 @@ struct SettingsView: View {
         .sheet(isPresented: $showCustomerCenter) {
             CustomerCenterView()
         }
+        .sheet(isPresented: $showPaywall) {
+            AthlyPaywallView(mode: .dismissible)
+                .environmentObject(entitlementManager)
+                .environmentObject(authViewModel)
+        }
         .confirmationDialog("Sair da conta", isPresented: $showLogoutConfirmation, titleVisibility: .hidden) {
             Button("Sair da conta", role: .destructive) {
                 Task { await authViewModel.logout() }
@@ -145,6 +151,16 @@ struct SettingsView: View {
                 .font(AthlyTheme.Typography.body(13))
                 .foregroundStyle(AthlyTheme.Color.text2)
                 .fixedSize(horizontal: false, vertical: true)
+
+            if entitlementManager.paywallEnabled && !entitlementManager.isAdmin
+                && (entitlementManager.trialDaysRemaining != nil || !entitlementManager.isEntitled) {
+                Button("Ver planos") {
+                    showPaywall = true
+                }
+                .buttonStyle(AthlyPrimaryButtonStyle())
+                .padding(.top, AthlyTheme.Space.s1)
+                .accessibilityIdentifier("settings.subscribe")
+            }
 
             Button("Gerenciar assinatura") {
                 showCustomerCenter = true

@@ -12,6 +12,7 @@ struct PlanView: View {
 
     @State private var visibleWeekStart: Date = PlanView.weekStart(for: Date())
     @State private var showAssessment = false
+    @State private var showPaywall = false
     @State private var workoutToComplete: WorkoutModel?
     /// Treino concluído aguardando confirmação para ter a corrida desvinculada (menu de contexto).
     @State private var workoutToUnlink: WorkoutModel?
@@ -98,6 +99,11 @@ struct PlanView: View {
                     // automaticamente (com dados do Apple Health) sem exigir toque manual.
                     Task { await planVM.generateNextWeekWithHealth() }
                 }
+            }
+            .sheet(isPresented: $showPaywall) {
+                AthlyPaywallView(mode: .dismissible)
+                    .environmentObject(entitlementManager)
+                    .environmentObject(authVM)
             }
             .sheet(item: $workoutToComplete) { workout in
                 WorkoutCompletionSheet(
@@ -620,8 +626,19 @@ struct PlanView: View {
                 .font(AthlyTheme.Typography.medium(14))
                 .foregroundStyle(AthlyTheme.Color.text2)
             Spacer(minLength: 0)
+            Button {
+                showPaywall = true
+            } label: {
+                Text("Assinar")
+                    .font(AthlyTheme.Typography.semibold(14))
+                    .foregroundStyle(AthlyTheme.Color.primaryInk)
+                    .frame(minHeight: 44)
+                    .padding(.horizontal, AthlyTheme.Space.s1)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("trialBanner.subscribe")
         }
-        .padding(.vertical, AthlyTheme.Space.s3)
+        .padding(.vertical, AthlyTheme.Space.s1)
         .padding(.horizontal, AthlyTheme.Space.s3)
         .background(AthlyTheme.Color.surface)
         .overlay(
@@ -629,7 +646,8 @@ struct PlanView: View {
                 .stroke(AthlyTheme.Color.borderMid, lineWidth: 1)
         )
         .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("trialBanner")
     }
 
     // MARK: - Helpers

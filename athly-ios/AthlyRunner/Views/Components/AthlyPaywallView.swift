@@ -1,354 +1,589 @@
 import SwiftUI
-import RevenueCat
 
+/// Paywall do Athly. A proposta é a própria semana do corredor: os treinos que o plano já montou
+/// aparecem trancados, e a doca fixa embaixo oferece os planos.
+///
+/// - `.blocking`: trial acabou e não há assinatura. Ocupa o app inteiro (ver `RootView`), sem
+///   fechar; restaurar, sair e excluir a conta continuam acessíveis (App Store 5.1.1(v)).
+/// - `.dismissible`: aberto pelo usuário (banner do trial, Ajustes), com botão de fechar.
 struct AthlyPaywallView: View {
-    let founderEligible: Bool
-    let onPurchaseCompleted: (CustomerInfo) -> Void
-    let onRestoreCompleted: (CustomerInfo) -> Void
+    enum Mode { case blocking, dismissible }
 
-    @State private var offering: Offering?
-    @State private var selectedPackage: Package?
-    @State private var didFinishLoading = false
+    let mode: Mode
+
+    @EnvironmentObject private var entitlementManager: EntitlementManager
+    @EnvironmentObject private var authViewModel: AuthViewModel
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private enum PlansState: Equatable {
+        case loading
+        case loaded([PaywallPlan])
+        case unavailable
+    }
+
+    @State private var plansState: PlansState = .loading
+    @State private var selectedPlanId: String?
+    @State private var upcoming: [WorkoutModel] = []
+    @State private var previewLoaded = false
     @State private var isPurchasing = false
     @State private var isRestoring = false
     @State private var errorMessage: String?
+    @State private var infoMessage: String?
+    @State private var confirmDelete = false
+    @State private var isDeleting = false
 
-    @Environment(\.dismiss) private var dismiss
+    private static let termsURL = URL(string: "https://athlyproject.app/terms")!
+    private static let privacyURL = URL(string: "https://athlyproject.app/privacy")!
 
     var body: some View {
-        NavigationStack {
-            ZStack {
-                AthlyTheme.Color.bg
-                    .ignoresSafeArea()
-
-                if didFinishLoading {
-                    if let offering, !orderedPackages(from: offering).isEmpty {
-                        paywallContent(for: offering)
-                    } else {
-                        unavailableState
-                    }
-                } else {
-                    ProgressView()
-                        .tint(AthlyTheme.Color.primary)
-                }
-            }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(AthlyTheme.Color.text2)
-                            .frame(width: 34, height: 34)
-                            .background(AthlyTheme.Color.card)
-                            .clipShape(Circle())
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .task(id: founderEligible) {
-                await loadOffering()
-            }
-        }
-    }
-
-    private func paywallContent(for offering: Offering) -> some View {
-        let packages = orderedPackages(from: offering)
-
-        return ScrollView {
-            VStack(spacing: 20) {
-                hero
-
-                VStack(spacing: 10) {
-                    ForEach(packages, id: \.identifier) { package in
-                        packageButton(package)
-                    }
-                }
-
-                if let errorMessage {
-                    Text(errorMessage)
-                        .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.dangerInk)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity)
-                        .padding(12)
-                        .background(AthlyTheme.Color.danger.opacity(0.10))
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                }
-
-                Button {
-                    Task { await purchaseSelectedPackage() }
-                } label: {
-                    HStack(spacing: 8) {
-                        if isPurchasing {
-                            ProgressView()
-                                .tint(.white)
-                                .scaleEffect(0.85)
-                        } else {
-                            Image(systemName: "checkmark.seal.fill")
+        Group {
+            switch mode {
+            case .blocking:
+                content
+            case .dismissible:
+                NavigationStack {
+                    content
+                        .toolbar {
+                            ToolbarItem(placement: .topBarTrailing) { closeButton }
                         }
-                        Text(isPurchasing ? String(localized: "Confirmando...") : ctaTitle)
-                    }
+                        .toolbarBackground(AthlyTheme.Color.bg, for: .navigationBar)
                 }
-                .buttonStyle(AthlyGradientButtonStyle())
-                .disabled(selectedPackage == nil || isPurchasing || isRestoring)
-
-                Button {
-                    Task { await restorePurchases() }
-                } label: {
-                    HStack(spacing: 8) {
-                        if isRestoring {
-                            ProgressView()
-                                .tint(AthlyTheme.Color.primary)
-                                .scaleEffect(0.85)
-                        } else {
-                            Image(systemName: "arrow.clockwise")
-                        }
-                        Text(isRestoring ? String(localized: "Restaurando...") : String(localized: "Restaurar compra"))
-                    }
-                    .font(AthlyTheme.Typography.semibold(14))
-                    .foregroundStyle(AthlyTheme.Color.text2)
-                }
-                .buttonStyle(.plain)
-                .disabled(isPurchasing || isRestoring)
-
-                legalText
-            }
-            .padding(.horizontal, AthlyTheme.Space.s4)
-            .padding(.top, 20)
-            .padding(.bottom, 28)
-        }
-        .scrollContentBackground(.hidden)
-    }
-
-    private var hero: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(spacing: 12) {
-                Image("AthlyLogo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 54, height: 54)
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(founderEligible ? String(localized: "Athly Founder") : String(localized: "Athly Basic"))
-                        .font(AthlyTheme.Typography.heading(26))
-                        .foregroundStyle(AthlyTheme.Color.text1)
-                    Text("Planos inteligentes para evoluir sem improviso.")
-                        .font(AthlyTheme.Typography.body(14))
-                        .foregroundStyle(AthlyTheme.Color.text2)
-                }
-            }
-
-            VStack(spacing: 12) {
-                featureRow(icon: "sparkles", text: "Semanas de treino geradas com base no seu histórico.")
-                featureRow(icon: "heart.text.square", text: "Carga ajustada ao que você realmente correu.")
-                featureRow(icon: "chart.line.uptrend.xyaxis", text: "Análise objetiva de evolução e aderência.")
             }
         }
-        .padding(18)
-        .athlyInsightCard()
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(mode == .blocking ? "paywall.blocking" : "paywall.dismissible")
+        .task { await loadPreview() }
+        .task(id: entitlementManager.isFounderEligible) { await loadPlans() }
+        .onChange(of: entitlementManager.isBlocked) { blocked in
+            if !blocked, mode == .dismissible { dismiss() }
+        }
+        .confirmationDialog(
+            String(localized: "Excluir sua conta?"),
+            isPresented: $confirmDelete,
+            titleVisibility: .visible
+        ) {
+            Button(String(localized: "Excluir conta e dados"), role: .destructive) {
+                Task { await deleteAccount() }
+            }
+            .accessibilityIdentifier("paywall.deleteAccount.confirm")
+            Button(String(localized: "Cancelar"), role: .cancel) {}
+        } message: {
+            Text("Seus treinos, planos e histórico serão apagados de forma permanente. Uma assinatura ativa continua na App Store até você cancelar lá.")
+        }
     }
 
-    private func featureRow(icon: String, text: LocalizedStringKey) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Image(systemName: icon)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(AthlyTheme.Color.primary)
-                .frame(width: 22)
-            Text(text)
-                .font(AthlyTheme.Typography.body(14))
+    private var content: some View {
+        ZStack {
+            AthlyTheme.Color.bg.ignoresSafeArea()
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: AthlyTheme.Space.s5) {
+                    header
+                    if previewLoaded {
+                        if upcoming.isEmpty { capabilities } else { lockedWeek }
+                    }
+                    if mode == .blocking { accountActions }
+                }
+                .padding(.horizontal, AthlyTheme.Space.s4)
+                .padding(.top, mode == .blocking ? AthlyTheme.Space.s6 : AthlyTheme.Space.s3)
+                .padding(.bottom, AthlyTheme.Space.s5)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .scrollContentBackground(.hidden)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) { dock }
+    }
+
+    // MARK: - Header
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: AthlyTheme.Space.s3) {
+            Text(upcoming.isEmpty
+                 ? String(localized: "Seu plano continua daqui")
+                 : String(localized: "Sua próxima semana já está pronta"))
+                .font(AthlyTheme.Typography.heading(28))
+                .foregroundStyle(AthlyTheme.Color.text1)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("paywall.title")
+
+            Text(upcoming.isEmpty
+                 ? String(localized: "Assine para receber uma semana nova toda segunda, ajustada às corridas que você fez.")
+                 : String(localized: "O Athly montou estes treinos a partir das suas corridas. Assine para liberar esta semana e as próximas, refeitas toda segunda."))
+                .font(AthlyTheme.Typography.body(15))
                 .foregroundStyle(AthlyTheme.Color.text2)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if entitlementManager.isFounderEligible {
+                Text("Preço Founder: você entrou na lista de espera.")
+                    .font(AthlyTheme.Typography.semibold(13))
+                    .foregroundStyle(AthlyTheme.Color.violetText)
+                    .accessibilityIdentifier("paywall.founder")
+            }
+
+            if mode == .dismissible, let days = entitlementManager.trialDaysRemaining {
+                Text(days == 1
+                     ? String(localized: "Seu teste grátis termina amanhã.")
+                     : String(localized: "Seu teste grátis termina em \(days) dias."))
+                    .font(AthlyTheme.Typography.body(13))
+                    .foregroundStyle(AthlyTheme.Color.text3)
+            }
+        }
+    }
+
+    // MARK: - Proof: the runner's own week
+
+    private var lockedWeek: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(upcoming.enumerated()), id: \.element.id) { index, workout in
+                if index > 0 {
+                    Rectangle().fill(AthlyTheme.Color.border).frame(height: 1)
+                }
+                workoutRow(workout, index: index)
+            }
+        }
+        .background(AthlyTheme.Color.surface)
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
+                .stroke(AthlyTheme.Color.border, lineWidth: 1)
+        )
+    }
+
+    private func workoutRow(_ workout: WorkoutModel, index: Int) -> some View {
+        let date = workout.parsedDate
+        return HStack(alignment: .center, spacing: AthlyTheme.Space.s3) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(date.formatted(.dateTime.weekday(.abbreviated)).replacingOccurrences(of: ".", with: "").uppercased())
+                    .font(AthlyTheme.Typography.mono(12))
+                    .foregroundStyle(AthlyTheme.Color.text2)
+                Text(date.formatted(.dateTime.day(.twoDigits).month(.twoDigits)))
+                    .font(AthlyTheme.Typography.mono(11))
+                    .foregroundStyle(AthlyTheme.Color.text3)
+            }
+            .frame(width: 48, alignment: .leading)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(workout.title)
+                    .font(AthlyTheme.Typography.semibold(16))
+                    .foregroundStyle(AthlyTheme.Color.text1)
+                    .lineLimit(1)
+                if let description = workout.description, !description.isEmpty {
+                    Text(description)
+                        .font(AthlyTheme.Typography.body(13))
+                        .foregroundStyle(AthlyTheme.Color.text3)
+                        .lineLimit(1)
+                }
+            }
+
+            Spacer(minLength: AthlyTheme.Space.s2)
+
+            Image(systemName: "lock.fill")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(AthlyTheme.Color.text3)
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, AthlyTheme.Space.s4)
+        .padding(.vertical, AthlyTheme.Space.s3)
+        .frame(minHeight: 60)
+        .modifier(RowEntrance(index: index, reduceMotion: reduceMotion))
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(Text("Bloqueado até assinar"))
+        .accessibilityIdentifier("paywall.preview.workout")
+    }
+
+    /// Sem plano no cache (conta nova, cache limpo): o mesmo layout, com o que o plano faz.
+    private var capabilities: some View {
+        VStack(spacing: 0) {
+            capabilityRow("calendar", String(localized: "Uma semana nova toda segunda"))
+            Rectangle().fill(AthlyTheme.Color.border).frame(height: 1)
+            capabilityRow("heart.text.square", String(localized: "Carga ajustada às corridas do Apple Health"))
+            Rectangle().fill(AthlyTheme.Color.border).frame(height: 1)
+            capabilityRow("chart.line.uptrend.xyaxis", String(localized: "Evolução e aderência semana a semana"))
+        }
+        .background(AthlyTheme.Color.surface)
+        .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: AthlyTheme.Radius.lg, style: .continuous)
+                .stroke(AthlyTheme.Color.border, lineWidth: 1)
+        )
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("paywall.capabilities")
+    }
+
+    private func capabilityRow(_ icon: String, _ text: String) -> some View {
+        HStack(spacing: AthlyTheme.Space.s3) {
+            Image(systemName: icon)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(AthlyTheme.Color.text2)
+                .frame(width: 24)
+                .accessibilityHidden(true)
+            Text(text)
+                .font(AthlyTheme.Typography.medium(15))
+                .foregroundStyle(AthlyTheme.Color.text1)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
+        .padding(.horizontal, AthlyTheme.Space.s4)
+        .padding(.vertical, AthlyTheme.Space.s3)
+        .frame(minHeight: 52)
     }
 
-    private func packageButton(_ package: Package) -> some View {
-        let selected = package.identifier == selectedPackage?.identifier
+    // MARK: - Account (blocking only)
 
+    private var accountActions: some View {
+        HStack(spacing: AthlyTheme.Space.s5) {
+            Button {
+                Task { await authViewModel.logout() }
+            } label: {
+                Text("Sair da conta")
+                    .font(AthlyTheme.Typography.semibold(14))
+                    .foregroundStyle(AthlyTheme.Color.text2)
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("paywall.signOut")
+
+            Button {
+                confirmDelete = true
+            } label: {
+                HStack(spacing: AthlyTheme.Space.s2) {
+                    if isDeleting { ProgressView().tint(AthlyTheme.Color.dangerInk).scaleEffect(0.8) }
+                    Text("Excluir conta")
+                }
+                .font(AthlyTheme.Typography.semibold(14))
+                .foregroundStyle(AthlyTheme.Color.dangerInk)
+                .frame(minHeight: 44)
+            }
+            .disabled(isDeleting)
+            .accessibilityIdentifier("paywall.deleteAccount")
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
+        .padding(.top, AthlyTheme.Space.s2)
+    }
+
+    // MARK: - Dock
+
+    private var dock: some View {
+        VStack(spacing: AthlyTheme.Space.s3) {
+            switch plansState {
+            case .loading:
+                ProgressView()
+                    .tint(AthlyTheme.Color.text2)
+                    .frame(maxWidth: .infinity, minHeight: 136)
+                    .accessibilityIdentifier("paywall.loading")
+            case .unavailable:
+                unavailable
+            case .loaded(let plans):
+                VStack(spacing: AthlyTheme.Space.s2) {
+                    ForEach(plans) { planRow($0) }
+                }
+                cta(plans)
+            }
+
+            messages
+
+            footerLinks
+        }
+        .padding(.horizontal, AthlyTheme.Space.s4)
+        .padding(.top, AthlyTheme.Space.s4)
+        .padding(.bottom, AthlyTheme.Space.s2)
+        .background(
+            AthlyTheme.Color.surface
+                .overlay(alignment: .top) {
+                    Rectangle().fill(AthlyTheme.Color.borderMid).frame(height: 1)
+                }
+                .ignoresSafeArea(edges: .bottom)
+        )
+    }
+
+    private func planRow(_ plan: PaywallPlan) -> some View {
+        let selected = plan.id == selectedPlanId
         return Button {
-            withAnimation(.easeOut(duration: 0.18)) {
-                selectedPackage = package
+            withAnimation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dFast)) {
+                selectedPlanId = plan.id
                 errorMessage = nil
+                infoMessage = nil
             }
         } label: {
-            HStack(spacing: 14) {
+            HStack(spacing: AthlyTheme.Space.s3) {
                 ZStack {
                     Circle()
                         .stroke(selected ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: 2)
-                        .frame(width: 22, height: 22)
+                        .frame(width: 20, height: 20)
                     if selected {
-                        Circle()
-                            .fill(AthlyTheme.Color.primary)
-                            .frame(width: 12, height: 12)
+                        Circle().fill(AthlyTheme.Color.primary).frame(width: 10, height: 10)
                     }
                 }
+                .accessibilityHidden(true)
 
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 8) {
-                        Text(packageTitle(package))
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: AthlyTheme.Space.s2) {
+                        Text(title(for: plan))
                             .font(AthlyTheme.Typography.semibold(16))
                             .foregroundStyle(AthlyTheme.Color.text1)
-                        if package.packageType == .annual {
-                            Text("Melhor valor")
-                                .font(AthlyTheme.Typography.semibold(11))
-                                .foregroundStyle(AthlyTheme.Color.bg)
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 3)
-                                .background(AthlyTheme.Color.primary)
+                        if let savings = plan.savingsPercent {
+                            Text("−\(savings)%")
+                                .font(AthlyTheme.Typography.mono(11))
+                                .foregroundStyle(AthlyTheme.Color.success)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(AthlyTheme.Color.successSoft)
                                 .clipShape(Capsule())
+                                .accessibilityLabel(Text("Economia de \(savings)%"))
                         }
                     }
-                    Text(packageSubtitle(package))
-                        .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.text3)
+                    if let monthly = plan.monthlyEquivalentText {
+                        Text("≈ \(monthly)/mês")
+                            .font(AthlyTheme.Typography.mono(12))
+                            .foregroundStyle(AthlyTheme.Color.text3)
+                    } else if plan.period == .monthly {
+                        Text("Cancele quando quiser")
+                            .font(AthlyTheme.Typography.body(12))
+                            .foregroundStyle(AthlyTheme.Color.text3)
+                    }
                 }
 
-                Spacer(minLength: 8)
+                Spacer(minLength: AthlyTheme.Space.s2)
 
-                Text(package.localizedPriceString)
-                    .font(AthlyTheme.Typography.semibold(17))
-                    .foregroundStyle(AthlyTheme.Color.text1)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(plan.priceText)
+                        .font(AthlyTheme.Typography.mono(17).weight(.semibold))
+                        .foregroundStyle(AthlyTheme.Color.text1)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Text(periodSuffix(for: plan))
+                        .font(AthlyTheme.Typography.mono(11))
+                        .foregroundStyle(AthlyTheme.Color.text3)
+                }
             }
-            .padding(16)
-            .background(selected ? AthlyTheme.Color.primary.opacity(0.12) : AthlyTheme.Color.card)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .padding(.horizontal, AthlyTheme.Space.s4)
+            .padding(.vertical, AthlyTheme.Space.s3)
+            .frame(minHeight: 64)
+            .background(selected ? AthlyTheme.Color.primarySoft : AthlyTheme.Color.card)
+            .clipShape(RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(selected ? AthlyTheme.Color.primary : AthlyTheme.Color.borderMid, lineWidth: selected ? 1.5 : 1)
+                RoundedRectangle(cornerRadius: AthlyTheme.Radius.md, style: .continuous)
+                    .stroke(selected ? AthlyTheme.Color.primary : AthlyTheme.Color.border, lineWidth: selected ? 1.5 : 1)
             )
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .disabled(isPurchasing || isRestoring)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier(plan.period == .annual ? "paywall.plan.annual" : plan.period == .monthly ? "paywall.plan.monthly" : "paywall.plan.\(plan.id)")
     }
 
-    private var legalText: some View {
-        VStack(spacing: 8) {
-            Text("A assinatura e cobrada pela Apple e renova automaticamente ate ser cancelada. Voce pode cancelar nas configuracoes da App Store.")
+    @ViewBuilder
+    private var messages: some View {
+        if let errorMessage {
+            Text(errorMessage)
+                .font(AthlyTheme.Typography.body(13))
+                .foregroundStyle(AthlyTheme.Color.dangerInk)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("paywall.error")
+        } else if let infoMessage {
+            Text(infoMessage)
+                .font(AthlyTheme.Typography.body(13))
+                .foregroundStyle(AthlyTheme.Color.text2)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("paywall.message")
+        }
+    }
+
+    private func cta(_ plans: [PaywallPlan]) -> some View {
+        Button {
+            guard let plan = plans.first(where: { $0.id == selectedPlanId }) else { return }
+            Task { await purchase(plan) }
+        } label: {
+            HStack(spacing: AthlyTheme.Space.s2) {
+                if isPurchasing {
+                    ProgressView().tint(AthlyTheme.Color.onGrad).scaleEffect(0.85)
+                    Text("Confirmando…")
+                } else {
+                    Text(upcoming.isEmpty ? String(localized: "Assinar") : String(localized: "Desbloquear plano"))
+                }
+            }
+        }
+        .buttonStyle(AthlyPrimaryButtonStyle())
+        .disabled(selectedPlanId == nil || isPurchasing || isRestoring)
+        .accessibilityIdentifier("paywall.cta")
+    }
+
+    private var unavailable: some View {
+        VStack(spacing: AthlyTheme.Space.s3) {
+            Text("Não foi possível carregar os planos agora.")
+                .font(AthlyTheme.Typography.medium(15))
+                .foregroundStyle(AthlyTheme.Color.text1)
+                .multilineTextAlignment(.center)
+            Text("Confira sua conexão e tente de novo.")
+                .font(AthlyTheme.Typography.body(13))
+                .foregroundStyle(AthlyTheme.Color.text2)
+            Button(String(localized: "Tentar novamente")) {
+                Task { await loadPlans() }
+            }
+            .buttonStyle(AthlySecondaryButtonStyle())
+            .accessibilityIdentifier("paywall.retry")
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, AthlyTheme.Space.s2)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("paywall.unavailable")
+    }
+
+    private var footerLinks: some View {
+        VStack(spacing: AthlyTheme.Space.s1) {
+            HStack(spacing: AthlyTheme.Space.s4) {
+                Button {
+                    Task { await restore() }
+                } label: {
+                    HStack(spacing: 6) {
+                        if isRestoring { ProgressView().tint(AthlyTheme.Color.text2).scaleEffect(0.7) }
+                        Text(isRestoring ? String(localized: "Restaurando…") : String(localized: "Restaurar compra"))
+                    }
+                    .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .disabled(isPurchasing || isRestoring)
+                .accessibilityIdentifier("paywall.restore")
+
+                Link(String(localized: "Termos"), destination: Self.termsURL)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("paywall.terms")
+                Link(String(localized: "Privacidade"), destination: Self.privacyURL)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("paywall.privacy")
+            }
+            .font(AthlyTheme.Typography.semibold(13))
+            .foregroundStyle(AthlyTheme.Color.text2)
+
+            Text("Cobrado pela Apple. Renova automaticamente até ser cancelado nos Ajustes da App Store.")
                 .font(AthlyTheme.Typography.body(11))
                 .foregroundStyle(AthlyTheme.Color.text3)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-
-            HStack(spacing: 16) {
-                Link("Termos", destination: URL(string: "https://athlyproject.app/terms")!)
-                Link("Privacidade", destination: URL(string: "https://athlyproject.app/privacy")!)
-            }
-            .font(AthlyTheme.Typography.semibold(12))
-            .foregroundStyle(AthlyTheme.Color.primary)
         }
     }
 
-    private var unavailableState: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "exclamationmark.triangle.fill")
-                .font(.system(size: 34))
-                .foregroundStyle(AthlyTheme.Color.warn)
-            Text("Assinaturas indisponíveis")
-                .font(AthlyTheme.Typography.heading(22))
-                .foregroundStyle(AthlyTheme.Color.text1)
-            Text("Nao foi possivel carregar os planos agora. Confira a configuracao da App Store e tente novamente.")
-                .font(AthlyTheme.Typography.body(14))
+    private var closeButton: some View {
+        Button {
+            dismiss()
+        } label: {
+            Image(systemName: "xmark")
+                .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(AthlyTheme.Color.text2)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 24)
-            Button("Tentar novamente") {
-                Task { await loadOffering() }
-            }
-            .buttonStyle(AthlyGradientButtonStyle())
-            .padding(.horizontal, AthlyTheme.Space.s4)
+                .frame(width: 44, height: 44)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("Fechar"))
+        .accessibilityIdentifier("paywall.close")
+    }
+
+    // MARK: - Copy helpers
+
+    private func title(for plan: PaywallPlan) -> String {
+        switch plan.period {
+        case .annual: return String(localized: "Anual")
+        case .monthly: return String(localized: "Mensal")
+        case .other: return plan.fallbackTitle.isEmpty ? String(localized: "Plano Athly") : plan.fallbackTitle
         }
     }
 
-    private var ctaTitle: String {
-        guard let selectedPackage else { return String(localized: "Continuar") }
-        return String(localized: "Continuar com \(packageTitle(selectedPackage).lowercased())")
-    }
-
-    private func orderedPackages(from offering: Offering) -> [Package] {
-        let preferred = [offering.annual, offering.monthly].compactMap { $0 }
-        let preferredIDs = Set(preferred.map(\.identifier))
-        return preferred + offering.availablePackages.filter { !preferredIDs.contains($0.identifier) }
-    }
-
-    private func packageTitle(_ package: Package) -> String {
-        switch package.packageType {
-        case .annual:
-            return String(localized: "Plano anual")
-        case .monthly:
-            return String(localized: "Plano mensal")
-        default:
-            return package.storeProduct.localizedTitle.isEmpty ? String(localized: "Plano Athly") : package.storeProduct.localizedTitle
+    private func periodSuffix(for plan: PaywallPlan) -> String {
+        switch plan.period {
+        case .annual: return String(localized: "por ano")
+        case .monthly: return String(localized: "por mês")
+        case .other: return ""
         }
     }
 
-    private func packageSubtitle(_ package: Package) -> String {
-        switch package.packageType {
-        case .annual:
-            return String(localized: "Acesso por 12 meses")
-        case .monthly:
-            return String(localized: "Acesso mensal flexivel")
-        default:
-            return String(localized: "Acesso Basic")
-        }
+    // MARK: - Actions
+
+    private func loadPreview() async {
+        let snapshot = await TrainingPlanCache.shared.loadFromDisk()
+        let today = Calendar.current.startOfDay(for: Date())
+        upcoming = (snapshot?.allWorkouts ?? [])
+            .filter { $0.status == .scheduled && $0.parsedDate >= today }
+            .sorted { $0.parsedDate < $1.parsedDate }
+            .prefix(4)
+            .map { $0 }
+        previewLoaded = true
     }
 
-    @MainActor
-    private func loadOffering() async {
-        didFinishLoading = false
-        offering = nil
-        selectedPackage = nil
+    private func loadPlans() async {
+        plansState = .loading
         errorMessage = nil
-
-        guard Purchases.isConfigured else {
-            didFinishLoading = true
-            errorMessage = String(localized: "RevenueCat nao esta configurado nesta build.")
-            return
+        do {
+            let plans = try await entitlementManager.loadPlans()
+            guard !plans.isEmpty else { plansState = .unavailable; return }
+            plansState = .loaded(plans)
+            selectedPlanId = (plans.first { $0.period == .annual } ?? plans.first)?.id
+        } catch {
+            plansState = .unavailable
         }
-
-        let desiredOffering = founderEligible ? "founder" : "default"
-        let offerings = try? await Purchases.shared.offerings()
-        let loadedOffering = offerings?.offering(identifier: desiredOffering) ?? offerings?.current
-        offering = loadedOffering
-        selectedPackage = loadedOffering.flatMap { orderedPackages(from: $0).first }
-        didFinishLoading = true
     }
 
-    @MainActor
-    private func purchaseSelectedPackage() async {
-        guard let selectedPackage else { return }
+    private func purchase(_ plan: PaywallPlan) async {
         isPurchasing = true
         errorMessage = nil
-
+        infoMessage = nil
+        defer { isPurchasing = false }
         do {
-            let result = try await Purchases.shared.purchase(package: selectedPackage)
-            if !result.userCancelled {
-                onPurchaseCompleted(result.customerInfo)
-                dismiss()
+            switch try await entitlementManager.purchase(plan) {
+            case .purchased:
+                if mode == .dismissible { dismiss() }
+            case .cancelled:
+                break
             }
         } catch {
-            errorMessage = String(localized: "Nao foi possivel concluir a compra. Tente novamente.")
+            errorMessage = String(localized: "Não foi possível concluir a compra. Verifique a conexão e tente de novo.")
         }
-
-        isPurchasing = false
     }
 
-    @MainActor
-    private func restorePurchases() async {
+    private func restore() async {
         isRestoring = true
         errorMessage = nil
-
+        infoMessage = nil
+        defer { isRestoring = false }
         do {
-            let info = try await Purchases.shared.restorePurchases()
-            onRestoreCompleted(info)
-            dismiss()
+            if try await entitlementManager.restore() {
+                if mode == .dismissible { dismiss() }
+            } else {
+                infoMessage = String(localized: "Nenhuma assinatura encontrada para esta conta Apple.")
+            }
         } catch {
-            errorMessage = String(localized: "Nao foi possivel restaurar a compra. Tente novamente.")
+            errorMessage = String(localized: "Não foi possível restaurar agora. Verifique a conexão e tente de novo.")
         }
+    }
 
-        isRestoring = false
+    private func deleteAccount() async {
+        isDeleting = true
+        defer { isDeleting = false }
+        if !(await authViewModel.deleteAccount()) {
+            errorMessage = authViewModel.errorMessage
+                ?? String(localized: "Não foi possível excluir a conta agora. Tente de novo.")
+        }
+    }
+}
+
+/// A única animação autoral do paywall: as linhas da semana entram em sequência, uma vez.
+private struct RowEntrance: ViewModifier {
+    let index: Int
+    let reduceMotion: Bool
+    @State private var shown = false
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(shown || reduceMotion ? 1 : 0.35)
+            .offset(y: shown || reduceMotion ? 0 : 6)
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(AthlyTheme.Motion.easeOut(AthlyTheme.Motion.dMed).delay(0.06 * Double(index))) {
+                    shown = true
+                }
+            }
     }
 }

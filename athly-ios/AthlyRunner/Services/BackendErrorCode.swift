@@ -153,6 +153,8 @@ enum BackendErrorCode {
     /// Login social que criaria uma conta nova sem aceite de Termos/Privacidade — o app pede o
     /// aceite e reenvia o login (ver `APIError.legalConsentRequired`).
     static let legalConsentRequired = "AUTH_LEGAL_CONSENT_REQUIRED"
+    /// Trial acabou e não há assinatura ativa (403 do `SubscriptionGuard`): o app mostra o paywall.
+    static let billingSubscriptionRequired = "BILLING_SUBSCRIPTION_REQUIRED"
 
     static func localizedMessage(for code: String) -> String? {
         switch code {

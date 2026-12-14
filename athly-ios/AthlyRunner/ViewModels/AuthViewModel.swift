@@ -325,7 +325,12 @@ final class AuthViewModel: ObservableObject {
         let restoreInterval = PerformanceTrace.signposter.beginInterval("SessionRestore")
         let tokens: SessionTokens
         do {
-            guard let saved = try SessionTokenStore.load() else {
+            #if DEBUG
+            let stored = try UITestHarness.sessionTokens ?? SessionTokenStore.load()
+            #else
+            let stored = try SessionTokenStore.load()
+            #endif
+            guard let saved = stored else {
                 hasFinishedInitialSessionRestore = true
                 PerformanceTrace.signposter.endInterval("SessionRestore", restoreInterval)
                 return
