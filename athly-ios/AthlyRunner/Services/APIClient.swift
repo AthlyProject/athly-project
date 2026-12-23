@@ -83,6 +83,28 @@ actor APIClient {
         return true
     }
 
+    /// Encerra a sessão local e devolve os tokens, para quem vai guardá-los (login com Face ID).
+    /// Espera uma renovação em andamento: o backend já pode ter trocado o refresh token, e o par
+    /// antigo não serviria mais. `nil` se não há sessão ou se ela foi rejeitada.
+    func endSession() async -> SessionTokens? {
+        var rejected = false
+        if let refreshTask {
+            do { try await refreshTask.value }
+            catch APIError.unauthorized { rejected = true }
+            catch { }
+        }
+        let tokens = accessToken.flatMap { access in
+            refreshToken.map { SessionTokens(accessToken: access, refreshToken: $0) }
+        }
+        clearTokens()
+        return rejected ? nil : tokens
+    }
+
+    /// Retoma uma sessão guardada, persistindo-a como a sessão ativa.
+    func resumeSession(_ tokens: SessionTokens) throws {
+        try installLoginTokens(access: tokens.accessToken, refresh: tokens.refreshToken)
+    }
+
     private func installLoginTokens(access: String, refresh: String) throws {
         try persistTokens(SessionTokens(accessToken: access, refreshToken: refresh))
         setTokens(access: access, refresh: refresh)

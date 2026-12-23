@@ -93,6 +93,7 @@ targets:
           NSAllowsLocalNetworking: true
         NSHealthShareUsageDescription: "O Athly le treinos de corrida do Apple Health para exibir suas atividades na tela de integracao."
         NSHealthUpdateUsageDescription: "O Athly salva suas corridas no Apple Health para manter seu historico de atividades atualizado."
+        NSFaceIDUsageDescription: "O Athly usa o Face ID para voce entrar na sua conta sem digitar a senha."
         NSCameraUsageDescription: "O Athly usa a camera para criar fotos com a marca d'agua dos resultados do seu treino."
         NSPhotoLibraryAddUsageDescription: "O Athly salva na sua galeria as fotos com a marca d'agua do treino."
         UIUserInterfaceStyle: Dark

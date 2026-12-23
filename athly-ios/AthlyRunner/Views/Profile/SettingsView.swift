@@ -15,6 +15,8 @@ struct SettingsView: View {
     @State private var showCustomerCenter = false
     @State private var showPaywall = false
     @State private var showLogoutConfirmation = false
+    @State private var isUpdatingBiometricLogin = false
+    @State private var biometricLoginError: String?
     /// Relógios Garmin pareados; nil enquanto carrega (ou sem rede).
     @State private var garminDevices: [ConnectIqDevice]?
 
@@ -78,6 +80,7 @@ struct SettingsView: View {
         .navigationTitle("Ajustes")
         .navigationBarTitleDisplayMode(.inline)
         .task { await loadProfileIfNeeded() }
+        .task { await authViewModel.refreshBiometricLoginState() }
         .onAppear {
             remindersEnabled = NotificationService.shared.isEnabled
             // onAppear (e não .task): atualiza o status ao voltar da tela do relógio.
@@ -98,6 +101,14 @@ struct SettingsView: View {
                 Task { await authViewModel.logout() }
             }
             Button("Cancelar", role: .cancel) {}
+        }
+        .alert(
+            Text(authViewModel.biometryKind.displayName),
+            isPresented: Binding(get: { biometricLoginError != nil }, set: { if !$0 { biometricLoginError = nil } })
+        ) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(biometricLoginError ?? "")
         }
     }
 
@@ -309,6 +320,11 @@ struct SettingsView: View {
 
     private var accountGroup: some View {
         AthlyListGroup {
+            if authViewModel.biometryKind != .none {
+                biometricLoginRow
+                AthlyRowDivider()
+            }
+
             NavigationLink {
                 AccountSettingsView()
             } label: {
@@ -321,6 +337,29 @@ struct SettingsView: View {
                 }
             }
             .buttonStyle(.plain)
+        }
+    }
+
+    private var biometricLoginRow: some View {
+        AthlyListRow(
+            systemImage: authViewModel.biometryKind.systemImage,
+            title: Text("Entrar com \(authViewModel.biometryKind.displayName)"),
+            subtitle: Text("Volte à sua conta sem digitar a senha")
+        ) {
+            Toggle("Entrar com \(authViewModel.biometryKind.displayName)", isOn: Binding(
+                get: { authViewModel.biometricLoginEnabled },
+                set: { enabled in
+                    guard !isUpdatingBiometricLogin else { return }
+                    isUpdatingBiometricLogin = true
+                    Task {
+                        biometricLoginError = await authViewModel.setBiometricLogin(enabled)
+                        isUpdatingBiometricLogin = false
+                    }
+                }
+            ))
+            .labelsHidden()
+            .tint(AthlyTheme.Color.primary)
+            .accessibilityIdentifier("settings.biometricLogin")
         }
     }
 

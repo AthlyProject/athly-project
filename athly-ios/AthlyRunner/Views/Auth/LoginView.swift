@@ -26,6 +26,17 @@ struct LoginView: View {
         } content: {
             OBHeader(title: Text("Bem-vindo de volta"), subtitle: Text("Continue de onde parou"), showsLogo: true)
 
+            if authViewModel.canLoginWithBiometrics {
+                OBPrimaryButton("Entrar com \(authViewModel.biometryKind.displayName)",
+                                systemImage: authViewModel.biometryKind.systemImage,
+                                isLoading: authViewModel.isLoading) {
+                    focused = nil
+                    Task { await authViewModel.loginWithBiometrics() }
+                }
+                .accessibilityIdentifier("login.biometric")
+                .padding(.bottom, 12)
+            }
+
             OBSocialButtons(appleLabel: .continue)
             OBOrDivider()
 

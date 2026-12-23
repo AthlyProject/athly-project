@@ -24,7 +24,24 @@ final class AuthViewModel: ObservableObject {
     /// mostra o aceite e chama `confirmPendingSocialSignIn()` (reenvia o mesmo token).
     @Published var pendingSocialSignIn: PendingSocialSignIn?
 
+    /// A conta atual ativou "Entrar com Face ID" nos Ajustes.
+    @Published private(set) var biometricLoginEnabled = false
+    /// Há uma sessão guardada que o Face ID pode reabrir na tela de login.
+    @Published private(set) var canLoginWithBiometrics = false
+    let biometryKind: BiometryKind
+    private let biometricVault: any BiometricSessionVault
+    private let biometricPreference: BiometricLoginPreference
+
     init() {
+        #if DEBUG
+        biometricVault = UITestHarness.biometricVault ?? KeychainBiometricSessionVault()
+        biometricPreference = BiometricLoginPreference(defaults: UITestHarness.isActive ? UITestHarness.defaults : .standard)
+        #else
+        biometricVault = KeychainBiometricSessionVault()
+        biometricPreference = BiometricLoginPreference(defaults: .standard)
+        #endif
+        biometryKind = biometricVault.kind
+        canLoginWithBiometrics = biometryKind != .none && biometricVault.hasSession()
         observeSessionExpiry()
         loadSavedTokens()
     }
@@ -54,6 +71,7 @@ final class AuthViewModel: ObservableObject {
 
         do {
             _ = try await APIClient.shared.login(email: email, password: password)
+            discardBiometricSession()
             isAuthenticated = true
             postAuthChanged(true)
             await refreshUserName()
@@ -107,6 +125,7 @@ final class AuthViewModel: ObservableObject {
 
         do {
             _ = try await APIClient.shared.resetPassword(email: email, code: code, newPassword: newPassword)
+            discardBiometricSession()
             isLoading = false
             return true
         } catch {
@@ -123,6 +142,7 @@ final class AuthViewModel: ObservableObject {
 
         do {
             _ = try await APIClient.shared.register(email: email, password: password)
+            discardBiometricSession()
             if let name, !name.isEmpty { userName = name }
             assessmentCompleted = false
             needsProfileCompletion = true
@@ -238,6 +258,7 @@ final class AuthViewModel: ObservableObject {
     /// Passo comum aos dois provedores: entra e carrega o perfil (que define os gates
     /// de completar perfil e de questionário).
     private func completeSocialSignIn() async {
+        discardBiometricSession()
         isAuthenticated = true
         postAuthChanged(true)
         await refreshUserName()
@@ -279,8 +300,75 @@ final class AuthViewModel: ObservableObject {
         }
     }
 
+    /// Com o login biométrico ativo, a sessão vai para o cofre protegido em vez de ser descartada.
     func logout() async {
+        if biometricPreference.isEnabled(for: await APIClient.shared.currentUserId()),
+           let tokens = await APIClient.shared.endSession() {
+            // Falha ao guardar não impede o logout: o próximo login só pede a senha.
+            canLoginWithBiometrics = (try? biometricVault.store(tokens)) != nil
+        }
         await clearLocalSession()
+    }
+
+    // MARK: - Login com Face ID
+
+    func refreshBiometricLoginState() async {
+        biometricLoginEnabled = biometricPreference.isEnabled(for: await APIClient.shared.currentUserId())
+    }
+
+    /// Liga/desliga o login biométrico da conta atual. Ligar exige confirmar a biometria.
+    /// Devolve a mensagem de erro a exibir, se houver.
+    func setBiometricLogin(_ enabled: Bool) async -> String? {
+        guard enabled else {
+            biometricPreference.disable()
+            discardBiometricSession()
+            biometricLoginEnabled = false
+            return nil
+        }
+        do {
+            try await biometricVault.authenticate(
+                reason: String(localized: "Confirme para ativar o login com \(biometryKind.displayName).")
+            )
+            guard let userId = await APIClient.shared.currentUserId() else { return nil }
+            biometricPreference.enable(for: userId)
+            biometricLoginEnabled = true
+            return nil
+        } catch BiometricLoginError.cancelled {
+            return nil
+        } catch {
+            return error.localizedDescription
+        }
+    }
+
+    func loginWithBiometrics() async {
+        guard !isLoading else { return }
+        isLoading = true
+        errorMessage = nil
+        defer { isLoading = false }
+
+        do {
+            guard let tokens = try await biometricVault.retrieve(
+                reason: String(localized: "Entre na sua conta Athly.")
+            ) else {
+                discardBiometricSession()
+                errorMessage = String(localized: "Sua sessão expirou. Faça login novamente.")
+                return
+            }
+            try await APIClient.shared.resumeSession(tokens)
+            // A sessão ativa passa a renovar os tokens; a cópia do cofre ficaria obsoleta.
+            discardBiometricSession()
+            if let userId = await APIClient.shared.currentUserId() { biometricPreference.enable(for: userId) }
+            await openInstalledSession()
+        } catch BiometricLoginError.cancelled {
+            // Usuário cancelou — não é erro.
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    private func discardBiometricSession() {
+        biometricVault.clear()
+        canLoginWithBiometrics = false
     }
 
     func refreshUserName() async {
@@ -297,6 +385,8 @@ final class AuthViewModel: ObservableObject {
     func deleteAccount() async -> Bool {
         do {
             try await APIClient.shared.deleteAccount()
+            biometricPreference.disable()
+            discardBiometricSession()
             await clearLocalSession()
             return true
         } catch {
@@ -313,6 +403,7 @@ final class AuthViewModel: ObservableObject {
         AchievementStore.shared.clear()
         DetectedRunAckStore.shared.clear()
         isAuthenticated = false
+        biometricLoginEnabled = false
         assessmentCompleted = nil
         needsProfileCompletion = false
         needsLegalConsent = false
@@ -346,21 +437,26 @@ final class AuthViewModel: ObservableObject {
         Task {
             defer { PerformanceTrace.signposter.endInterval("SessionRestore", restoreInterval) }
             await APIClient.shared.setTokens(access: tokens.accessToken, refresh: tokens.refreshToken)
-            do {
-                let profile = try await APIClient.shared.getUserProfile()
-                isAuthenticated = true
-                postAuthChanged(true)
-                applyProfile(profile)
-            } catch APIError.unauthorized {
-                // A notificação de expiração limpa apenas a versão rejeitada da sessão.
-            } catch is CancellationError {
-                // Logout/troca de conta durante a restauração.
-            } catch {
-                // Network error: assume still authenticated (offline mode).
-                isAuthenticated = true
-                postAuthChanged(true)
-            }
+            await openInstalledSession()
             hasFinishedInitialSessionRestore = true
+        }
+    }
+
+    /// Valida a sessão já instalada no `APIClient` (restaurada ou reaberta com Face ID) e entra.
+    private func openInstalledSession() async {
+        do {
+            let profile = try await APIClient.shared.getUserProfile()
+            isAuthenticated = true
+            postAuthChanged(true)
+            applyProfile(profile)
+        } catch APIError.unauthorized {
+            // A notificação de expiração limpa apenas a versão rejeitada da sessão.
+        } catch is CancellationError {
+            // Logout/troca de conta durante a restauração.
+        } catch {
+            // Network error: assume still authenticated (offline mode).
+            isAuthenticated = true
+            postAuthChanged(true)
         }
     }
 

@@ -109,6 +109,28 @@
         }
       }
     },
+    "%@ não está disponível. Verifique os Ajustes do iPhone e tente novamente." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ist nicht verfügbar. Prüfe die iPhone-Einstellungen und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ isn’t available. Check your iPhone Settings and try again."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ não está disponível. Verifique os Ajustes do iPhone e tente novamente."
+          }
+        }
+      }
+    },
     ":" : {
 
     },
@@ -3528,6 +3550,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calorias"
+          }
+        }
+      }
+    },
+    "Confirme para ativar o login com %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestätige, um die Anmeldung mit %@ zu aktivieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm to turn on sign-in with %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirme para ativar o login com %@."
           }
         }
       }
@@ -7295,6 +7339,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entrar"
+          }
+        }
+      }
+    },
+    "Entrar com %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit %@ anmelden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrar com %@"
+          }
+        }
+      }
+    },
+    "Entre na sua conta Athly." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich bei deinem Athly-Konto an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in to your Athly account."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre na sua conta Athly."
           }
         }
       }
@@ -13018,6 +13106,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível confirmar a rota no Apple Health."
+          }
+        }
+      }
+    },
+    "Não foi possível confirmar com %@. Tente novamente." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestätigung mit %@ fehlgeschlagen. Bitte versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t confirm with %@. Please try again."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível confirmar com %@. Tente novamente."
           }
         }
       }
@@ -21945,6 +22055,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trocar câmera"
+          }
+        }
+      }
+    },
+    "Volte à sua conta sem digitar a senha" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Passworteingabe zurück in dein Konto"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get back into your account without typing your password"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volte à sua conta sem digitar a senha"
           }
         }
       }

@@ -46,6 +46,8 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>O Athly usa a camera para criar fotos com a marca d'agua dos resultados do seu treino.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>O Athly usa o Face ID para voce entrar na sua conta sem digitar a senha.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>O Athly le treinos de corrida do Apple Health para exibir suas atividades na tela de integracao.</string>
 	<key>NSHealthUpdateUsageDescription</key>

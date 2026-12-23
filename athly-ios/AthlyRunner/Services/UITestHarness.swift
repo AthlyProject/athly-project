@@ -17,6 +17,7 @@ import Foundation
 /// - `-uiTestWebhook delayed`                    (compra ativa no RevenueCat, backend ainda sem webhook)
 /// - `-uiTestLockSignal 403`                      (o entitlement só revela o bloqueio depois de um
 ///                                                 403 — prova que o app reage ao 403 sozinho)
+/// - `-uiTestBiometrics ok|cancel`                (Face ID roteirizado; ausente = aparelho sem biometria)
 enum UITestHarness {
     struct Config: Sendable {
         enum Account: String, Sendable { case trial, expired, admin, founder, paywallOff, subscribed }
@@ -33,6 +34,7 @@ enum UITestHarness {
         var lockAfter: TimeInterval?
         var lockSignalOnly403 = false
         var webhookDelayed = false
+        var biometrics: String?
     }
 
     static let userId = "ui-test-user"
@@ -54,6 +56,7 @@ enum UITestHarness {
         config.cachedPlan = value("-uiTestCachedPlan") == "yes"
         config.lockAfter = value("-uiTestLockAfter").flatMap(TimeInterval.init)
         config.lockSignalOnly403 = value("-uiTestLockSignal") == "403"
+        config.biometrics = value("-uiTestBiometrics")
         config.webhookDelayed = value("-uiTestWebhook") == "delayed"
         return config
     }()
@@ -103,6 +106,8 @@ enum UITestHarness {
             recordValidationFailure: { _ in }
         )
     }
+
+    static let biometricVault: (any BiometricSessionVault)? = config.map { ScriptedBiometricVault(outcome: $0.biometrics) }
 
     @MainActor
     static func makeEntitlementManager() -> EntitlementManager? {
@@ -219,6 +224,27 @@ actor UITestBackend {
                                        headerFields: ["Content-Type": "application/json"])!
         return (Data(body.utf8), response)
     }
+}
+
+/// Cofre biométrico em memória: nunca toca o Keychain nem mostra o Face ID do sistema.
+final class ScriptedBiometricVault: BiometricSessionVault, @unchecked Sendable {
+    private let outcome: String?
+    private let lock = NSLock()
+    private var tokens: SessionTokens?
+
+    init(outcome: String?) { self.outcome = outcome }
+
+    var kind: BiometryKind { outcome == nil ? .none : .faceID }
+    func hasSession() -> Bool { lock.withLock { tokens != nil } }
+    func authenticate(reason: String) async throws {
+        if outcome != "ok" { throw BiometricLoginError.cancelled }
+    }
+    func store(_ tokens: SessionTokens) throws { lock.withLock { self.tokens = tokens } }
+    func retrieve(reason: String) async throws -> SessionTokens? {
+        try await authenticate(reason: reason)
+        return lock.withLock { tokens }
+    }
+    func clear() { lock.withLock { tokens = nil } }
 }
 
 /// `PurchaseManager` roteirizado pelos argumentos de lançamento.

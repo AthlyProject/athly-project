@@ -77,6 +77,7 @@
 		6951F16A940EB91EA3CCA496 /* GeneralProgressCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 675406909FA19046B62E823F /* GeneralProgressCard.swift */; };
 		6B5D1D33AE4BCABBA6370518 /* WorkoutObjectiveValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A81DD03B1528A6E276C509E /* WorkoutObjectiveValidator.swift */; };
 		6C8E2F81769853F6BD0C07E8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7DB42F5D6A90B8ED4DAE9C47 /* Assets.xcassets */; };
+		6FA1E06A99D267F9EF7417B0 /* BiometricSessionVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36004C5C0F9C898F3CD6E2E7 /* BiometricSessionVault.swift */; };
 		70E445DD4DBC6A21D24396BB /* RunViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15EE092CB97CBB29AF5AE98A /* RunViewModel.swift */; };
 		77436C363DE402F3721AE62D /* FloatingTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF1343FE6C664C7F873DA497 /* FloatingTabBar.swift */; };
 		7CA943C1F4671A40CA2D1C10 /* DetectedRunLinkSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C30C2DA8842889FF98B1465F /* DetectedRunLinkSheet.swift */; };
@@ -100,6 +101,7 @@
 		91D05F2B82C92E34406EEA34 /* JetBrainsMono-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7896A65867D41081BF5D757E /* JetBrainsMono-ExtraBoldItalic.ttf */; };
 		91FB595473B0A1190AD51B44 /* JetBrainsMono-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D4BE4C6B408597205D5501BF /* JetBrainsMono-ExtraBold.ttf */; };
 		92788A5FA772D708F715F9A0 /* JetBrainsMono-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 92DFF34DF003DB5202B0C20B /* JetBrainsMono-Light.ttf */; };
+		93140B92F7A5A9B08DB080FE /* BiometricLoginUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15A842DC4E7A7E19C7C5CB5 /* BiometricLoginUITests.swift */; };
 		94056B892C9012DA74021779 /* RunStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FAA3F41EC5D48AD9AB534D5 /* RunStore.swift */; };
 		95A66A24108A2894D2B85360 /* GarminConnectViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BC0C9C368B1A3B22AC54CFA /* GarminConnectViewModel.swift */; };
 		95F6763EF80D676DBD709108 /* AchievementStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9514B8260A0CF7E805E8B010 /* AchievementStore.swift */; };
@@ -260,6 +262,7 @@
 		2EFC59D86D826C74824DDC8B /* ProfileCompletionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCompletionView.swift; sourceTree = "<group>"; };
 		31AC3D9BB758915547F4FF81 /* AthlyRunnerAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthlyRunnerAttributes.swift; sourceTree = "<group>"; };
 		3597F81A2DF608DD0A87BD42 /* RouteTraceShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteTraceShape.swift; sourceTree = "<group>"; };
+		36004C5C0F9C898F3CD6E2E7 /* BiometricSessionVault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricSessionVault.swift; sourceTree = "<group>"; };
 		37BB25707C443BA2B43E1C96 /* TrainingPlanCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingPlanCache.swift; sourceTree = "<group>"; };
 		38013E2B497C816D1CCDA6FE /* LocalizedFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedFormatting.swift; sourceTree = "<group>"; };
 		3ADDC3FC5DF53C230F817B77 /* WatermarkData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatermarkData.swift; sourceTree = "<group>"; };
@@ -362,6 +365,7 @@
 		AD0525F3123E832B91111CDB /* OTelClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTelClient.swift; sourceTree = "<group>"; };
 		AE58923A63892C3FBFCFC1A2 /* SummaryMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryMapView.swift; sourceTree = "<group>"; };
 		B0011CD3154AEA3253E5CC1F /* AthlyRunnerLiveActivity.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = AthlyRunnerLiveActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B15A842DC4E7A7E19C7C5CB5 /* BiometricLoginUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricLoginUITests.swift; sourceTree = "<group>"; };
 		B20E21ACBDCBADE8E7627FE4 /* PlannerHealthSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerHealthSyncService.swift; sourceTree = "<group>"; };
 		B212EEE7E80B7A64DF28CCA3 /* DetectedRunView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectedRunView.swift; sourceTree = "<group>"; };
 		B47FE14A1B57EC51BA14F484 /* WorkoutModelDateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutModelDateTests.swift; sourceTree = "<group>"; };
@@ -447,6 +451,7 @@
 		13F95E46EA06AA2E0700943E /* AthlyRunnerUITests */ = {
 			isa = PBXGroup;
 			children = (
+				B15A842DC4E7A7E19C7C5CB5 /* BiometricLoginUITests.swift */,
 				BD2742376A4F7B7543A77343 /* PaywallUITests.swift */,
 			);
 			path = AthlyRunnerUITests;
@@ -649,6 +654,7 @@
 				9CDA0DF1AE05993FC853D7DB /* APIClient.swift */,
 				9EE756B791DF8440151159C7 /* AudioCueService.swift */,
 				E802085CD7A22D37BCFF1B93 /* BackendErrorCode.swift */,
+				36004C5C0F9C898F3CD6E2E7 /* BiometricSessionVault.swift */,
 				D432A5B4E78E04AEC7BC6FBD /* CameraCaptureService.swift */,
 				8CD3C77B8C52ECCB65A3F4F3 /* CueOrchestrator.swift */,
 				43CACEF90AA6CFD404D8D84C /* DetectedRunAckStore.swift */,
@@ -1027,6 +1033,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				93140B92F7A5A9B08DB080FE /* BiometricLoginUITests.swift in Sources */,
 				9E538053A9F07FE3BA799457 /* PaywallUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1052,6 +1059,7 @@
 				56DFB066F34F1FD567A33DB1 /* AuthViewModel.swift in Sources */,
 				4E58F5A81893FB1BACF434DB /* AuthWelcomeView.swift in Sources */,
 				C0413A46C370FED19AB31E5D /* BackendErrorCode.swift in Sources */,
+				6FA1E06A99D267F9EF7417B0 /* BiometricSessionVault.swift in Sources */,
 				61CDA055C19FB8975CC692B3 /* ButtonStyles.swift in Sources */,
 				AE64AC592840C50623049D0F /* CalendarDayCellView.swift in Sources */,
 				18C75BABD693992233C4A216 /* CalendarGridView.swift in Sources */,

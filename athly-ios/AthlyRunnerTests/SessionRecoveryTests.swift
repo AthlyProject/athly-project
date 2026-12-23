@@ -123,6 +123,65 @@ final class SessionRecoveryTests: XCTestCase {
         XCTAssertEqual(afterRestart, 1)
     }
 
+    func testEndSessionReturnsTokensAndClearsLocalSession() async throws {
+        let server = SessionServer(), store = MemorySessionStore()
+        let api = await client(server, store)
+        try await api.resumeSession(SessionTokens(accessToken: "a", refreshToken: "r"))
+        XCTAssertEqual(store.tokens?.refreshToken, "r")
+        let ended = await api.endSession()
+        XCTAssertEqual(ended, SessionTokens(accessToken: "a", refreshToken: "r"))
+        XCTAssertNil(store.tokens)
+        let authenticated = await api.isAuthenticated
+        XCTAssertFalse(authenticated)
+        let again = await api.endSession()
+        XCTAssertNil(again)
+    }
+
+    /// O refresh token é rotativo: guardar o par antigo quebraria o próximo login com Face ID.
+    func testEndSessionWaitsForInFlightRefresh() async throws {
+        let server = SessionServer(), store = MemorySessionStore()
+        await server.configure(hold: true)
+        let api = await client(server, store)
+        let request = Task { try? await api.getUserProfile() }
+        await server.started.wait()
+        let ending = Task { await api.endSession() }
+        try await Task.sleep(nanoseconds: 50_000_000)
+        await server.releaseRefresh.release()
+        let ended = await ending.value
+        _ = await request.value
+        XCTAssertEqual(ended, SessionTokens(accessToken: "new-access", refreshToken: "new-refresh"))
+        XCTAssertNil(store.tokens)
+    }
+
+    func testEndSessionDropsRejectedSession() async throws {
+        let server = SessionServer(), store = MemorySessionStore()
+        await server.configure(refreshStatus: 401, hold: true)
+        let api = await client(server, store)
+        let request = Task { try? await api.getUserProfile() }
+        await server.started.wait()
+        let ending = Task { await api.endSession() }
+        try await Task.sleep(nanoseconds: 50_000_000)
+        await server.releaseRefresh.release()
+        let ended = await ending.value
+        _ = await request.value
+        XCTAssertNil(ended)
+    }
+
+    func testBiometricPreferenceBelongsToOneAccount() throws {
+        let suite = "biometric-preference-tests"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defaults.removePersistentDomain(forName: suite)
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let preference = BiometricLoginPreference(defaults: defaults)
+        XCTAssertFalse(preference.isEnabled(for: "user-1"))
+        preference.enable(for: "user-1")
+        XCTAssertTrue(preference.isEnabled(for: "user-1"))
+        XCTAssertFalse(preference.isEnabled(for: "user-2"))
+        XCTAssertFalse(preference.isEnabled(for: nil))
+        preference.disable()
+        XCTAssertFalse(preference.isEnabled(for: "user-1"))
+    }
+
     func testLate401UsesAlreadyRefreshedToken() async throws {
         let server = SessionServer(), store = MemorySessionStore()
         await server.configure(hold: true, late: true, oldRequests: 2)
