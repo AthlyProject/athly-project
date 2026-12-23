@@ -1,3 +1,10 @@
+## [1.23.1](https://github.com/AthlyProject/athly-project/compare/v1.23.0...v1.23.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* login with face id ([0cf9ebc](https://github.com/AthlyProject/athly-project/commit/0cf9ebcf567222e0d6485c1592a2f5f6f446ee7d))
+
 # [1.23.0](https://github.com/AthlyProject/athly-project/compare/v1.22.12...v1.23.0) (2026-12-14)
 
 
