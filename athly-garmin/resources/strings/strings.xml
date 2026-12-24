@@ -13,7 +13,7 @@
     <string id="Sat" scope="glance">Sat</string>
 
     <string id="PairTitle">Connect watch</string>
-    <string id="PairInstructions">In the Athly app go to Settings > Garmin watch and enter:</string>
+    <string id="PairInstructions">Athly: Profile > Integrations > Garmin</string>
     <string id="PairRequesting">Getting code...</string>
     <string id="PairExpires">Expires in $1$ min</string>
     <string id="PairExpired">Code expired. Tap for a new one.</string>

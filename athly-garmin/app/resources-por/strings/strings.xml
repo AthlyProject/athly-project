@@ -12,7 +12,7 @@
     <string id="Sat" scope="glance">Sáb</string>
 
     <string id="PairTitle">Conectar relógio</string>
-    <string id="PairInstructions">No app Athly, vá em Configurações > Relógio Garmin e digite:</string>
+    <string id="PairInstructions">Athly: Perfil > Integrações > Garmin</string>
     <string id="PairRequesting">Gerando código...</string>
     <string id="PairExpires">Expira em $1$ min</string>
     <string id="PairExpired">Código expirou. Toque para gerar outro.</string>

@@ -21,6 +21,7 @@ final class GarminConnectViewModel: ObservableObject {
 
     @Published private(set) var devices: [ConnectIqDevice] = []
     @Published private(set) var code = ""
+    @Published private(set) var loadFailed = false
     @Published private(set) var isLoading = false
     @Published private(set) var isClaiming = false
     @Published private(set) var workingDeviceId: String?
@@ -60,6 +61,7 @@ final class GarminConnectViewModel: ObservableObject {
         defer { isClaiming = false }
         do {
             let device = try await api.claim(code)
+            loadFailed = false
             devices.removeAll { $0.id == device.id }
             devices.insert(device, at: 0)
             code = ""
@@ -97,7 +99,11 @@ final class GarminConnectViewModel: ObservableObject {
     private func refresh() async {
         do {
             devices = try await api.listDevices()
+            if loadFailed { errorMessage = nil }
+            loadFailed = false
         } catch {
+            guard !Task.isCancelled else { return }
+            loadFailed = true
             show(error)
         }
     }

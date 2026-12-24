@@ -12,7 +12,7 @@
     <string id="Sat" scope="glance">Sa</string>
 
     <string id="PairTitle">Uhr verbinden</string>
-    <string id="PairInstructions">In der Athly-App unter Einstellungen > Garmin-Uhr eingeben:</string>
+    <string id="PairInstructions">Athly: Profil > Integrationen > Garmin</string>
     <string id="PairRequesting">Code wird erstellt...</string>
     <string id="PairExpires">Läuft in $1$ Min. ab</string>
     <string id="PairExpired">Code abgelaufen. Tippen für neuen Code.</string>

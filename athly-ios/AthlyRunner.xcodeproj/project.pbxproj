@@ -42,6 +42,7 @@
 		38D0781901F72FC63C1035B9 /* OpenTelemetrySdk in Frameworks */ = {isa = PBXBuildFile; productRef = 4FE8415D4A00AD280271B488 /* OpenTelemetrySdk */; };
 		3A7C0172A996B230AD02F842 /* DetectedRunAckStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43CACEF90AA6CFD404D8D84C /* DetectedRunAckStore.swift */; };
 		3BEE8A4830AA285F63D25824 /* StatusBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51D6AF998073CEAB51467BD1 /* StatusBadgeView.swift */; };
+		3DC41684D75A318D2509B90E /* IntegrationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D88C18ACFE939D9D1B5588B1 /* IntegrationsView.swift */; };
 		3FEC8B9A6012C262549014AA /* GarminActivityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96B46DE6095CAC0ECB02B30A /* GarminActivityTests.swift */; };
 		4111FCE7F56D052D0A2038F8 /* WorkoutDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 414340F01E357C73D3FB3663 /* WorkoutDisplay.swift */; };
 		44C712F8DF41096A015F75B8 /* PersonalRecordCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAE74D3550C35B8839E3D5 /* PersonalRecordCalculator.swift */; };
@@ -52,6 +53,7 @@
 		4811A63858276BBDDE1FB11A /* EntitlementManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80A6340EF20ACADEDBF2A925 /* EntitlementManager.swift */; };
 		498692F7C896E3A56C3C919F /* OnboardingKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A50507500B93B217D75DF5 /* OnboardingKit.swift */; };
 		4C33EE5DF8BF4D6A5B6F3D79 /* WorkoutImportServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA6803E76A3DDFAD56588B1 /* WorkoutImportServiceTests.swift */; };
+		4D8C6C5C03D65B161947E888 /* IntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F484126258C84424A459ADDD /* IntegrationTests.swift */; };
 		4E58F5A81893FB1BACF434DB /* AuthWelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 595733A6BC55525583C38860 /* AuthWelcomeView.swift */; };
 		4ECEE0B4E929B963FEC68A5B /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 951FFE16A18A06CFA9C0F3B9 /* PurchaseManager.swift */; };
 		4F02D186DACA4A622AB82696 /* SpaceGrotesk-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FD0440AFA961B4492DFF6659 /* SpaceGrotesk-Light.ttf */; };
@@ -80,6 +82,7 @@
 		6FA1E06A99D267F9EF7417B0 /* BiometricSessionVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36004C5C0F9C898F3CD6E2E7 /* BiometricSessionVault.swift */; };
 		70E445DD4DBC6A21D24396BB /* RunViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15EE092CB97CBB29AF5AE98A /* RunViewModel.swift */; };
 		77436C363DE402F3721AE62D /* FloatingTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF1343FE6C664C7F873DA497 /* FloatingTabBar.swift */; };
+		7A751BAA89185007DADF1920 /* ZeppConnectViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A31C303C4E9C93AE66D7915 /* ZeppConnectViewModel.swift */; };
 		7CA943C1F4671A40CA2D1C10 /* DetectedRunLinkSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C30C2DA8842889FF98B1465F /* DetectedRunLinkSheet.swift */; };
 		7D7F6E472C1957BDB6430CC0 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21885B168F66B38BD6D0490A /* RegisterView.swift */; };
 		7DDF780541F6F9791EE17382 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDDFE35FC18F83F6B46C710 /* LoginView.swift */; };
@@ -240,6 +243,7 @@
 		026E0CA83047B81BAD745025 /* ZeppConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZeppConnectView.swift; sourceTree = "<group>"; };
 		03D63F8FA8D5D21765CDAAFA /* AthlyRunner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AthlyRunner.entitlements; sourceTree = "<group>"; };
 		094C48387F33F52259C084A8 /* JetBrainsMono-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-Medium.ttf"; sourceTree = "<group>"; };
+		0A31C303C4E9C93AE66D7915 /* ZeppConnectViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZeppConnectViewModel.swift; sourceTree = "<group>"; };
 		0FC1EC14354FF997BB5546E0 /* SpaceGrotesk-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Regular.ttf"; sourceTree = "<group>"; };
 		10367608EAEC829637CA0AD2 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		13A000D77CCAB6D7D0AEA4C7 /* RunWorkoutLinkStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunWorkoutLinkStore.swift; sourceTree = "<group>"; };
@@ -392,6 +396,7 @@
 		D432A5B4E78E04AEC7BC6FBD /* CameraCaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraCaptureService.swift; sourceTree = "<group>"; };
 		D4BE4C6B408597205D5501BF /* JetBrainsMono-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-ExtraBold.ttf"; sourceTree = "<group>"; };
 		D83E95AB1CF3059ACB41221C /* HealthKitService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitService.swift; sourceTree = "<group>"; };
+		D88C18ACFE939D9D1B5588B1 /* IntegrationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationsView.swift; sourceTree = "<group>"; };
 		D8A0D80B9E509A7F901A8F70 /* JetBrainsMono-BoldItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-BoldItalic.ttf"; sourceTree = "<group>"; };
 		D92E1532A4AC761644476855 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		E02C4CDCED2F64FA80938B88 /* JetBrainsMono-Thin.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-Thin.ttf"; sourceTree = "<group>"; };
@@ -407,6 +412,7 @@
 		EE8AEB46FFCBC7E3BE0D21D4 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		EFAE614295A578A82DA68B29 /* AthlyRunnerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AthlyRunnerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EFEF5866D83EEA2BF3BEF16D /* WorkoutImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutImportService.swift; sourceTree = "<group>"; };
+		F484126258C84424A459ADDD /* IntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationTests.swift; sourceTree = "<group>"; };
 		F6C3552C05A7C16DAA75EF2A /* SpaceGrotesk-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Medium.ttf"; sourceTree = "<group>"; };
 		F8FD1C14FAB8DD09D9DC3C0E /* JetBrainsMono-ThinItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-ThinItalic.ttf"; sourceTree = "<group>"; };
 		F90FE7F6FD015D11C3710502 /* HeartRateZonesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateZonesTests.swift; sourceTree = "<group>"; };
@@ -595,6 +601,7 @@
 				A7C141869FFE8AEC1CEBEADF /* GarminConnectViewModelTests.swift */,
 				8D803BCB922D777058D84386 /* HealthKitAuthorizationTests.swift */,
 				F90FE7F6FD015D11C3710502 /* HeartRateZonesTests.swift */,
+				F484126258C84424A459ADDD /* IntegrationTests.swift */,
 				61902AE684CF0EE1714075D5 /* PersonalRecordCalculatorTests.swift */,
 				FC61679BA25ADA4705B462B1 /* SessionRecoveryTests.swift */,
 				635633C0F34110CA8C89CC3C /* SplitCalculatorTests.swift */,
@@ -617,6 +624,7 @@
 				96383EA62C2EBCB9BF0F422A /* EditProfileView.swift */,
 				8052524A80ECF157CFFF8719 /* GarminConnectView.swift */,
 				CFF3DC6D55EB446A9F294CED /* HeartRateZonesCard.swift */,
+				D88C18ACFE939D9D1B5588B1 /* IntegrationsView.swift */,
 				9F259A6A3920393FE909C9D3 /* PrivacyPolicyView.swift */,
 				75C8C266EED9B982F852E4B4 /* ProfileComponents.swift */,
 				43825FAB86DD6123B208E2F0 /* ProfileView.swift */,
@@ -746,6 +754,7 @@
 				886F6D3E22DF30327DAEF6E2 /* HeartRateZonesViewModel.swift */,
 				15EE092CB97CBB29AF5AE98A /* RunViewModel.swift */,
 				69A54761B0A247CE0E595ACE /* TrainingPlanViewModel.swift */,
+				0A31C303C4E9C93AE66D7915 /* ZeppConnectViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -1017,6 +1026,7 @@
 				C0575859E68453A338B9F9C5 /* GarminConnectViewModelTests.swift in Sources */,
 				84996397CA16E472C791F4D0 /* HealthKitAuthorizationTests.swift in Sources */,
 				B92BFAE225AC01D3607D530E /* HeartRateZonesTests.swift in Sources */,
+				4D8C6C5C03D65B161947E888 /* IntegrationTests.swift in Sources */,
 				F0ABC5A504FFD39DE52EB30A /* PersonalRecordCalculatorTests.swift in Sources */,
 				239BD9AA7BBF38A316AA02CD /* SessionRecoveryTests.swift in Sources */,
 				8D70270AF89496E823380D41 /* SplitCalculatorTests.swift in Sources */,
@@ -1100,6 +1110,7 @@
 				0365DDE0D12FD9921E153C17 /* HistoryView.swift in Sources */,
 				971404A586ACFEC992B5A535 /* ImportedWorkout.swift in Sources */,
 				AD7AA3EF382D5FFCDE3E2C4C /* ImportedWorkoutExecutionBuilder.swift in Sources */,
+				3DC41684D75A318D2509B90E /* IntegrationsView.swift in Sources */,
 				FDAE57AEF7CCDD0521A02DBD /* KeychainHelper.swift in Sources */,
 				D35D6080083E5FD8C6E7530E /* LegalConsentView.swift in Sources */,
 				F4A33774BACF9C3F459DC6B0 /* LiveActivityManager.swift in Sources */,
@@ -1169,6 +1180,7 @@
 				9D796877255933839B6D1A3F /* WorkoutSegmentationEngine.swift in Sources */,
 				0509CCFAACB26193AA417192 /* WorkoutSpeechFormatter.swift in Sources */,
 				2D83917F56986227A5BCE1D7 /* ZeppConnectView.swift in Sources */,
+				7A751BAA89185007DADF1920 /* ZeppConnectViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

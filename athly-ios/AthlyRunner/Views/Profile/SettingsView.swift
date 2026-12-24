@@ -17,8 +17,6 @@ struct SettingsView: View {
     @State private var showLogoutConfirmation = false
     @State private var isUpdatingBiometricLogin = false
     @State private var biometricLoginError: String?
-    /// Relógios Garmin pareados; nil enquanto carrega (ou sem rede).
-    @State private var garminDevices: [ConnectIqDevice]?
 
     private static let adminEmails: Set<String> = [
         "alexandrefonseca998@gmail.com",
@@ -54,7 +52,7 @@ struct SettingsView: View {
                     AthlySectionLabel("Assinatura")
                     subscriptionCard
 
-                    AthlySectionLabel("Integrações")
+                    AthlySectionLabel("Saúde e integrações")
                     integrationsGroup
 
                     if isAdminUser {
@@ -83,10 +81,6 @@ struct SettingsView: View {
         .task { await authViewModel.refreshBiometricLoginState() }
         .onAppear {
             remindersEnabled = NotificationService.shared.isEnabled
-            // onAppear (e não .task): atualiza o status ao voltar da tela do relógio.
-            if FeatureFlags.garminWatchSync {
-                Task { garminDevices = try? await APIClient.shared.listConnectIqDevices() }
-            }
         }
         .sheet(isPresented: $showCustomerCenter) {
             CustomerCenterView()
@@ -189,65 +183,24 @@ struct SettingsView: View {
     private var integrationsGroup: some View {
         AthlyListGroup {
             NavigationLink {
+                IntegrationsView()
+            } label: {
+                AthlyListRow(systemImage: "applewatch",
+                             title: Text("Integrações"),
+                             subtitle: Text(WatchBrand.integrationNames)) {
+                    AthlyChevron()
+                }
+            }
+            .buttonStyle(.plain)
+
+            AthlyRowDivider()
+
+            NavigationLink {
                 HeartRateSettingsView()
             } label: {
                 AthlyListRow(systemImage: "heart.text.clipboard",
                              title: Text("Frequência cardíaca"),
                              subtitle: Text("Dados, zonas e guia de esforço")) {
-                    AthlyChevron()
-                }
-            }
-            .buttonStyle(.plain)
-
-            AthlyRowDivider()
-            NavigationLink {
-                HealthKitRunsView(showsPlanTab: false)
-            } label: {
-                AthlyListRow(
-                    systemImage: "heart.fill",
-                    title: Text("Apple Health"),
-                    subtitle: Text("Importar corridas do Apple Health")
-                ) {
-                    AthlyChevron()
-                }
-            }
-            .buttonStyle(.plain)
-
-            if FeatureFlags.zeppSync {
-                AthlyRowDivider()
-                NavigationLink { ZeppConnectView() } label: {
-                    AthlyListRow(systemImage: "stopwatch.fill",
-                                 title: Text("Amazfit / Zepp"), subtitle: Text("Treinos e corridas")) { AthlyChevron() }
-                }.buttonStyle(.plain)
-            }
-
-            if FeatureFlags.garminWatchSync {
-                AthlyRowDivider()
-
-                NavigationLink {
-                    GarminConnectView()
-                } label: {
-                    AthlyListRow(
-                        systemImage: "watch.analog",
-                        title: Text("Relógio Garmin"),
-                        subtitle: Text(garminSummary)
-                    ) {
-                        AthlyChevron()
-                    }
-                }
-                .buttonStyle(.plain)
-            }
-
-            AthlyRowDivider()
-
-            NavigationLink {
-                ConnectedAccountsView(profile: profile) { updated in profile = updated }
-            } label: {
-                AthlyListRow(
-                    systemImage: "link",
-                    title: Text("Contas conectadas"),
-                    subtitle: Text(connectedAccountsSummary)
-                ) {
                     AthlyChevron()
                 }
             }
@@ -326,6 +279,21 @@ struct SettingsView: View {
             }
 
             NavigationLink {
+                ConnectedAccountsView(profile: profile) { updated in profile = updated }
+            } label: {
+                AthlyListRow(
+                    systemImage: "link",
+                    title: Text("Contas conectadas"),
+                    subtitle: Text(connectedAccountsSummary)
+                ) {
+                    AthlyChevron()
+                }
+            }
+            .buttonStyle(.plain)
+
+            AthlyRowDivider()
+
+            NavigationLink {
                 AccountSettingsView()
             } label: {
                 AthlyListRow(
@@ -400,18 +368,6 @@ struct SettingsView: View {
         return entitlementManager.isEntitled
             ? String(localized: "Sua assinatura é cobrada e gerenciada pela App Store.")
             : String(localized: "Assine para desbloquear todos os recursos do Athly.")
-    }
-
-    private var garminSummary: String {
-        guard let devices = garminDevices else {
-            return String(localized: "Treinos da Athly no seu relógio")
-        }
-        if devices.isEmpty {
-            return String(localized: "Não conectado")
-        }
-        return devices.contains(where: \.isActive)
-            ? String(localized: "Conectado")
-            : String(localized: "Aguardando o relógio…")
     }
 
     private var connectedAccountsSummary: String {

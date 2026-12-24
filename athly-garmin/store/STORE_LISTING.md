@@ -31,7 +31,7 @@ Athly puts your planned running workouts on your watch as native workouts. Open 
 
 HOW IT WORKS
 1. Open Athly on your watch. It shows an 8-digit code.
-2. In the Athly app on your iPhone, go to Settings > Garmin watch and enter the code.
+2. In the Athly app on your iPhone, go to Profile > Integrations > Garmin and enter the code.
 3. Your workouts sync every time you open Athly on the watch. Pick one from the list to start it, or find it later under Training > Workouts.
 
 FEATURES
@@ -55,7 +55,7 @@ A Athly coloca os treinos de corrida do seu plano no relógio como treinos nativ
 
 COMO FUNCIONA
 1. Abra a Athly no relógio. Ela mostra um código de 8 dígitos.
-2. No app Athly do iPhone, vá em Configurações > Relógio Garmin e digite o código.
+2. No app Athly do iPhone, vá em Perfil > Integrações > Garmin e digite o código.
 3. Os treinos sincronizam sempre que você abre a Athly no relógio. Escolha um na lista para começar, ou encontre depois em Treino > Treinos.
 
 RECURSOS
@@ -79,7 +79,7 @@ Athly bringt deine geplanten Lauftrainings als native Trainings auf deine Uhr. �
 
 SO FUNKTIONIERT ES
 1. Öffne Athly auf der Uhr. Sie zeigt einen 8-stelligen Code.
-2. Gehe in der Athly-App auf dem iPhone zu Einstellungen > Garmin-Uhr und gib den Code ein.
+2. Gehe in der Athly-App auf dem iPhone zu Profil > Integrationen > Garmin und gib den Code ein.
 3. Deine Trainings werden bei jedem Öffnen von Athly auf der Uhr synchronisiert. Wähle eines aus der Liste, um es zu starten, oder finde es später unter Training > Trainings.
 
 FUNKTIONEN

@@ -22106,7 +22106,136 @@
       }
     },
     "Último envio confirmado: %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último envio confirmado: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last confirmed upload: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte bestätigte Übertragung: %@"
+          }
+        }
+      }
+    },
+    "Enviar treinos ao Zepp" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar treinos ao Zepp"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send workouts to Zepp"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainings an Zepp senden"
+          }
+        }
+      }
+    },
+    "Sem treinos agendados. O Zepp removeu os treinos enviados para esse período." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem treinos agendados. O Zepp removeu os treinos enviados para esse período."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No workouts scheduled. Zepp removed the workouts sent for this period."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Trainings geplant. Zepp hat die für diesen Zeitraum gesendeten Trainings entfernt."
+          }
+        }
+      }
+    },
+    "Treinos aceitos pelo Zepp: %lld" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treinos aceitos pelo Zepp: %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workouts accepted by Zepp: %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von Zepp akzeptierte Trainings: %lld"
+          }
+        }
+      }
+    },
+    "Abra o Zepp e sincronize o relógio." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o Zepp e sincronize o relógio."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Zepp and sync your watch."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne Zepp und synchronisiere deine Uhr."
+          }
+        }
+      }
+    },
+    "Não foi possível abrir o Zepp." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível abrir o Zepp."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not open Zepp."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zepp konnte nicht geöffnet werden."
+          }
+        }
+      }
     },
     "Ultra" : {
       "extractionState" : "stale",
@@ -23791,6 +23920,600 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pläne ansehen"
+          }
+        }
+      }
+    },
+    "Saúde e integrações" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saúde e integrações"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health and integrations"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesundheit und Integrationen"
+          }
+        }
+      }
+    },
+    "Garmin" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garmin"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garmin"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garmin"
+          }
+        }
+      }
+    },
+    "Amazfit" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amazfit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amazfit"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amazfit"
+          }
+        }
+      }
+    },
+    "Consultando conexão…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultando conexão…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking connection…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung wird geprüft…"
+          }
+        }
+      }
+    },
+    "Temporariamente indisponível" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporariamente indisponível"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporarily unavailable"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorübergehend nicht verfügbar"
+          }
+        }
+      }
+    },
+    "Falha ao consultar conexão" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falha ao consultar conexão"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to check connection"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung konnte nicht geprüft werden"
+          }
+        }
+      }
+    },
+    "Relógios" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relógios"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watches"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uhren"
+          }
+        }
+      }
+    },
+    "Saúde" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saúde"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesundheit"
+          }
+        }
+      }
+    },
+    "Via Connect IQ" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via Connect IQ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via Connect IQ"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über Connect IQ"
+          }
+        }
+      }
+    },
+    "Via Zepp" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via Zepp"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via Zepp"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über Zepp"
+          }
+        }
+      }
+    },
+    "Adicionar outro relógio" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar outro relógio"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add another watch"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Uhr hinzufügen"
+          }
+        }
+      }
+    },
+    "Leve seus treinos da Athly para o Garmin e receba suas corridas de volta." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leve seus treinos da Athly para o Garmin e receba suas corridas de volta."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send your Athly workouts to your Garmin and get your runs back in Athly."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sende deine Athly-Trainings an deine Garmin und erhalte deine Läufe zurück in Athly."
+          }
+        }
+      }
+    },
+    "Onde encontrar o código" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onde encontrar o código"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where to find the code"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wo finde ich den Code?"
+          }
+        }
+      }
+    },
+    "Como funciona" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como funciona"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How it works"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So funktioniert es"
+          }
+        }
+      }
+    },
+    "Abra o app Athly no relógio com o Garmin Connect aberto no iPhone para sincronizar os próximos 7 dias. Corra com o app Athly para acompanhar o ritmo de cada tiro. Salve a corrida com o iPhone por perto e confirme a rota e os resultados na Athly." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o app Athly no relógio com o Garmin Connect aberto no iPhone para sincronizar os próximos 7 dias. Corra com o app Athly para acompanhar o ritmo de cada tiro. Salve a corrida com o iPhone por perto e confirme a rota e os resultados na Athly."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Athly on your watch with Garmin Connect open on your iPhone to sync the next 7 days. Run with Athly to track your pace for each interval. Save the run with your iPhone nearby, then confirm the route and results in Athly."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne Athly auf der Uhr und Garmin Connect auf dem iPhone, um die nächsten 7 Tage zu synchronisieren. Laufe mit Athly, um die Pace jedes Intervalls zu sehen. Speichere den Lauf mit dem iPhone in der Nähe und bestätige Route und Ergebnisse in Athly."
+          }
+        }
+      }
+    },
+    "Digite o código na Athly" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite o código na Athly"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the code in Athly"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib den Code in Athly ein"
+          }
+        }
+      }
+    },
+    "Digite na Athly o código exibido no relógio" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite na Athly o código exibido no relógio"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the code shown on your watch in Athly"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib den Code von der Uhr in Athly ein"
+          }
+        }
+      }
+    },
+    "Conecte sua conta Zepp para trazer as corridas do Amazfit para a Athly." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte sua conta Zepp para trazer as corridas do Amazfit para a Athly."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect your Zepp account to bring your Amazfit runs into Athly."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde dein Zepp-Konto, um deine Amazfit-Läufe in Athly zu importieren."
+          }
+        }
+      }
+    },
+    "Conectar ao Zepp" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar ao Zepp"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect to Zepp"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Zepp verbinden"
+          }
+        }
+      }
+    },
+    "Como sincronizar corridas" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como sincronizar corridas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to sync runs"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läufe synchronisieren"
+          }
+        }
+      }
+    },
+    "Após correr, sincronize o relógio no Zepp. Na Athly, vincule a corrida a um treino, salve como corrida livre ou ignore. Para escolher outra corrida, abra o treino e toque em Concluir treino ou Adicionar dados." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Após correr, sincronize o relógio no Zepp. Na Athly, vincule a corrida a um treino, salve como corrida livre ou ignore. Para escolher outra corrida, abra o treino e toque em Concluir treino ou Adicionar dados."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After your run, sync your watch in Zepp. In Athly, link the run to a workout, save it as a free run or ignore it. To choose another run, open the workout and tap Complete workout or Add data."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronisiere die Uhr nach dem Lauf in Zepp. Verknüpfe den Lauf in Athly mit einem Training, speichere ihn als freien Lauf oder ignoriere ihn. Um einen anderen Lauf auszuwählen, öffne das Training und tippe auf Training abschließen oder Daten hinzufügen."
+          }
+        }
+      }
+    },
+    "Como enviar treinos" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como enviar treinos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to send workouts"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainings senden"
+          }
+        }
+      }
+    },
+    "O envio substitui os treinos de hoje e dos próximos seis dias. Se não houver treinos, o Zepp limpa esse período. Depois, abra o Zepp e sincronize o relógio." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O envio substitui os treinos de hoje e dos próximos seis dias. Se não houver treinos, o Zepp limpa esse período. Depois, abra o Zepp e sincronize o relógio."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending replaces workouts for today and the next six days. If there are no workouts, Zepp clears this period. Then open Zepp and sync your watch."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Senden ersetzt die Trainings für heute und die nächsten sechs Tage. Sind keine Trainings geplant, löscht Zepp die Trainings für diesen Zeitraum. Öffne danach Zepp und synchronisiere deine Uhr."
+          }
+        }
+      }
+    },
+    "Atualizar conexão" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar conexão"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh connection"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung aktualisieren"
+          }
+        }
+      }
+    },
+    "Desconectar do Zepp?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectar do Zepp?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disconnect from Zepp?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung mit Zepp trennen?"
+          }
+        }
+      }
+    },
+    "Treinos planejados" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treinos planejados"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planned workouts"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geplante Trainings"
+          }
+        }
+      }
+    },
+    "Próximos 7 dias" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximos 7 dias"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next 7 days"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste 7 Tage"
           }
         }
       }

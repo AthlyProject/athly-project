@@ -9,7 +9,7 @@ RevenueCat.
 - Bundle ID da Live Activity: `com.athly.runner.liveactivity`.
 - SDK RevenueCat: `purchases-ios-spm` `5.78.0`.
 - O app configura o SDK em `AthlyRunnerApp.swift` usando `REVENUECAT_API_KEY`.
-- A key atual em `athly-ios/Config/Config.xcconfig` e `test_...`; nao submeter para review assim.
+- Confira a chave efetiva da build antes de submeter para revisão. A configuração local pode substituir a do projeto.
 - O app usa `Purchases.logIn(userId)` com o id do usuario Athly como `app_user_id`.
 - Entitlement esperado no RevenueCat: `basic`.
 - Offerings esperadas no RevenueCat: `default` e `founder`.
@@ -140,7 +140,8 @@ voce reconhecer a tela caso o App Store Connect apareca parcialmente traduzido.
    - Envie eventos de Sandbox e Producao durante a fase de teste.
 
 9. Customer Center:
-   - O app usa `CustomerCenterView()` em Perfil > Gerenciar assinatura.
+   - O app usa `CustomerCenterView()` em Perfil > Ajustes > Gerenciar assinatura.
+   - Durante o teste, Perfil > Ajustes > Ver planos abre as ofertas.
    - Confirme se seu plano RevenueCat habilita Customer Center; se nao habilitar, precisamos trocar
      essa tela por um fallback para gerenciamento nativo da Apple.
 

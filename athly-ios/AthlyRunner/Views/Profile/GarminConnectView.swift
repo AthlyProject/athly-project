@@ -6,83 +6,62 @@ import SwiftUI
 struct GarminConnectView: View {
     @StateObject private var viewModel: GarminConnectViewModel
     @State private var deviceToUnpair: ConnectIqDevice?
+    @Environment(\.dynamicTypeSize) private var typeSize
     @FocusState private var codeFocused: Bool
 
     init(viewModel: GarminConnectViewModel = GarminConnectViewModel()) {
         _viewModel = StateObject(wrappedValue: viewModel)
     }
 
+    private var connection: ConnectionStatus {
+        if viewModel.isLoading { return .loading }
+        if viewModel.devices.isEmpty && viewModel.loadFailed { return .failed }
+        return .garmin(viewModel.devices)
+    }
+
     var body: some View {
-        ZStack {
-            AthlyTheme.Color.bg
-                .ignoresSafeArea()
+        IntegrationScreen {
+            WatchHeader(brand: .garmin, status: connection)
 
-            RadialGradient(
-                colors: [AthlyTheme.Color.primary.opacity(0.12), .clear],
-                center: .init(x: 0.0, y: 0.0),
-                startRadius: 0, endRadius: 220
-            )
-            .ignoresSafeArea()
-
-            ScrollView {
-                VStack(spacing: AthlyTheme.Space.s2) {
-                    Text("Leve os treinos da Athly para o seu Garmin. Corra com o app Athly no relógio: ele mostra o pace de cada tiro, grava a corrida e envia a rota e o resultado de cada passo de volta para a Athly.")
-                        .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.text2)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 2)
-                        .padding(.bottom, 2)
-
-                    if !viewModel.devices.isEmpty {
-                        AthlySectionLabel("Seus relógios")
-                        devicesGroup
-                    }
-
-                    AthlySectionLabel("Como conectar")
-                    stepsGroup
-
-                    // O campo de dados foi substituído pelo app único; a seção só fica para quem
-                    // ainda tem um pareado.
-                    if hasDataField {
-                        AthlySectionLabel("Rota e resultado de cada tiro")
-                        fieldStepsGroup
-                    }
-
-                    AthlySectionLabel("Código do relógio")
-                    codeGroup
-
-                    if let error = viewModel.errorMessage {
-                        Text(error)
-                            .font(AthlyTheme.Typography.body(13))
-                            .foregroundStyle(AthlyTheme.Color.dangerInk)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.horizontal, 2)
-                    }
-
-                    Text("Os treinos dos próximos 7 dias sincronizam sempre que você abre o app Athly no relógio. No iPhone, mantenha o Garmin Connect aberto durante a sincronização.")
-                        .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.text3)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 2)
-                        .padding(.top, 8)
-
-                    Text("Depois de salvar a corrida no app Athly do relógio (com o celular por perto), ela aparece aqui para você confirmar o treino.")
-                        .font(AthlyTheme.Typography.body(13))
-                        .foregroundStyle(AthlyTheme.Color.text3)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 2)
+            if !viewModel.devices.isEmpty {
+                AthlySectionLabel("Seus relógios")
+                devicesGroup
+                AthlyListGroup {
+                    IntegrationHelp("Adicionar outro relógio") { codeGroup }
                 }
-                .padding(AthlyTheme.Space.s4)
+            } else if connection != .loading {
+                Text("Leve seus treinos da Athly para o Garmin e receba suas corridas de volta.")
+                    .font(AthlyTheme.Typography.body(14))
+                    .foregroundStyle(AthlyTheme.Color.text2)
+                    .multilineTextAlignment(.center)
+                AthlySectionLabel("Código do relógio")
+                codeGroup
             }
-            .scrollContentBackground(.hidden)
-            .scrollDismissesKeyboard(.interactively)
-            .athlyTabBarContentClearance()
+
+            if let error = viewModel.errorMessage {
+                Text(error)
+                    .font(AthlyTheme.Typography.body(14))
+                    .foregroundStyle(AthlyTheme.Color.dangerInk)
+                if viewModel.loadFailed {
+                    Button("Tentar novamente") { Task { await viewModel.load() } }
+                        .foregroundStyle(AthlyTheme.Color.primaryInk)
+                }
+            }
+
+            AthlyListGroup {
+                IntegrationHelp("Onde encontrar o código") { stepsGroup }
+                AthlyRowDivider()
+                IntegrationHelp("Como funciona") {
+                    Text("Abra o app Athly no relógio com o Garmin Connect aberto no iPhone para sincronizar os próximos 7 dias. Corra com o app Athly para acompanhar o ritmo de cada tiro. Salve a corrida com o iPhone por perto e confirme a rota e os resultados na Athly.")
+                }
+                if hasDataField {
+                    AthlyRowDivider()
+                    IntegrationHelp("Campo de dados Athly") { fieldStepsGroup }
+                }
+            }
         }
-        .navigationTitle("Relógio Garmin")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationTitle("Garmin")
+        .refreshable { await viewModel.load() }
         .task { await viewModel.load() }
         // Depois do código confirmado, acompanha até o relógio aparecer como ativo.
         .task(id: viewModel.hasPendingDevice) { await viewModel.watchPendingDevices() }
@@ -120,12 +99,16 @@ struct GarminConnectView: View {
 
     private func deviceRow(_ device: ConnectIqDevice) -> some View {
         let status = statusLine(for: device)
-        return AthlyListRow(
-            systemImage: device.isDataField ? "map.fill" : "stopwatch.fill",
-            title: device.isDataField ? Text("Campo de dados Athly") : Text("Relógio Garmin"),
-            subtitle: Text(status.text),
-            subtitleColor: status.color
-        ) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 0))
+        return layout {
+            AthlyListRow(
+                systemImage: device.isDataField ? "map.fill" : "stopwatch.fill",
+                title: device.isDataField ? Text("Campo de dados Athly") : Text("Relógio Garmin"),
+                subtitle: Text(status.text),
+                subtitleColor: status.color
+            )
             if viewModel.workingDeviceId == device.id {
                 ProgressView()
                     .tint(AthlyTheme.Color.primary)
@@ -138,14 +121,18 @@ struct GarminConnectView: View {
                         .font(AthlyTheme.Typography.semibold(13))
                         .foregroundStyle(AthlyTheme.Color.dangerInk)
                         .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
+                        .padding(.vertical, 8)
                         .overlay(
                             Capsule().stroke(AthlyTheme.Color.danger.opacity(0.35), lineWidth: 1)
                         )
                 }
+                .frame(minHeight: 44)
                 .buttonStyle(.plain)
+                .disabled(viewModel.workingDeviceId != nil)
             }
         }
+        .padding(.trailing, 12)
+        .padding(.bottom, typeSize.isAccessibilitySize ? 12 : 0)
     }
 
     private var stepsGroup: some View {
@@ -173,7 +160,7 @@ struct GarminConnectView: View {
             AthlyRowDivider()
             AthlyListRow(
                 systemImage: "3.circle.fill",
-                title: Text("Digite o código abaixo")
+                title: Text("Digite o código na Athly")
             )
         }
     }
@@ -199,7 +186,7 @@ struct GarminConnectView: View {
             AthlyListRow(
                 systemImage: "3.circle.fill",
                 title: Text("Abra a corrida no relógio"),
-                subtitle: Text("O campo mostra um código: digite abaixo")
+                subtitle: Text("Digite na Athly o código exibido no relógio")
             )
         }
     }

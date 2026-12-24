@@ -455,19 +455,9 @@ struct PlanView: View {
                         .foregroundStyle(isDone ? AthlyTheme.Color.text2 : AthlyTheme.Color.text1)
                         .lineLimit(2)
 
-                    HStack(spacing: AthlyTheme.Space.s2) {
-                        Text(workout.sportType.label)
-                            .font(AthlyTheme.Typography.medium(13))
-                        if let minutes = workout.totalDurationMinutes {
-                            Circle()
-                                .fill(AthlyTheme.Color.text3)
-                                .frame(width: 3, height: 3)
-                                .accessibilityHidden(true)
-                            Text("\(minutes) min")
-                                .font(AthlyTheme.Typography.mono(12))
-                        }
-                    }
-                    .foregroundStyle(AthlyTheme.Color.text3)
+                    Text(workout.sportType.label)
+                        .font(AthlyTheme.Typography.medium(13))
+                        .foregroundStyle(AthlyTheme.Color.text3)
                 }
 
                 Spacer(minLength: AthlyTheme.Space.s1)

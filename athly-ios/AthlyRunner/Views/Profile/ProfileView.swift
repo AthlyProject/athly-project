@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Perfil do atleta (design v2): identidade, estatísticas de vida, meta ativa, dias de treino
-/// e recordes pessoais. Toda a parametrização do app mora agora em `SettingsView`.
+/// e recordes pessoais. Atalho para integrações e acesso aos ajustes.
 struct ProfileView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
     @EnvironmentObject var runStore: RunStore
@@ -84,6 +84,8 @@ struct ProfileView: View {
                         }
 
                         section("Dias disponíveis para treinar") { trainingDaysSection }
+
+                        IntegrationsShortcut()
 
                         if heartRateZones.zones?.shouldShowInProfile == true {
                             HeartRateZonesCard(model: heartRateZones) { suggestedMaximum = $0; showEditProfile = true }

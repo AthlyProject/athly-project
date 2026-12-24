@@ -15,7 +15,7 @@ App iOS ──POST /connect-iq/pairings/claim {código}──► backend   (pare
 ```
 
 - **Pareamento**: na primeira abertura o relógio mostra um código; o atleta digita em
-  Athly › Configurações › Relógio Garmin. O relógio recebe um token próprio (não é o JWT do app).
+  Athly › Perfil › Integrações › Garmin. O relógio recebe um token próprio (não é o JWT do app).
 - **Sincronização**: sempre que o app abre no relógio. Treinos novos ou alterados são baixados,
   os que saíram do plano são apagados. Não há sincronização em segundo plano: a Garmin não deixa
   baixar treino FIT em background.
@@ -194,7 +194,7 @@ App iOS: GET /connect-iq/activities → pop-up de corrida detectada → vincular
   ou "Corrida perdida"; sem nada recente, a versão ("Athly 1.0.2") — subir `Config.APP_VERSION` a
   cada build instalado.
 - **No app**: com o campo pareado, a cópia da corrida no Apple Health espera até 2 h pela versão do
-  campo. Em Ajustes › Relógio Garmin, "último contato" mostra quando o campo falou com o backend.
+  campo. Em Perfil › Integrações › Garmin, "último contato" mostra quando o campo falou com o backend.
 - **Formato da rota**: `source/TrackCodec.mc` ↔ `athly-backend/src/modules/connect-iq/activity/track-codec.ts`.
   Mudar um exige mudar o outro.
 - No backend a rota fica no máximo 30 dias; o app não conclui treino sozinho.
