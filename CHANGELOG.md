@@ -1,3 +1,15 @@
+# [1.24.0](https://github.com/AthlyProject/athly-project/compare/v1.23.1...v1.24.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **ios:** make biometric vault query concurrency-safe ([d46097e](https://github.com/AthlyProject/athly-project/commit/d46097e78f211a0bb39d467dc926e1e9321f6e4e))
+
+
+### Features
+
+* **ios:** add integrations screen for watches and Apple Health ([fb0d3cf](https://github.com/AthlyProject/athly-project/commit/fb0d3cf2c53da8b2aa466566945eec4a70d66176))
+
 ## [1.23.1](https://github.com/AthlyProject/athly-project/compare/v1.23.0...v1.23.1) (2026-12-23)
 
 
