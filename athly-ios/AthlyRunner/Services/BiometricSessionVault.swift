@@ -42,11 +42,13 @@ protocol BiometricSessionVault: Sendable {
 }
 
 struct KeychainBiometricSessionVault: BiometricSessionVault {
-    private static let query: [String: Any] = [
-        kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "app.athly.runner.biometric",
-        kSecAttrAccount as String: "athly_biometric_session",
-    ]
+    private static var query: [String: Any] {
+        [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: "app.athly.runner.biometric",
+            kSecAttrAccount as String: "athly_biometric_session",
+        ]
+    }
 
     var kind: BiometryKind {
         let context = LAContext()
