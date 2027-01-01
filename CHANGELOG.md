@@ -1,3 +1,10 @@
+## [1.24.1](https://github.com/AthlyProject/athly-project/compare/v1.24.0...v1.24.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* garmin updates ([5025b63](https://github.com/AthlyProject/athly-project/commit/5025b639b2ba36fd2f37ed2e022fe387a653497b))
+
 # [1.24.0](https://github.com/AthlyProject/athly-project/compare/v1.23.1...v1.24.0) (2026-12-24)
 
 
