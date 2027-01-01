@@ -119,7 +119,22 @@ class Recorder {
         _active = false;
         var parts = (_track as Track).finish();
         RunQueue.discardBlocks(_id, parts);
+        RunCheckpoint.clear();
         reset();
+    }
+
+    // Grava a corrida como está até agora: se o app fechar no meio, dá para enviar o que já foi
+    // (ver RunCheckpoint).
+    function checkpoint(title as String) as Void {
+        if (!_active || _timerMs / 1000 < MIN_TIMER_SEC || _lastActive <= _start) {
+            return;
+        }
+        var laps = _laps.slice(0, null);
+        var open = _lap.close(laps.size(), _lastActive - _start, _distance, _timerMs);
+        if (open != null && laps.size() < MAX_LAPS) {
+            laps.add(open);
+        }
+        RunCheckpoint.save(_id, title, header((_track as Track).persist(), laps));
     }
 
     // Corrida salva: finaliza e põe na fila de envio. Devolve se entrou na fila. `title` é o nome
@@ -134,11 +149,26 @@ class Recorder {
         if (_timerMs / 1000 < MIN_TIMER_SEC || _lastActive <= _start) {
             RunQueue.discardBlocks(_id, parts);
             RunQueue.setLastEvent(RunQueue.EVENT_TOO_SHORT, _timerMs / 1000);
+            RunCheckpoint.clear();
             reset();
             return false;
         }
         closeLap(_lastActive);
+        var queued = RunQueue.enqueue(_id, header(parts, _laps), now, title);
+        if (queued) {
+            RunQueue.setLastEvent(RunQueue.EVENT_QUEUED, parts);
+            UploadRules.scheduleRetries();
+        } else {
+            RunQueue.discardBlocks(_id, parts);
+            RunQueue.setLastEvent(RunQueue.EVENT_NO_ROOM, 0);
+        }
+        RunCheckpoint.clear();
+        reset();
+        return queued;
+    }
 
+    // Cabeçalho no formato do POST /connect-iq/activities.
+    private function header(parts as Number, laps as Array<Dictionary>) as Dictionary {
         var header = {
             "id" => _id,
             "start" => _start,
@@ -147,7 +177,7 @@ class Recorder {
             "distance" => _distance,
             "timer" => _timerMs / 1000.0,
             "parts" => parts,
-            "laps" => _laps,
+            "laps" => laps,
             "pauses" => _pauses,
             "appVersion" => Config.APP_VERSION,
         } as Dictionary;
@@ -160,20 +190,16 @@ class Recorder {
         if (_workoutId != null) {
             header["workoutId"] = _workoutId;
         }
-        var queued = RunQueue.enqueue(_id, header, now, title);
-        if (queued) {
-            RunQueue.setLastEvent(RunQueue.EVENT_QUEUED, parts);
-            UploadRules.scheduleRetries();
-        } else {
-            RunQueue.discardBlocks(_id, parts);
-            RunQueue.setLastEvent(RunQueue.EVENT_NO_ROOM, 0);
-        }
-        reset();
-        return queued;
+        return header;
     }
 
     private function begin(now as Number) as Void {
         reset();
+        // Corrida interrompida que o atleta deixou para depois: vai para a fila antes que o
+        // checkpoint desta a substitua.
+        if (RunCheckpoint.load() != null && !RunCheckpoint.recover(now)) {
+            RunCheckpoint.discard();
+        }
         _active = true;
         _start = now;
         _lastActive = now;
@@ -298,6 +324,8 @@ class Track {
     private var _used as Number = 0;
     private var _seq as Number = 0;
     private var _ok as Boolean = true;
+    // Bloco aberto que já tem uma cópia parcial no Storage (persist), ou -1.
+    private var _persistedSeq as Number = -1;
 
     function initialize(id as String) {
         _id = id;
@@ -323,6 +351,18 @@ class Track {
         return _seq;
     }
 
+    // Copia o bloco aberto para o Storage sem fechá-lo (o flush grava por cima) e devolve quantos
+    // blocos existem lá.
+    function persist() as Number {
+        if (_ok && _used > 0 && _buffer != null) {
+            var data = (_buffer as ByteArray).slice(0, _used * TrackCodec.POINT_BYTES);
+            if (RunCheckpoint.put(RunQueue.blockKey(_id, _seq), data)) {
+                _persistedSeq = _seq;
+            }
+        }
+        return _persistedSeq == _seq ? _seq + 1 : _seq;
+    }
+
     private function flush() as Void {
         if (_used == 0 || _buffer == null) {
             return;
@@ -333,6 +373,10 @@ class Track {
             _seq++;
         } else {
             _ok = false;
+            // Sem espaço para o bloco inteiro: fica a cópia parcial do último checkpoint.
+            if (_persistedSeq == _seq) {
+                _seq++;
+            }
         }
         _buffer = null;
         _used = 0;

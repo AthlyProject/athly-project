@@ -7,7 +7,16 @@ import Toybox.WatchUi;
 // sincronizar, a opção da lista nativa da Garmin e desconectar. Montado do que está salvo no
 // relógio, então funciona sem celular.
 module WorkoutMenu {
+    // Corrida interrompida no meio: resolve antes de mostrar o menu.
     function show() as Void {
+        if (RunCheckpoint.load() != null) {
+            RecoveryMenu.show();
+            return;
+        }
+        showMenu();
+    }
+
+    function showMenu() as Void {
         WatchUi.switchToView(build(), new WorkoutMenuDelegate(), WatchUi.SLIDE_IMMEDIATE);
     }
 

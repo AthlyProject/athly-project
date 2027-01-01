@@ -129,15 +129,31 @@ Salvar: UploadView envia na hora (POST /connect-iq/activities + parts, com worko
         sobrou fila → UploadService a cada 5 min
 ```
 
-- **Tela da corrida**: pace médio de 30 s com fundo verde/vermelho/azul conforme a faixa do passo,
-  nome do passo ("400m forte 3/6"), faixa e quanto falta. Cima/baixo: FC, tempo e distância
-  totais, próximo passo.
+- **Antes de começar**: nome, número de passos e duração estimada do treino, e o GPS. START sem GPS
+  só avisa; um segundo START começa assim mesmo.
+- **Tela da corrida**: nome do passo ("400m forte 3/6"), quanto falta, pace médio de 30 s com a régua
+  da faixa, FC e pace médio do passo. Anel da borda verde no alvo, vermelho lento, azul rápido. Nos
+  primeiros 15 s do passo o pace aparece em cinza ("Ajustando"): ainda não vale. Nos últimos
+  10 s/100 m o próximo passo aparece em amarelo. Cima/baixo: médias, zonas, cadência, tempo e
+  distância totais.
+- **Passo novo**: por 4 s a tela mostra nome, duração, alvo e a orientação do treinador (`notes`).
+- **Corrida livre**: volta automática a cada km, com a parcial na tela por 5 s.
 - **Botões**: START inicia; durante a corrida, START pausa e abre Retomar / Salvar / Descartar
   (descartar pede dois toques). BACK/LAP avança o passo (obrigatório em passo aberto) ou marca
-  volta numa corrida livre.
-- **Avisos**: vibra na troca de passo, 5 s/50 m antes do fim do passo, e quando o pace de 30 s fica
-  fora da faixa por 10 s (dois toques: lento; um longo: rápido), repetindo a cada 30 s enquanto
-  continuar fora.
+  volta numa corrida livre. Depois de começar, toque na tela e deslizar para o lado não fazem nada
+  (suor, chuva, manga); deslizar na vertical troca de página.
+- **Vibrações**: passo novo longo-curto · acelere três curtos · segure um longo · 5 s/50 m para o fim
+  do passo um curto · treino concluído dois longos · km fechado ou pausa esquecida dois médios.
+- **Avisos de pace**: fora da faixa por 10 s, repetindo a cada 30 s; não valem nos primeiros 15 s do
+  passo. **De FC**: fora da faixa por 20 s, repetindo a cada 60 s; não valem no primeiro minuto,
+  porque a FC demora a responder. Usa `minBpm`/`maxBpm` da Athly; sem eles, a zona do perfil Garmin.
+- **Pausa**: vibra a cada minuto (até 10 vezes) enquanto a corrida estiver pausada.
+- **Fim**: ao concluir o treino a tela oferece salvar (START) ou continuar (BACK, ou espere 20 s).
+  Depois de salvar, mostra distância, tempo, pace e quantos passos com alvo ficaram na faixa (pela
+  média do passo).
+- **Corrida interrompida**: a cada minuto e a cada volta o `RunCheckpoint` guarda a corrida. Se o app
+  fechar no meio, a próxima abertura oferece enviar à Athly ou descartar; começar outra corrida sem
+  responder põe a interrompida na fila. Vale para a Athly, não para o FIT da Garmin.
 - **Menu Corridas**: envia na hora o que ficou no relógio e pergunta à Athly
   (`GET /connect-iq/activities/status?ids=…`) a situação das 5 últimas corridas: "A enviar",
   "Aguardando o app" (chegou, falta confirmar no iPhone), "Salva: <treino>", "Salva como corrida

@@ -7,6 +7,8 @@ module WorkoutPlan {
     const BY_TIME = 0;
     const BY_DISTANCE = 1;
     const OPEN = 2;
+    // Pace suposto para estimar a duração de um passo por distância sem alvo de pace.
+    const DEFAULT_SEC_PER_KM = 360;
 
     // Activity.WorkoutIntensity, o mesmo número que o campo de dados mandava ao backend.
     function intensityOf(name as String?) as Number? {
@@ -35,6 +37,7 @@ module WorkoutPlan {
     //   "name" String, "notes" String?, "intensity" Number?,
     //   "by" BY_*, "value" Number (s ou m; 0 se OPEN),
     //   "fast"/"slow" Number? (faixa de pace s/km), "zone" Number? (zona de FC),
+    //   "minBpm"/"maxBpm" Number? (limites de FC da Athly, valem mais que a zona),
     //   "rep"/"reps" Number? (repetição atual/total, dentro de um bloco repetido)
     // }
     function expand(steps as Array) as Array<Dictionary> {
@@ -100,6 +103,12 @@ module WorkoutPlan {
                 step["slow"] = target["slowSecPerKm"];
             } else if (kind != null && kind.equals("hr") && target["zone"] instanceof Number) {
                 step["zone"] = target["zone"];
+                if (target["minBpm"] instanceof Number) {
+                    step["minBpm"] = target["minBpm"];
+                }
+                if (target["maxBpm"] instanceof Number) {
+                    step["maxBpm"] = target["maxBpm"];
+                }
             }
         }
         return step;
@@ -112,6 +121,24 @@ module WorkoutPlan {
             copy[keys[i]] = step[keys[i]];
         }
         return copy;
+    }
+
+    // Duração estimada em segundos (passos abertos contam zero).
+    function estimateSeconds(steps as Array<Dictionary>) as Number {
+        var total = 0;
+        for (var i = 0; i < steps.size(); i++) {
+            var step = steps[i];
+            var value = step["value"] as Number;
+            if ((step["by"] as Number) == BY_TIME) {
+                total += value;
+            } else if ((step["by"] as Number) == BY_DISTANCE) {
+                var fast = step["fast"] as Number?;
+                var slow = step["slow"] as Number?;
+                var pace = fast != null && slow != null ? (fast + slow) / 2 : DEFAULT_SEC_PER_KM;
+                total += (value / 1000.0 * pace).toNumber();
+            }
+        }
+        return total;
     }
 
     // "400m forte 3/6"

@@ -51,6 +51,6 @@ function averagePaceNeedsFiftyMeters(logger as Logger) as Boolean {
     Test.assert(PaceMath.average(10000, 40.0) == null);
     Test.assert(PaceMath.average(0, 1000.0) == null);
     // 25 min em 5 km = 5:00/km
-    Test.assertEqual(PaceMath.average(1500000, 5000.0), 300);
+    Test.assertEqual(PaceMath.average(1500000, 5000.0) as Number, 300);
     return true;
 }

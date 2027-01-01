@@ -57,12 +57,9 @@
     <string id="Paused">Paused</string>
     <string id="Pace30">Pace 30s</string>
     <string id="HeartRate">Heart rate</string>
-    <string id="NextStep">Next:</string>
     <string id="Cadence">spm</string>
     <string id="AvgPace">Avg pace</string>
     <string id="AvgHeartRate">Avg HR</string>
-    <string id="AvgCadence">Avg cadence</string>
-    <string id="ZoneTarget">Z$1$ · target Z$2$</string>
     <string id="LapToContinue">LAP to continue</string>
     <string id="Resume">Resume</string>
     <string id="Save">Save</string>
@@ -90,4 +87,18 @@
     <string id="RunSavedFree">Saved as free run</string>
     <string id="RunIgnored">Ignored in the app</string>
     <string id="ConfirmInApp">Confirm in the Athly app</string>
+    <!-- Tela da corrida: avisos, pausa, fim e recuperação. -->
+    <string id="GpsWarning">No GPS. START again to run</string>
+    <string id="PlanSummary">$1$ steps · ~$2$ min</string>
+    <string id="Settling">Settling</string>
+    <string id="StepAverage">Step avg</string>
+    <string id="PausedBig">PAUSED</string>
+    <string id="PausedResume">START: resume</string>
+    <string id="PausedMenu">BACK: menu</string>
+    <string id="DoneSave">START: save</string>
+    <string id="DoneContinue">BACK: keep running</string>
+    <string id="OnTarget">On target: $1$/$2$</string>
+    <string id="KmSplit">Km $1$</string>
+    <string id="Unfinished">Unfinished run</string>
+    <string id="UnfinishedSend">Send to Athly</string>
 </strings>

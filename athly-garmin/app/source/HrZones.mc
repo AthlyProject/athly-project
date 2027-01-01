@@ -5,6 +5,9 @@ import Toybox.UserProfile;
 // Zonas de FC de corrida do perfil Garmin do atleta: [mín Z1, máx Z1, máx Z2, máx Z3, máx Z4,
 // máx Z5] em bpm — as mesmas que o campo de FC nativo usa.
 module HrZones {
+    // Faixa sem limite de cima (Z5, ou alvo que só traz o mínimo).
+    const NO_MAX = 999;
+
     // null sem perfil ou sem a permissão UserProfile: a tela mostra só os bpm.
     function load() as Array<Number>? {
         try {
@@ -26,6 +29,22 @@ module HrZones {
             }
         }
         return 5;
+    }
+
+    // Faixa [mín, máx] em bpm de uma zona 1–5, ou null para outro número.
+    function rangeOf(zone as Number, limits as Array<Number>) as [Number, Number]? {
+        if (zone < 1 || zone > 5) {
+            return null;
+        }
+        return [zone == 1 ? limits[0] : limits[zone - 1] + 1, zone == 5 ? NO_MAX : limits[zone]];
+    }
+
+    // "140-155", "<155" ou ">140".
+    function rangeText(range as [Number, Number]) as String {
+        if (range[1] == NO_MAX) {
+            return ">" + range[0];
+        }
+        return range[0] <= 0 ? "<" + range[1] : range[0] + "-" + range[1];
     }
 
     // Cores da Garmin: Z1 cinza, Z2 azul, Z3 verde, Z4 laranja, Z5 vermelho.

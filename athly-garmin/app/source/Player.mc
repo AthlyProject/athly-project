@@ -7,7 +7,7 @@ module PlayerEvent {
     const STEP_CHANGED = 1;
     // Faltam 5 s ou 50 m para o fim do passo.
     const STEP_ENDING = 2;
-    // Pace de 30 s fora da faixa há 10 s (no máximo um aviso a cada 30 s).
+    // Fora do alvo de pace ou de FC por tempo suficiente (ver Player): acelerar / segurar.
     const TOO_SLOW = 4;
     const TOO_FAST = 8;
     // Último passo terminou: a corrida continua gravando, sem alvo.
@@ -22,6 +22,22 @@ class Player {
     const ENDING_M = 50;
     const ALERT_AFTER_SEC = 10;
     const ALERT_EVERY_SEC = 30;
+    // No começo do passo o pace de 30 s ainda não vale: sem avisos e sem cor.
+    const SETTLE_SEC = 15;
+    // A FC demora a responder à mudança de ritmo: mais folga no começo do passo e entre avisos.
+    const HR_SETTLE_SEC = 60;
+    const HR_ALERT_AFTER_SEC = 20;
+    const HR_ALERT_EVERY_SEC = 60;
+    // Tela de apresentação do passo, e quando a tela principal passa a mostrar o próximo.
+    const INTRO_SEC = 4;
+    const PREVIEW_SEC = 10;
+    const PREVIEW_M = 100;
+
+    // Zonas de FC do relógio, para passos que só trazem o número da zona (RunSession preenche).
+    var hrZones as Array<Number>? = null;
+    // Passos com alvo já terminados, e quantos tiveram a média dentro dele (resumo da corrida).
+    var targeted as Number = 0;
+    var onTarget as Number = 0;
 
     private var _steps as Array<Dictionary>;
     private var _index as Number = -1;
@@ -34,6 +50,9 @@ class Player {
     // Último progresso, para a tela.
     private var _timerMs as Number = 0;
     private var _distance as Float = 0.0;
+    // FC do passo depois de HR_SETTLE_SEC.
+    private var _hrSum as Number = 0;
+    private var _hrCount as Number = 0;
 
     function initialize(steps as Array<Dictionary>) {
         _steps = steps;
@@ -79,6 +98,51 @@ class Player {
         return [step["fast"] as Number, step["slow"] as Number];
     }
 
+    // Faixa [mín, máx] em bpm do passo atual, ou null. Os limites da Athly valem mais que a zona do
+    // perfil Garmin, que pode ser outra.
+    function hrTarget() as [Number, Number]? {
+        var step = current();
+        if (step == null) {
+            return null;
+        }
+        var min = step["minBpm"] as Number?;
+        var max = step["maxBpm"] as Number?;
+        if (min != null || max != null) {
+            return [min != null ? min : 0, max != null ? max : HrZones.NO_MAX];
+        }
+        var zone = step["zone"] as Number?;
+        return zone != null && hrZones != null ? HrZones.rangeOf(zone, hrZones as Array<Number>) : null;
+    }
+
+    // Segundos de cronômetro desde o início do passo.
+    function stepSeconds() as Number {
+        return (_timerMs - _stepTimer0) / 1000;
+    }
+
+    function isIntro() as Boolean {
+        return current() != null && stepSeconds() < INTRO_SEC;
+    }
+
+    function isSettling() as Boolean {
+        return paceTarget() != null && stepSeconds() < SETTLE_SEC;
+    }
+
+    // Pace médio do passo atual, ou null nos primeiros 50 m.
+    function stepPace() as Number? {
+        return current() == null ? null : PaceMath.average(_timerMs - _stepTimer0, _distance - _stepDistance0);
+    }
+
+    // Perto do fim do passo, quando há um próximo para anunciar.
+    function isPreviewingNext() as Boolean {
+        var step = current();
+        var left = remaining();
+        if (step == null || left == null || next() == null) {
+            return false;
+        }
+        var limit = (step["by"] as Number) == WorkoutPlan.BY_TIME ? PREVIEW_SEC : PREVIEW_M;
+        return (step["value"] as Number) > limit && left <= limit;
+    }
+
     // Segundos (BY_TIME) ou metros (BY_DISTANCE) que faltam no passo; null num passo aberto.
     function remaining() as Number? {
         var step = current();
@@ -99,7 +163,7 @@ class Player {
     }
 
     // Uma vez por segundo, com o cronômetro rodando.
-    function update(timerMs as Number, distance as Float, paceSecPerKm as Number?) as Number {
+    function update(timerMs as Number, distance as Float, paceSecPerKm as Number?, heartRate as Number?) as Number {
         _timerMs = timerMs;
         _distance = distance;
         if (_done || _index < 0) {
@@ -123,7 +187,11 @@ class Player {
                 events |= PlayerEvent.STEP_ENDING;
             }
         }
-        return events | paceAlert(timerMs / 1000, paceSecPerKm);
+        if (heartRate != null && stepSeconds() >= HR_SETTLE_SEC) {
+            _hrSum += heartRate;
+            _hrCount++;
+        }
+        return events | targetAlert(timerMs / 1000, paceSecPerKm, heartRate);
     }
 
     // Botão de volta (passo aberto, ou o atleta quer pular) e fim natural do passo.
@@ -131,6 +199,9 @@ class Player {
         if (_done || _index < 0) {
             return PlayerEvent.NONE;
         }
+        _timerMs = timerMs;
+        _distance = distance;
+        scoreStep();
         if (_index + 1 >= _steps.size()) {
             _done = true;
             return PlayerEvent.DONE;
@@ -146,20 +217,48 @@ class Player {
         _warned = false;
         _outSince = null;
         _lastAlert = null;
+        _hrSum = 0;
+        _hrCount = 0;
     }
 
-    // Fora da faixa por ALERT_AFTER_SEC → avisa; enquanto continuar fora, repete no máximo a cada
-    // ALERT_EVERY_SEC.
-    private function paceAlert(nowSec as Number, pace as Number?) as Number {
+    // Passo terminado: a média ficou no alvo? Sem alvo ou sem medida suficiente, não conta.
+    private function scoreStep() as Void {
         var target = paceTarget();
-        if (target == null || pace == null) {
-            _outSince = null;
+        var average = stepPace();
+        if (target == null) {
+            target = hrTarget();
+            average = _hrCount > 0 ? _hrSum / _hrCount : null;
+        }
+        if (target == null || average == null) {
+            return;
+        }
+        targeted++;
+        if (PaceMath.offTarget(average, target) == 0) {
+            onTarget++;
+        }
+    }
+
+    // Aviso do alvo do passo: pace ou, sem ele, FC.
+    private function targetAlert(nowSec as Number, pace as Number?, heartRate as Number?) as Number {
+        var target = paceTarget();
+        if (target != null) {
+            var off = pace == null || isSettling() ? 0 : PaceMath.offTarget(pace, target);
+            return sustainedAlert(nowSec, off, ALERT_AFTER_SEC, ALERT_EVERY_SEC);
+        }
+        var range = hrTarget();
+        if (range == null) {
             return PlayerEvent.NONE;
         }
-        var slow = pace > target[1];
-        var fast = pace < target[0];
-        if (!slow && !fast) {
-            // De volta à faixa: um novo desvio avisa de novo depois de ALERT_AFTER_SEC.
+        // FC abaixo da faixa pede para acelerar: sinal trocado em relação ao pace em s/km.
+        var offBpm = heartRate == null || stepSeconds() < HR_SETTLE_SEC ? 0 : -PaceMath.offTarget(heartRate, range);
+        return sustainedAlert(nowSec, offBpm, HR_ALERT_AFTER_SEC, HR_ALERT_EVERY_SEC);
+    }
+
+    // off: positivo = lento demais, negativo = rápido demais, 0 = no alvo (ou sem medida). Fora por
+    // `after` segundos → avisa; enquanto continuar fora, repete no máximo a cada `every`.
+    private function sustainedAlert(nowSec as Number, off as Number, after as Number, every as Number) as Number {
+        if (off == 0) {
+            // De volta ao alvo: um novo desvio avisa de novo depois de `after`.
             _outSince = null;
             _lastAlert = null;
             return PlayerEvent.NONE;
@@ -168,13 +267,13 @@ class Player {
             _outSince = nowSec;
             return PlayerEvent.NONE;
         }
-        if (nowSec - (_outSince as Number) < ALERT_AFTER_SEC) {
+        if (nowSec - (_outSince as Number) < after) {
             return PlayerEvent.NONE;
         }
-        if (_lastAlert != null && nowSec - (_lastAlert as Number) < ALERT_EVERY_SEC) {
+        if (_lastAlert != null && nowSec - (_lastAlert as Number) < every) {
             return PlayerEvent.NONE;
         }
         _lastAlert = nowSec;
-        return slow ? PlayerEvent.TOO_SLOW : PlayerEvent.TOO_FAST;
+        return off > 0 ? PlayerEvent.TOO_SLOW : PlayerEvent.TOO_FAST;
     }
 }

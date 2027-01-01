@@ -1,5 +1,7 @@
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
+import Toybox.System;
 import Toybox.WatchUi;
 
 // Desenho de texto centralizado que cabe em telas redondas e quadradas.
@@ -15,7 +17,24 @@ module Ui {
         dc.clear();
     }
 
-    // Texto quebrado em linhas para caber em 80% da largura e `maxHeight` de altura.
+    // Largura útil para texto centrado que vai de y - half a y + half: 80% da tela, ou menos perto
+    // do topo e da base de uma tela redonda.
+    function widthAt(dc as Graphics.Dc, y as Number, half as Number) as Number {
+        var width = dc.getWidth();
+        var limit = width * 80 / 100;
+        if (System.getDeviceSettings().screenShape != System.SCREEN_SHAPE_ROUND) {
+            return limit;
+        }
+        var radius = width / 2;
+        var far = (y - dc.getHeight() / 2).abs() + half;
+        if (far >= radius) {
+            return width / 4;
+        }
+        var chord = (2 * Math.sqrt(radius * radius - far * far)).toNumber() - width * 2 / 100;
+        return chord < limit ? chord : limit;
+    }
+
+    // Texto quebrado em linhas para caber na largura da tela naquela altura e em `maxHeight`.
     function text(
         dc as Graphics.Dc,
         y as Number,
@@ -24,8 +43,13 @@ module Ui {
         color as Graphics.ColorType,
         maxHeight as Number
     ) as Void {
-        var width = (dc.getWidth() * 0.8).toNumber();
-        var fitted = Graphics.fitTextToArea(value, font, width, maxHeight, true);
+        // A letra ocupa ~2/3 da altura da fonte.
+        var line = dc.getFontHeight(font);
+        var fitted = Graphics.fitTextToArea(value, font, widthAt(dc, y, line / 3), maxHeight, true);
+        if (fitted != null && fitted.find("\n") != null) {
+            // Duas linhas ou mais chegam mais perto da borda.
+            fitted = Graphics.fitTextToArea(value, font, widthAt(dc, y, line * 5 / 6), maxHeight, true);
+        }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.drawText(
             dc.getWidth() / 2,
