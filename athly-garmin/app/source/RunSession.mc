@@ -28,6 +28,10 @@ class RunSession {
 
     var state as Number = RUN_READY;
     var player as Player?;
+    // Três medidas do pace, da mais rápida à mais estável: número grande (~3 s), cor e régua (10 s),
+    // vibração (30 s).
+    var livePace as LivePace = new LivePace();
+    var zonePace as PaceWindow = new PaceWindow(10);
     var pace as PaceWindow = new PaceWindow(30);
     // Último Activity.Info lido (a tela mostra tempo, distância, FC).
     var info as Activity.Info?;
@@ -194,6 +198,7 @@ class RunSession {
         }
         (_session as ActivityRecording.Session).stop();
         state = RUN_PAUSED;
+        livePace.reset();
         _pausedAt = Time.now().value();
         _reminders = 0;
         _doneUntil = 0;
@@ -269,6 +274,8 @@ class RunSession {
             if (state == RUN_RECORDING) {
                 var progress = currentProgress();
                 pace.add(progress[0] as Number, progress[1] as Float);
+                zonePace.add(progress[0] as Number, progress[1] as Float);
+                livePace.add(current.currentSpeed);
                 if (player != null) {
                     handle((player as Player).update(progress[0] as Number, progress[1] as Float, pace.secPerKm(), current.currentHeartRate));
                 } else if (autoLap.update(progress[0] as Number, progress[1] as Float)) {
@@ -295,6 +302,11 @@ class RunSession {
         }
     }
 
+    // Pace do número grande: o de agora, ou a média de 10 s num relógio sem velocidade atual.
+    function shownPace() as Number? {
+        return livePace.hasReading() ? livePace.secPerKm() : zonePace.secPerKm();
+    }
+
     // [cronômetro ms, distância m] do último Activity.Info.
     private function currentProgress() as Array {
         var timerMs = info != null && info.timerTime != null ? info.timerTime as Number : 0;
@@ -316,6 +328,7 @@ class RunSession {
                 saveCheckpoint(now);
             }
             pace.reset();
+            zonePace.reset();
             pulse([700, 200]);
             tone(Attention has :TONE_LAP ? Attention.TONE_LAP : null);
         }

@@ -22,7 +22,8 @@ class Player {
     const ENDING_M = 50;
     const ALERT_AFTER_SEC = 10;
     const ALERT_EVERY_SEC = 30;
-    // No começo do passo o pace de 30 s ainda não vale: sem avisos e sem cor.
+    // No começo do passo a média ainda não vale: sem cor (média de 10 s) e sem avisos (de 30 s).
+    const COLOR_SETTLE_SEC = 10;
     const SETTLE_SEC = 15;
     // A FC demora a responder à mudança de ritmo: mais folga no começo do passo e entre avisos.
     const HR_SETTLE_SEC = 60;
@@ -123,8 +124,9 @@ class Player {
         return current() != null && stepSeconds() < INTRO_SEC;
     }
 
+    // A cor e a régua ainda não valem.
     function isSettling() as Boolean {
-        return paceTarget() != null && stepSeconds() < SETTLE_SEC;
+        return paceTarget() != null && stepSeconds() < COLOR_SETTLE_SEC;
     }
 
     // Pace médio do passo atual, ou null nos primeiros 50 m.
@@ -242,7 +244,7 @@ class Player {
     private function targetAlert(nowSec as Number, pace as Number?, heartRate as Number?) as Number {
         var target = paceTarget();
         if (target != null) {
-            var off = pace == null || isSettling() ? 0 : PaceMath.offTarget(pace, target);
+            var off = pace == null || stepSeconds() < SETTLE_SEC ? 0 : PaceMath.offTarget(pace, target);
             return sustainedAlert(nowSec, off, ALERT_AFTER_SEC, ALERT_EVERY_SEC);
         }
         var range = hrTarget();

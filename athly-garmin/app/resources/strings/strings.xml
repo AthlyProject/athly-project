@@ -55,7 +55,7 @@
     <string id="PressStart">Press START to begin</string>
     <string id="WorkoutDone">Workout done</string>
     <string id="Paused">Paused</string>
-    <string id="Pace30">Pace 30s</string>
+    <string id="PaceNow">Pace</string>
     <string id="HeartRate">Heart rate</string>
     <string id="Cadence">spm</string>
     <string id="AvgPace">Avg pace</string>

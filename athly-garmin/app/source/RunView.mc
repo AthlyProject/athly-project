@@ -5,7 +5,7 @@ import Toybox.Position;
 import Toybox.System;
 import Toybox.WatchUi;
 
-// Tela da corrida. Página 0: o que se lê correndo — passo, quanto falta, pace de 30 s com a régua da
+// Tela da corrida. Página 0: o que se lê correndo — passo, quanto falta, pace de agora com a régua da
 // faixa, FC e média do passo (numa corrida livre: pace, FC, cadência, tempo e distância). Página 1:
 // o resto — médias, zonas, cadência, tempo, distância e próximo passo. O anel da borda é verde no
 // alvo, vermelho lento, azul rápido.
@@ -114,12 +114,13 @@ class RunView extends WatchUi.View {
         var height = dc.getHeight();
         var info = _run.info;
         var player = _run.player;
-        var paceValue = _run.pace.secPerKm();
+        var paceValue = _run.shownPace();
+        var zonePace = _run.zonePace.secPerKm();
         var target = player != null ? player.paceTarget() : null;
         var settling = player != null && player.isSettling();
         var heartRate = info != null ? info.currentHeartRate : null;
         var hrTarget = player != null ? player.hrTarget() : null;
-        var paceStatus = settling ? null : paceColor(paceValue, target);
+        var paceStatus = settling ? null : paceColor(zonePace, target);
         var ring = hrTarget != null && heartRate != null ? hrColor(heartRate, hrTarget) : paceStatus;
 
         Ui.clear(dc);
@@ -143,13 +144,14 @@ class RunView extends WatchUi.View {
             drawTotals(dc, height * 26 / 100);
         }
 
+        // Sempre branco: a cor vem da média de 10 s e pode discordar deste número por alguns segundos.
         centered(dc, height * 43 / 100, paceFont(dc), paceValue == null ? "--:--" : PaceMath.format(paceValue),
-            settling ? Graphics.COLOR_LT_GRAY : paceStatus != null ? paceStatus : Graphics.COLOR_WHITE);
+            Graphics.COLOR_WHITE);
 
         if (target != null) {
-            drawGauge(dc, height * 58 / 100, settling ? null : paceValue, target, settling);
+            drawGauge(dc, height * 58 / 100, settling ? null : zonePace, target, settling);
         } else {
-            Ui.text(dc, height * 58 / 100, Graphics.FONT_XTINY, Ui.str(Rez.Strings.Pace30), Graphics.COLOR_LT_GRAY, height * 7 / 100);
+            Ui.text(dc, height * 58 / 100, Graphics.FONT_XTINY, Ui.str(Rez.Strings.PaceNow), Graphics.COLOR_LT_GRAY, height * 7 / 100);
         }
 
         var hr = heartRateLabel(heartRate, hrTarget);
@@ -304,7 +306,7 @@ class RunView extends WatchUi.View {
 
     // Régua do pace: rápido (azul) | faixa (verde) | lento (vermelho), com um marcador no pace
     // atual. Embaixo, quanto está fora da faixa ("+0:12" lento, "-0:08" rápido) ou a própria faixa.
-    // `settling`: começo do passo, o pace ainda não vale — só a faixa, sem marcador.
+    // `settling`: começo do passo, a média ainda não vale — só a faixa, sem marcador.
     private function drawGauge(dc as Graphics.Dc, y as Number, pace as Number?, target as [Number, Number], settling as Boolean) as Void {
         var width = dc.getWidth();
         var barWidth = width * 64 / 100;

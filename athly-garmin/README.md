@@ -131,11 +131,14 @@ Salvar: UploadView envia na hora (POST /connect-iq/activities + parts, com worko
 
 - **Antes de começar**: nome, número de passos e duração estimada do treino, e o GPS. START sem GPS
   só avisa; um segundo START começa assim mesmo.
-- **Tela da corrida**: nome do passo ("400m forte 3/6"), quanto falta, pace médio de 30 s com a régua
-  da faixa, FC e pace médio do passo. Anel da borda verde no alvo, vermelho lento, azul rápido. Nos
-  primeiros 15 s do passo o pace aparece em cinza ("Ajustando"): ainda não vale. Nos últimos
-  10 s/100 m o próximo passo aparece em amarelo. Cima/baixo: médias, zonas, cadência, tempo e
-  distância totais.
+- **Tela da corrida**: nome do passo ("400m forte 3/6"), quanto falta, pace de agora com a régua da
+  faixa, FC e pace médio do passo. Anel da borda verde no alvo, vermelho lento, azul rápido. Nos
+  últimos 10 s/100 m o próximo passo aparece em amarelo. Cima/baixo: médias, zonas, cadência, tempo
+  e distância totais.
+- **Três medidas de pace**: o número grande é a velocidade atual (média de ~3 s, arredondada para
+  5 s/km, `LivePace`; sem ela, a média de 10 s); anel e régua usam a média de 10 s e ficam apagados
+  ("Ajustando") nos primeiros 10 s do passo; a vibração usa a média de 30 s. O número e a cor podem
+  discordar por alguns segundos depois de uma mudança de ritmo.
 - **Passo novo**: por 4 s a tela mostra nome, duração, alvo e a orientação do treinador (`notes`).
 - **Corrida livre**: volta automática a cada km, com a parcial na tela por 5 s.
 - **Botões**: START inicia; durante a corrida, START pausa e abre Retomar / Salvar / Descartar

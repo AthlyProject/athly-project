@@ -263,3 +263,45 @@ function hrRangeText(logger as Logger) as Boolean {
     Test.assert(HrZones.rangeText([176, HrZones.NO_MAX]).equals(">176"));
     return true;
 }
+
+(:test)
+function livePaceFollowsSpeedWithinThreeSeconds(logger as Logger) as Boolean {
+    var live = new LivePace();
+    Test.assert(!live.hasReading());
+    for (var i = 0; i < 10; i++) {
+        live.add(2.7778);
+    }
+    Test.assertEqual(live.secPerKm() as Number, 360);
+    // 6:00 → 5:00/km: três leituras depois já mostra o novo pace; 3,30 m/s (5:03) arredonda para 5:05.
+    live.add(3.3333);
+    live.add(3.3333);
+    live.add(3.3333);
+    Test.assertEqual(live.secPerKm() as Number, 300);
+    live.reset();
+    live.add(3.3);
+    Test.assertEqual(live.secPerKm() as Number, 305);
+    // Parado: tem leitura, mas sem pace. Sem leitura: a tela usa a média de 10 s.
+    live.reset();
+    live.add(0.1);
+    Test.assert(live.hasReading());
+    Test.assert(live.secPerKm() == null);
+    live.add(null);
+    Test.assert(!live.hasReading());
+    return true;
+}
+
+(:test)
+function colorStartsAt10sButAlertsStillWait(logger as Logger) as Boolean {
+    var player = new Player(WorkoutPlan.expand(intervalPlan()));
+    player.start(0, 0.0);
+    player.advance(0, 0.0);
+    player.update(9000, 27.0, 340, null);
+    Test.assert(player.isSettling());
+    player.update(10000, 30.0, 340, null);
+    Test.assert(!player.isSettling());
+    // O aviso conta a partir de t=15, não de t=10.
+    Test.assertEqual(player.update(20000, 60.0, 340, null), PlayerEvent.NONE);
+    Test.assertEqual(player.update(29000, 87.0, 340, null), PlayerEvent.NONE);
+    Test.assertEqual(player.update(30000, 90.0, 340, null), PlayerEvent.TOO_SLOW);
+    return true;
+}
