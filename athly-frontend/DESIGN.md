@@ -1,4 +1,8 @@
-# Athly landing v2: design notes
+# Athly website: design notes
+
+> The home page is now "Monte sua semana" (`src/pages/index.astro`, `src/layouts/BaseV2.astro`,
+> `src/styles/v2.css`). The concept, composition plan and rules below were written for the previous
+> interval-session home page, which has been removed; its session strip and curtain remain on the inner pages.
 
 ## Brief
 - Subject: Athly, an iPhone app that builds running plans with AI and rebuilds each week from

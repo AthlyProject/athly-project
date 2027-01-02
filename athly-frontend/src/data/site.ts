@@ -35,18 +35,6 @@ export const session: Block[] = [
   { id: 'desaquecimento', kind: 'cool', label: 'Desaquecimento', min: 8, pace: '6:55', bpm: 132, km: 1.2 },
 ];
 
-export const week = [
-  { d: 'SEG', name: 'Regenerativo', detail: '5 km', pace: '6:40', h: 0.42 },
-  { d: 'TER', name: 'Descanso', detail: 'recuperação', pace: '', h: 0.06 },
-  { d: 'QUA', name: 'Intervalado', detail: '4 × 400 m', pace: '5:08', h: 0.55, today: true },
-  { d: 'QUI', name: 'Descanso', detail: 'recuperação', pace: '', h: 0.06 },
-  { d: 'SEX', name: 'Ritmo', detail: '6 km', pace: '5:45', h: 0.6 },
-  { d: 'SÁB', name: 'Descanso', detail: 'recuperação', pace: '', h: 0.06 },
-  { d: 'DOM', name: 'Longão', detail: '12 km', pace: '6:30', h: 1 },
-];
-
-export const nextWeek = [0.46, 0.06, 0.6, 0.06, 0.64, 0.06, 1];
-
 const { monthly, yearly } = site.price;
 const priceLine = monthly && yearly ? ` Mensal ${monthly} ou anual ${yearly}.` : monthly ? ` O plano mensal custa ${monthly}.` : '';
 export const faq = [

@@ -1,4 +1,4 @@
-/* Athly landing v2 ("Monte sua semana"). Loaded only by layouts/BaseV2.astro. */
+/* Athly home page ("Monte sua semana"). Loaded only by layouts/BaseV2.astro. */
 /* OD-LAYOUT-PRIMITIVES v1 — structure only: display, flex/grid, overflow, wrapping, ratio, geometry.
    Put this @layer first; product CSS outside the layer wins ordinary layout rules.
    Native hidden and closed-dialog states take precedence over component display rules. */

@@ -1,9 +1,8 @@
-// Global motion: the block-change transition, the session driver, the fold, the CTA fill.
+// Global motion: the block-change transition, the session driver, the CTA fill.
 import { gsap } from 'gsap';
 import { setTransition, ease } from '../engine';
 import { startIdle } from './idle';
 import { startSession } from './session';
-import { startFold } from './fold';
 
 export function setupMotion() {
   // Page change = a block change: the sky bar rises from the strip and covers the page,
@@ -20,5 +19,4 @@ export function setupMotion() {
   });
   startIdle();
   startSession();
-  startFold();
 }
