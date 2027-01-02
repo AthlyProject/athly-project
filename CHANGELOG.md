@@ -1,3 +1,10 @@
+## [1.24.3](https://github.com/AthlyProject/athly-project/compare/v1.24.2...v1.24.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* use v2 as main ([96ae03c](https://github.com/AthlyProject/athly-project/commit/96ae03ca1401c18fddeda40d826b275a77d9abba))
+
 ## [1.24.2](https://github.com/AthlyProject/athly-project/compare/v1.24.1...v1.24.2) (2027-01-01)
 
 
