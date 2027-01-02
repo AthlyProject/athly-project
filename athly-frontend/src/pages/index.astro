@@ -10,8 +10,9 @@ const price = site.price;
 const toNumber = (s: string) => Number(s.replace(/[^\d,]/g, '').replace(',', '.'));
 // Prices live in data/site.ts; when empty, the cards point to the App Store instead of showing a number.
 const yearlyPerMonth = price.yearly ? 'R$ ' + (toNumber(price.yearly) / 12).toFixed(2).replace('.', ',') : '';
+const yearlySaving = price.monthly && price.yearly ? Math.floor((1 - toNumber(price.yearly) / (toNumber(price.monthly) * 12)) * 100) : 0;
 ---
-<BaseV2 title="Monte sua semana de corrida">
+<BaseV2 title="Plano de corrida com IA que muda toda semana">
   <header class="header">
     <div class="wrap header__bar">
       <a class="logo" href={withBase('/')} aria-label="Athly, início"><img src={withBase('/logo-96.png')} alt="" width="96" height="92" />Athly</a>
@@ -38,19 +39,19 @@ const yearlyPerMonth = price.yearly ? 'R$ ' + (toNumber(price.yearly) / 12).toFi
       <div class="wrap hero__grid">
         <div class="hero__copy">
           <p class="label">Plano de corrida com IA · iPhone</p>
-          <h1 id="h1">A semana de treino que se <span class="grad-text">refaz com você</span></h1>
-          <p class="lead">Responda poucas perguntas e a Athly monta seus treinos da semana: tiros, longão e regenerativo, com ritmo e dia certos. Na segunda seguinte, o plano é refeito com as corridas que você registrou no Apple&nbsp;Health.</p>
+          <h1 id="h1">Seu plano de corrida, <span class="grad-text">refeito toda semana</span></h1>
+          <p class="lead">Diga seu nível, seu objetivo e os dias que você tem para treinar. A Athly monta a semana com a distância e o ritmo de cada treino. Depois do último, a IA prepara a próxima com base nas corridas do seu Apple&nbsp;Health.</p>
           <div class="hero__act" id="hero-cta">
             <a class="btn btn--primary btn--lg" href={site.appStore} target="_blank" rel="noopener">
               {site.cta}
               <svg class="od-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
             </a>
-            <span class="hero__note">14 dias grátis na App Store. Só para iPhone.</span>
+            <span class="hero__note">14 dias grátis, sem cartão. Só para iPhone.</span>
           </div>
           <dl class="hero__facts">
-            <div class="od-stat"><dt class="sr-only">Perguntas</dt><dd><b>5</b></dd><span>perguntas no questionário</span></div>
+            <div class="od-stat"><dt class="sr-only">Distâncias</dt><dd><b class="od-nowrap">5K à ultra</b></dd><span>distâncias para treinar</span></div>
             <div class="od-stat"><dt class="sr-only">Idiomas</dt><dd><b>3</b></dd><span>idiomas na voz do treino</span></div>
-            <div class="od-stat"><dt class="sr-only">Teste</dt><dd><b class="od-nowrap">14 dias</b></dd><span>grátis, com tudo liberado</span></div>
+            <div class="od-stat"><dt class="sr-only">Teste</dt><dd><b class="od-nowrap">14 dias</b></dd><span>grátis, sem cartão</span></div>
           </dl>
         </div>
 
@@ -95,9 +96,9 @@ const yearlyPerMonth = price.yearly ? 'R$ ' + (toNumber(price.yearly) / 12).toFi
     <section class="section--alt" id="refaz" aria-labelledby="refaz-title">
       <div class="wrap">
         <div class="sec-head">
-          <p class="label">Toda segunda-feira</p>
+          <p class="label">Toda semana</p>
           <h2 class="title" id="refaz-title">O plano lê o que você correu e refaz a próxima semana</h2>
-          <p class="lead">A Athly compara o treino prescrito com o executado, encontrado no Apple Health. Escolha o que aconteceu na semana e veja a próxima mudar.</p>
+          <p class="lead">A Athly compara o treino que pediu com o que você correu. Escolha o que aconteceu na semana e veja a próxima mudar.</p>
         </div>
         <div class="adapt__grid">
           <div class="adapt__controls" role="group" aria-label="O que aconteceu nesta semana">
@@ -177,20 +178,20 @@ const yearlyPerMonth = price.yearly ? 'R$ ' + (toNumber(price.yearly) / 12).toFi
       <div class="wrap">
         <div class="sec-head">
           <p class="label">Dois jeitos de treinar</p>
-          <h2 class="title" id="goals-title">Meta de tempo ou só evoluir</h2>
-          <p class="lead">O questionário pergunta como você quer que a IA monte o treino. Dá para trocar de objetivo quando quiser.</p>
+          <h2 class="title" id="goals-title">Treine para bater um tempo ou só para evoluir</h2>
+          <p class="lead">Você escolhe no começo e troca de objetivo quando quiser.</p>
         </div>
         <div class="goals">
           <article class="goal goal--insight">
             <p class="label">✦ Tempo alvo</p>
-            <h3>Defina um tempo e a IA cria um plano para você bater</h3>
+            <h3>Quero bater um tempo</h3>
             <p>Escolha a distância e o tempo. O app mostra o tempo realista até a data da prova.</p>
             <p class="goal__foot">Exemplo: tempo realista até a data, 56:40</p>
           </article>
           <article class="goal">
             <p class="label">Condicionamento</p>
-            <h3>Evoluir sem meta específica</h3>
-            <p>Sem prova marcada, o plano constrói resistência. Dá para começar do zero, com 4&nbsp;km sem parar como objetivo.</p>
+            <h3>Quero correr melhor, sem prova marcada</h3>
+            <p>O plano constrói sua resistência aos poucos. Dá para começar do zero, com 4&nbsp;km sem parar como objetivo.</p>
             <p class="goal__foot">Lembrete às 7h no dia do treino</p>
           </article>
         </div>
@@ -232,7 +233,7 @@ const yearlyPerMonth = price.yearly ? 'R$ ' + (toNumber(price.yearly) / 12).toFi
         <div class="sec-head">
           <p class="label">Preço</p>
           <h2 class="title" id="price-title">14 dias grátis, com tudo liberado</h2>
-          <p class="lead">Depois, assinatura pela App Store. Você cancela nos ajustes da própria App Store.</p>
+          <p class="lead">Sem cartão para começar. Se quiser continuar, você assina pela App Store e cancela por lá quando quiser.</p>
         </div>
         <div class="plans">
           <article class="plan">
@@ -244,17 +245,17 @@ const yearlyPerMonth = price.yearly ? 'R$ ' + (toNumber(price.yearly) / 12).toFi
             </ul>
           </article>
           <article class="plan plan--best">
-            <div class="plan__top"><h3>Anual</h3><span class="badge">Menor preço por mês</span></div>
+            <div class="plan__top"><h3>Anual</h3>{yearlySaving > 0 && <span class="badge">{yearlySaving}% mais barato que o mensal</span>}</div>
             <p class="plan__price"><b class="od-nowrap">{price.yearly || 'Na App Store'}</b>{price.yearly && <span>por ano</span>}</p>
             <ul>
               <li><svg class="od-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3L13 4.5"/></svg>Tudo do mensal</li>
-              {yearlyPerMonth && <li><svg class="od-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3L13 4.5"/></svg>Equivale a <span class="od-nowrap">{yearlyPerMonth}</span> por mês</li>}
+              {yearlyPerMonth && <li><svg class="od-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3L13 4.5"/></svg><span>Equivale a <span class="od-nowrap">{yearlyPerMonth}</span> por mês</span></li>}
             </ul>
           </article>
         </div>
         <div class="pricing__act">
           <a class="btn btn--primary btn--lg" href={site.appStore} target="_blank" rel="noopener">{site.cta}</a>
-          <p>O teste começa na App Store. Os preços podem variar conforme a região da sua conta.</p>
+          <p>Os 14 dias começam quando você cria a conta. Os preços podem variar conforme a região da sua conta.</p>
         </div>
       </div>
     </section>
@@ -282,7 +283,7 @@ const yearlyPerMonth = price.yearly ? 'R$ ' + (toNumber(price.yearly) / 12).toFi
     <section class="final section--alt" aria-labelledby="final-title">
       <div class="wrap final__in">
         <h2 id="final-title">A próxima semana sai do que você <span class="grad-text">correu nesta</span></h2>
-        <p>14 dias grátis. Só para iPhone.</p>
+        <p>14 dias grátis, sem cartão. Só para iPhone.</p>
         <a class="btn btn--primary btn--lg" href={site.appStore} target="_blank" rel="noopener">{site.cta}</a>
       </div>
     </section>
@@ -366,7 +367,7 @@ const yearlyPerMonth = price.yearly ? 'R$ ' + (toNumber(price.yearly) / 12).toFi
       </li>`).join('');
     const total = week.reduce((a, w) => a + w.km, 0);
     const runs = week.filter((w) => w.km > 0).length;
-    sumEl.innerHTML = `<span><b>${runs}</b> treinos · <b class="od-nowrap">${total} km</b> na semana</span><span>A próxima é refeita na segunda</span>`;
+    sumEl.innerHTML = `<span><b>${runs}</b> treinos · <b class="od-nowrap">${total} km</b> na semana</span><span>A próxima sai das corridas desta</span>`;
   }
   builder.addEventListener('change', renderWeek);
   renderWeek();
@@ -375,11 +376,11 @@ const yearlyPerMonth = price.yearly ? 'R$ ' + (toNumber(price.yearly) / 12).toFi
   const PRESC = [5, 0, 6, 0, 6, 0, 12];
   const SCEN = {
     plan: { done: [5, 0, 6, 0, 6, 0, 12], next: [5, 0, 6.5, 0, 6.5, 0, 13],
-      text: 'Tudo como previsto: a próxima semana avança um passo, com um pouco mais de volume no intervalado, no ritmo e no longão.' },
+      text: 'Tudo como previsto. Na próxima semana, o longão sobe de 12 para 13 km, e os treinos de quarta e sexta ganham meio quilômetro cada.' },
     fast: { done: [5, 0, 6, 0, 6, 0, 12], next: [5, 0, 6.5, 0, 6.5, 0, 13],
-      text: 'Seus tiros saíram mais rápidos que o prescrito: na próxima semana, o pace pedido nos tiros fica mais exigente.' },
+      text: 'Seus tiros saíram mais rápidos que o pedido. Na próxima semana, o pace deles fica mais forte.' },
     miss: { done: [5, 0, 6, 0, 0, 0, 12], next: [5, 0, 6, 0, 5, 0, 12],
-      text: 'O treino de sexta ficou de fora e entra na conta: a próxima semana não tenta compensar de uma vez e retoma o volume com calma.' },
+      text: 'A sexta ficou de fora. Na próxima semana, o treino desse dia cai de 6 para 5 km, e o longão continua em 12.' },
   };
   const NS = 'http://www.w3.org/2000/svg';
   const g = document.getElementById('chart-g');

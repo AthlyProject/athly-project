@@ -4,7 +4,7 @@ export const site = {
   role: 'Plano de corrida com IA para iPhone',
   url: 'https://athlyproject.app', // assumption: the domain the app links to
   description:
-    'Responda cinco perguntas e receba treinos de corrida para o seu nível. A Athly refaz cada semana com as corridas do Apple Health. 14 dias grátis.',
+    'Responda poucas perguntas e receba treinos de corrida para o seu nível. A Athly refaz cada semana com as corridas do Apple Health. 14 dias grátis.',
   // Fill appStoreId with the app's numeric App Store id (apps.apple.com/br/app/athly/id<ID>).
   // Until then every CTA falls back to an App Store search and no smart banner is emitted.
   appStoreId: '',
@@ -40,7 +40,7 @@ const priceLine = monthly && yearly ? ` Mensal ${monthly} ou anual ${yearly}.` :
 export const faq = [
   { q: 'Preciso de relógio?', a: 'Não. O iPhone grava a corrida com GPS e dá os avisos por voz. Se você corre com Apple Watch, a corrida chega pelo Apple Health.' },
   { q: 'E se eu perder um treino?', a: 'A próxima semana é gerada a partir do que você fez. Treinos pulados entram no cálculo.' },
-  { q: 'Quanto custa?', a: `Os 14 primeiros dias são grátis, com todos os recursos. Depois, assinatura mensal ou anual pela App Store, que você cancela nos ajustes da própria App Store.${priceLine}` },
+  { q: 'Quanto custa?', a: `Os 14 primeiros dias são grátis, com todos os recursos e sem cartão. Depois, assinatura mensal ou anual pela App Store, que você cancela nos ajustes da própria App Store.${priceLine}` },
   { q: 'Serve para quem está começando?', a: 'Sim. O questionário tem a opção “Nunca corri de forma consistente”, e o objetivo pode ser correr 4 km sem parar.' },
   { q: 'Posso apagar meus dados?', a: 'Sim. A exclusão da conta fica em Ajustes, dentro do app, e remove plano, treinos e histórico dos nossos servidores.' },
   { q: 'Que arquivos a Athly lê?', a: 'Corridas do Apple Health e arquivos FIT, TCX e GPX, os formatos que a maioria dos relógios de corrida exporta.' },

@@ -9,7 +9,7 @@ import '../styles/v2.css';
 interface Props { title?: string; description?: string; image?: string }
 const {
   title,
-  description = 'Responda poucas perguntas e receba uma semana de treinos de corrida no iPhone. A Athly refaz a semana seguinte com o que você correu. 14 dias grátis.',
+  description = 'Diga seu nível, objetivo e dias de treino e receba sua semana de corrida no iPhone. A próxima é montada com o que você correu. 14 dias grátis, sem cartão.',
   image = withBase('/og.png'),
 } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: plano de corrida com IA para iPhone`;
